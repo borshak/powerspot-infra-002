@@ -1,0 +1,691 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://powerspot.invalid/contracts/content/content.schema.json",
+  "title": "PowerSpot content bundle",
+  "description": "Published content bundle. See docs/adr/0001, 0005, 0007. Source YAML files use the same item shapes. Strict by design (authoring); clients read tolerantly per ADR-0007 D6.",
+  "type": "object",
+  "required": [
+    "bundle",
+    "locales",
+    "disciplines",
+    "exercises",
+    "sessions",
+    "courses",
+    "media"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "bundle": {
+      "$ref": "#/$defs/BundleManifest"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Locale"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "disciplines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Discipline"
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Exercise"
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Session"
+      }
+    },
+    "courses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Course"
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/MediaAsset"
+      }
+    }
+  },
+  "$defs": {
+    "Locale": {
+      "enum": [
+        "uk-UA",
+        "ru-RU",
+        "en-US",
+        "es-ES"
+      ],
+      "description": "BCP 47 language-REGION, see docs/adr/0003-locales.md"
+    },
+    "LocalizedText": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/Locale"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minProperties": 1
+    },
+    "ShortText": {
+      "description": "Plain text, no markup",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 240
+      }
+    },
+    "MarkdownText": {
+      "description": "Restricted CommonMark subset, see docs/specs/rich-text.md. Subset is enforced by the pipeline, not by this schema.",
+      "$ref": "#/$defs/LocalizedText"
+    },
+    "Resource": {
+      "type": "object",
+      "required": [
+        "url",
+        "kind",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "kind": {
+          "enum": [
+            "video",
+            "article",
+            "other"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "locale": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$",
+          "description": "BCP 47 tag of the external material's language; region optional"
+        }
+      }
+    },
+    "Status": {
+      "enum": [
+        "active",
+        "retired"
+      ]
+    },
+    "ItemBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "slug",
+        "revision",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      }
+    },
+    "Id": {
+      "type": "string",
+      "description": "UUIDv7, lowercase",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "Slug": {
+      "type": "string",
+      "description": "Human-readable, mutable, unique per item type (enforced by the pipeline)",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 80
+    },
+    "DisciplineId": {
+      "$ref": "#/$defs/Id"
+    },
+    "ExerciseId": {
+      "$ref": "#/$defs/Id"
+    },
+    "SessionId": {
+      "$ref": "#/$defs/Id"
+    },
+    "CourseId": {
+      "$ref": "#/$defs/Id"
+    },
+    "MediaKey": {
+      "type": "string",
+      "pattern": "^sha256/[0-9a-f]{64}\\.[a-z0-9]+$"
+    },
+    "Phase": {
+      "enum": [
+        "warmup",
+        "leadIn",
+        "main",
+        "cooldown"
+      ]
+    },
+    "Discipline": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ItemBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/DisciplineId"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "summary": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "description": {
+          "$ref": "#/$defs/MarkdownText"
+        }
+      }
+    },
+    "Progression": {
+      "type": "object",
+      "required": [
+        "step"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "Dosage": {
+      "type": "object",
+      "required": [
+        "measure",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "measure": {
+          "enum": [
+            "reps",
+            "hold",
+            "duration",
+            "breaths"
+          ],
+          "description": "reps/breaths: count; hold/duration: seconds"
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sets": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "sides": {
+          "enum": [
+            "none",
+            "each",
+            "alternate"
+          ],
+          "default": "none"
+        },
+        "restSeconds": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "tempoSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Seconds per rep/breath, for integral points"
+        },
+        "progression": {
+          "$ref": "#/$defs/Progression"
+        }
+      }
+    },
+    "DosageOverride": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sets": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sides": {
+          "enum": [
+            "none",
+            "each",
+            "alternate"
+          ]
+        },
+        "restSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tempoSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "progression": {
+          "$ref": "#/$defs/Progression"
+        }
+      }
+    },
+    "MediaRef": {
+      "type": "object",
+      "required": [
+        "key",
+        "kind",
+        "alt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/MediaKey"
+        },
+        "kind": {
+          "enum": [
+            "animation",
+            "image"
+          ]
+        },
+        "alt": {
+          "$ref": "#/$defs/LocalizedText"
+        }
+      }
+    },
+    "Exercise": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ItemBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "discipline",
+        "difficulty",
+        "title",
+        "summary",
+        "dosage"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "discipline": {
+          "$ref": "#/$defs/DisciplineId"
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "summary": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "description": {
+          "$ref": "#/$defs/MarkdownText"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "default": []
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MediaRef"
+          },
+          "default": []
+        },
+        "dosage": {
+          "$ref": "#/$defs/Dosage"
+        },
+        "defaultPhase": {
+          "$ref": "#/$defs/Phase",
+          "description": "Authoring hint only; logic uses Block.phase"
+        },
+        "easierVariant": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "harderVariant": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "leadsInto": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExerciseId"
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "Block": {
+      "type": "object",
+      "required": [
+        "phase",
+        "exercise"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "$ref": "#/$defs/Phase"
+        },
+        "exercise": {
+          "$ref": "#/$defs/ExerciseId"
+        },
+        "dosage": {
+          "$ref": "#/$defs/DosageOverride"
+        },
+        "retire": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "after": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "Only meaningful for phase=leadIn"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      }
+    },
+    "Session": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ItemBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "blocks"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SessionId"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "kind": {
+          "enum": [
+            "full",
+            "short"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "summary": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "description": {
+          "$ref": "#/$defs/MarkdownText"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "default": []
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "Course": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ItemBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "sessions"
+      ],
+      "unevaluatedProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/CourseId"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "summary": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "description": {
+          "$ref": "#/$defs/MarkdownText"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Resource"
+          },
+          "default": []
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SessionId"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "MediaAsset": {
+      "type": "object",
+      "required": [
+        "key",
+        "contentType",
+        "bytes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/MediaKey"
+        },
+        "contentType": {
+          "enum": [
+            "image/gif",
+            "image/png",
+            "image/apng",
+            "image/webp",
+            "image/avif"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Extensions": {
+      "type": "object",
+      "description": "Publisher-namespaced data ignored by the core, see docs/adr/0007-sdk-lens.md D4",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "SemVer": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$"
+    },
+    "BundleVersion": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d+$"
+    },
+    "BundleManifest": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "schemaVersion",
+        "publisher",
+        "license",
+        "generatedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "version": {
+          "$ref": "#/$defs/BundleVersion"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/SemVer"
+        },
+        "publisher": {
+          "type": "object",
+          "required": [
+            "id",
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/Id"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "SPDX license identifier or expression"
+        },
+        "dependsOn": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/Id"
+              },
+              "minVersion": {
+                "$ref": "#/$defs/BundleVersion"
+              }
+            }
+          }
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "extensions": {
+          "$ref": "#/$defs/Extensions"
+        }
+      }
+    }
+  }
+}
