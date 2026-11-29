@@ -1,0 +1,25 @@
+id: 01a227b5-dc86-75ea-92fa-90969ca47877
+slug: hip-circles
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Кола тазом
+  ru-RU: Круги тазом
+  en-US: Hip circles
+  es-ES: Círculos de cadera
+summary:
+  uk-UA: Руки на поясі, повільні кола тазом.
+  ru-RU: Руки на поясе, медленные круги тазом.
+  en-US: Hands on hips, slow hip circles.
+  es-ES: Manos en la cintura, círculos lentos de cadera.
+dosage:
+  measure: reps
+  amount: 8
+  sides: each
+  tempoSeconds: 3
+  progression:
+    step: 2
+    min: 4
+    max: 16
+defaultPhase: warmup

@@ -1,0 +1,223 @@
+"""Loading a content directory and resolving slug references into ids (ADR-0005 D1).
+
+Layout of a content directory (any publisher, not only ours):
+
+    bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?
+    disciplines/*.yaml     one item per file
+    exercises/*.yaml
+    sessions/*.yaml
+    courses/*.yaml
+    media/                 illustration files referenced by exercises
+    content.lock.yaml      revisions and hashes, maintained by `psc lock`
+    approvals.yaml         per-locale approvals, maintained by `psc approve`
+"""
+
+from __future__ import annotations
+
+import re
+import struct
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from .hashing import is_localized, map_localized, sha256
+
+UUID7_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+KINDS = ("disciplines", "exercises", "sessions", "courses")
+MEDIA_TYPES = {
+    ".gif": "image/gif",
+    ".png": "image/png",
+    ".apng": "image/apng",
+    ".webp": "image/webp",
+    ".avif": "image/avif",
+}
+
+
+class ContentError(Exception):
+    pass
+
+
+@dataclass
+class Problem:
+    level: str  # "error" | "warning"
+    where: str
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.level}: {self.where}: {self.message}"
+
+
+@dataclass
+class Media:
+    key: str
+    path: Path
+    content_type: str
+    bytes: int
+    width: int | None
+    height: int | None
+
+    def asset(self) -> dict:
+        out: dict[str, Any] = {"key": self.key, "contentType": self.content_type, "bytes": self.bytes}
+        if self.width:
+            out["width"] = self.width
+        if self.height:
+            out["height"] = self.height
+        return out
+
+
+@dataclass
+class Content:
+    root: Path
+    manifest: dict
+    items: dict[str, list[dict]]  # kind -> resolved items (ids, not slugs), without revision
+    files: dict[str, Path]  # item id -> source file
+    kinds: dict[str, str]  # item id -> kind
+    media: dict[str, Media]  # key -> media
+    problems: list[Problem] = field(default_factory=list)
+
+    @property
+    def locales(self) -> list[str]:
+        return list(self.manifest.get("locales", []))
+
+    def all_items(self):
+        for kind in KINDS:
+            for item in self.items[kind]:
+                yield kind, item
+
+
+def read_yaml(path: Path) -> Any:
+    with path.open(encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def image_size(data: bytes, suffix: str) -> tuple[int | None, int | None]:
+    if suffix == ".gif" and data[:3] == b"GIF" and len(data) >= 10:
+        return struct.unpack("<HH", data[6:10])
+    if suffix in (".png", ".apng") and data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        return struct.unpack(">II", data[16:24])
+    return None, None
+
+
+def _strip_empty_texts(obj: Any) -> Any:
+    """Empty strings in a LocalizedText mean "not written yet": they are dropped."""
+    return map_localized(obj, lambda m: {k: v for k, v in m.items() if isinstance(v, str) and v.strip()})
+
+
+def _drop_empty_maps(obj: Any) -> Any:
+    if isinstance(obj, dict):
+        return {k: _drop_empty_maps(v) for k, v in obj.items() if not (isinstance(v, dict) and not v and k != "extensions")}
+    if isinstance(obj, list):
+        return [_drop_empty_maps(v) for v in obj]
+    return obj
+
+
+def load(root: Path) -> Content:
+    root = Path(root)
+    if not (root / "bundle.yaml").is_file():
+        raise ContentError(f"{root}: bundle.yaml not found")
+    manifest = read_yaml(root / "bundle.yaml") or {}
+    problems: list[Problem] = []
+
+    raw: dict[str, list[tuple[Path, dict]]] = {k: [] for k in KINDS}
+    for kind in KINDS:
+        d = root / kind
+        if not d.is_dir():
+            continue
+        for path in sorted(d.glob("*.yaml")):
+            data = read_yaml(path)
+            if not isinstance(data, dict):
+                problems.append(Problem("error", str(path), "not a mapping"))
+                continue
+            raw[kind].append((path, data))
+
+    # Identity and slug maps per kind.
+    slug_to_id: dict[str, dict[str, str]] = {k: {} for k in KINDS}
+    files: dict[str, Path] = {}
+    kinds: dict[str, str] = {}
+    for kind in KINDS:
+        for path, data in raw[kind]:
+            iid, slug = data.get("id"), data.get("slug")
+            where = str(path.relative_to(root))
+            if not isinstance(iid, str) or not UUID7_RE.match(iid):
+                problems.append(Problem("error", where, "id must be a lowercase UUIDv7 (use `psc new`)"))
+                continue
+            if not isinstance(slug, str):
+                problems.append(Problem("error", where, "slug is required"))
+                continue
+            if iid in files:
+                problems.append(Problem("error", where, f"duplicate id {iid} (also in {files[iid].relative_to(root)})"))
+                continue
+            if slug in slug_to_id[kind]:
+                problems.append(Problem("error", where, f"duplicate {kind} slug {slug!r}"))
+                continue
+            if path.stem != slug:
+                problems.append(Problem("warning", where, f"file name differs from slug {slug!r}"))
+            slug_to_id[kind][slug] = iid
+            files[iid] = path
+            kinds[iid] = kind
+
+    def ref(kind: str, value: Any, where: str) -> Any:
+        if isinstance(value, str) and UUID7_RE.match(value):
+            if value not in kinds:
+                problems.append(Problem("warning", where, f"{value} is not in this content; it must come from a dependency"))
+            return value
+        if isinstance(value, str) and value in slug_to_id[kind]:
+            return slug_to_id[kind][value]
+        problems.append(Problem("error", where, f"unknown {kind[:-1]} {value!r}"))
+        return value
+
+    media: dict[str, Media] = {}
+
+    def media_ref(m: dict, where: str) -> dict:
+        file = m.get("file")
+        path = root / "media" / str(file)
+        if not file or not path.is_file():
+            problems.append(Problem("error", where, f"media file {file!r} not found in media/"))
+            return {k: v for k, v in m.items() if k != "file"}
+        suffix = path.suffix.lower()
+        if suffix not in MEDIA_TYPES:
+            problems.append(Problem("error", where, f"unsupported media type {suffix}"))
+        data = path.read_bytes()
+        key = f"sha256/{sha256(data)}{suffix}"
+        w, h = image_size(data, suffix)
+        media[key] = Media(key, path, MEDIA_TYPES.get(suffix, "application/octet-stream"), len(data), w, h)
+        return {"key": key, **{k: v for k, v in m.items() if k != "file"}}
+
+    items: dict[str, list[dict]] = {k: [] for k in KINDS}
+    for kind in KINDS:
+        for path, data in raw[kind]:
+            iid = data.get("id")
+            if files.get(iid) != path:
+                continue
+            where = str(path.relative_to(root))
+            item = _drop_empty_maps(_strip_empty_texts(dict(data)))
+            item.setdefault("status", "active")
+            item.pop("revision", None)  # revisions live in the lock file
+            if kind == "exercises":
+                if "discipline" in item:
+                    item["discipline"] = ref("disciplines", item["discipline"], f"{where}: discipline")
+                for k in ("easierVariant", "harderVariant"):
+                    if k in item:
+                        item[k] = ref("exercises", item[k], f"{where}: {k}")
+                if "leadsInto" in item:
+                    item["leadsInto"] = [ref("exercises", v, f"{where}: leadsInto") for v in item["leadsInto"]]
+                if "media" in item:
+                    item["media"] = [media_ref(m, f"{where}: media") for m in item["media"]]
+            elif kind == "sessions":
+                for i, b in enumerate(item.get("blocks", [])):
+                    b["exercise"] = ref("exercises", b.get("exercise"), f"{where}: blocks[{i}]")
+            elif kind == "courses":
+                item["sessions"] = [ref("sessions", v, f"{where}: sessions") for v in item.get("sessions", [])]
+            items[kind].append(item)
+
+    for key in ("id", "publisher", "license", "locales"):
+        if key not in manifest:
+            problems.append(Problem("error", "bundle.yaml", f"{key} is required"))
+
+    return Content(root, manifest, items, files, kinds, media, problems)
+
+
+def localized_fields(item: dict) -> list[tuple[str, dict]]:
+    return [(k, v) for k, v in item.items() if is_localized(v)]

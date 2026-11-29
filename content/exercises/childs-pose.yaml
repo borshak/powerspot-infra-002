@@ -1,0 +1,20 @@
+id: 01a227b5-dc86-75ea-92fa-909bbcf13801
+slug: childs-pose
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Поза дитини
+  ru-RU: Поза ребёнка
+  en-US: Child's pose
+  es-ES: Postura del niño
+summary:
+  uk-UA: Сядьте на п'яти, витягніться руками вперед, дихайте.
+  ru-RU: Сядьте на пятки, вытянитесь руками вперёд, дышите.
+  en-US: Sit back on your heels, reach forward, breathe.
+  es-ES: Siéntate sobre los talones, estira los brazos hacia delante y respira.
+dosage:
+  measure: breaths
+  amount: 8
+  tempoSeconds: 6
+defaultPhase: cooldown

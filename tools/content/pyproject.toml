@@ -1,0 +1,22 @@
+[project]
+name = "powerspot-content"
+version = "0.1.0"
+description = "PowerSpot content pipeline: validate, lock, approve and build content bundles (infra ADR-0005)."
+requires-python = ">=3.14"
+dependencies = ["PyYAML>=6", "jsonschema>=4.23", "markdown-it-py>=3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+psc = "powerspot_content.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["powerspot_content"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

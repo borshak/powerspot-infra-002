@@ -1,0 +1,132 @@
+import json
+import shutil
+import struct
+from pathlib import Path
+
+import pytest
+
+from powerspot_content import pipeline
+from powerspot_content.markdown_subset import disallowed
+from powerspot_content.model import load
+from powerspot_content.cli import main
+
+REPO = Path(__file__).resolve().parents[3]
+CONTENT = REPO / "content"
+CASES = json.loads((REPO / "contracts/content/examples/markdown-cases.json").read_text(encoding="utf-8"))["cases"]
+
+
+@pytest.fixture
+def content_dir(tmp_path: Path) -> Path:
+    d = tmp_path / "content"
+    shutil.copytree(CONTENT, d)
+    return d
+
+
+def edit(path: Path, old: str, new: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    assert old in text, old
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+
+
+@pytest.mark.parametrize("case", CASES, ids=[c["md"][:30] for c in CASES])
+def test_markdown_subset_agrees_with_shared_cases(case):
+    assert disallowed(case["md"]) == case["disallowed"]
+
+
+def test_our_content_is_clean():
+    problems = pipeline.validate(load(CONTENT))
+    assert [str(p) for p in problems] == []
+
+
+def test_lock_bumps_revision_only_for_changed_items(content_dir):
+    edit(content_dir / "exercises/cat-cow.yaml", "amount: 6", "amount: 8")
+    assert pipeline.validate(load(content_dir))  # stale lock is an error
+    changes = pipeline.lock(load(content_dir))
+    assert changes == ["changed exercise cat-cow r2"]
+    assert pipeline.validate(load(content_dir)) == []
+
+
+def test_approval_is_bound_to_the_text_of_its_locale(content_dir):
+    c = load(content_dir)
+    pipeline.approve(c, ["all"], ["uk-UA", "en-US"], by="tester")
+    st = {r["slug"]: r["locales"] for r in pipeline.status(load(content_dir))}
+    assert st["cat-cow"] == {"uk-UA": "approved", "ru-RU": "draft", "en-US": "approved", "es-ES": "draft"}
+
+    edit(content_dir / "exercises/cat-cow.yaml", "en-US: Cat-cow", "en-US: Cat and cow")
+    pipeline.lock(load(content_dir))
+    st = {r["slug"]: r["locales"] for r in pipeline.status(load(content_dir))}
+    assert st["cat-cow"]["en-US"] == "stale"  # only the edited locale needs a new look
+    assert st["cat-cow"]["uk-UA"] == "approved"
+
+    edit(content_dir / "exercises/cat-cow.yaml", "amount: 6", "amount: 7")
+    pipeline.lock(load(content_dir))
+    st = {r["slug"]: r["locales"] for r in pipeline.status(load(content_dir))}
+    assert st["cat-cow"]["uk-UA"] == "stale"  # a non-text change concerns every locale
+
+
+def test_build_publishes_only_approved_locales(content_dir, tmp_path):
+    pipeline.approve(load(content_dir), ["all"], ["en-US"], by="tester")
+    out = tmp_path / "out"
+    assert pipeline.build(load(content_dir), out, drafts=False, version="2026-11-29.1") == []
+    bundle = json.loads((out / "bundle.json").read_text(encoding="utf-8"))
+    titles = [e["title"] for e in bundle["exercises"]]
+    assert titles and all(set(t) == {"en-US"} for t in titles)
+    assert "extensions" not in bundle["bundle"]
+
+
+def test_build_refuses_references_to_unpublished_items(content_dir, tmp_path):
+    c = load(content_dir)
+    targets = [item["slug"] for kind, item in c.all_items() if item["slug"] != "half-forward-fold"]
+    pipeline.approve(c, targets, ["en-US"], by="tester")
+    problems = pipeline.build(load(content_dir), tmp_path / "out", drafts=False, version="2026-11-29.1")
+    assert any("half-forward-fold" in str(p) for p in problems)
+
+
+def test_drafts_build_is_marked(content_dir, tmp_path):
+    assert pipeline.build(load(content_dir), tmp_path / "out", drafts=True, version="2026-11-29.1") == []
+    bundle = json.loads((tmp_path / "out/bundle.json").read_text(encoding="utf-8"))
+    assert bundle["bundle"]["extensions"] == {"powerspot.build": {"drafts": True}}
+    assert len(bundle["exercises"]) == 8
+
+
+def test_unknown_slug_and_variant_cycle_are_errors(content_dir):
+    edit(content_dir / "sessions/desk-break.yaml", "exercise: shoulder-circles", "exercise: shoulder-circlez")
+    edit(content_dir / "exercises/half-forward-fold.yaml", "harderVariant: forward-fold", "harderVariant: forward-fold\neasierVariant: forward-fold")
+    pipeline.lock(load(content_dir))
+    msgs = [str(p) for p in pipeline.validate(load(content_dir))]
+    assert any("unknown exercise 'shoulder-circlez'" in m for m in msgs)
+    assert any("easierVariant chain forms a cycle" in m for m in msgs)
+
+
+def test_markdown_outside_the_subset_is_rejected(content_dir):
+    edit(content_dir / "exercises/forward-fold.yaml", "### Technique", "# Technique\n\n    <script>x</script>")
+    pipeline.lock(load(content_dir))
+    msgs = [str(p) for p in pipeline.validate(load(content_dir))]
+    assert any("forward-fold description.en-US" in m and "heading1" in m for m in msgs)
+
+
+def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
+    gif = b"GIF89a" + struct.pack("<HH", 320, 240) + b"\x00" * 20
+    (content_dir / "media/neck.gif").write_bytes(gif)
+    edit(
+        content_dir / "exercises/neck-rolls.yaml",
+        "defaultPhase: warmup",
+        "defaultPhase: warmup\nmedia:\n- file: neck.gif\n  kind: animation\n  alt:\n    en-US: Neck rolls\n    ru-RU: Вращения шеей\n    uk-UA: Оберти шиєю\n    es-ES: Giros de cuello",
+    )
+    pipeline.lock(load(content_dir))
+    out = tmp_path / "out"
+    assert pipeline.build(load(content_dir), out, drafts=True, version="2026-11-29.1") == []
+    bundle = json.loads((out / "bundle.json").read_text(encoding="utf-8"))
+    (asset,) = bundle["media"]
+    assert asset["key"].startswith("sha256/") and asset["key"].endswith(".gif")
+    assert (asset["width"], asset["height"], asset["contentType"]) == (320, 240, "image/gif")
+    assert (out / "media" / asset["key"]).read_bytes() == gif
+
+
+def test_new_creates_an_item_with_uuid7_and_all_locales(content_dir):
+    assert main(["--content", str(content_dir), "new", "exercises", "plank"]) == 0
+    text = (content_dir / "exercises/plank.yaml").read_text(encoding="utf-8")
+    assert "id: " in text and "uk-UA: ''" in text and "es-ES: ''" in text
+    pipeline.lock(load(content_dir))
+    msgs = [str(p) for p in pipeline.validate(load(content_dir))]
+    assert any("plank" in m and "unknown discipline" in m for m in msgs)

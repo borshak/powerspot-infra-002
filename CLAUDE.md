@@ -48,7 +48,9 @@
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md) — термины предметной области и их имена в коде.
 - [`docs/adr/`](docs/adr/README.md) — постоянные решения, которые дорого переигрывать.
 - [`docs/specs/`](docs/specs/) — живые спецификации доменной логики (формулы, правила, константы).
-- [`contracts/content/`](contracts/content/) — JSON Schema контента.
+- [`contracts/content/`](contracts/content/) — JSON Schema контента и общие примеры (бандл, Markdown).
+- [`content/`](content/) — наш контент (YAML), [`tools/content/`](tools/content/README.md) — пайплайн `psc`.
+  Апрув (`psc approve`) — действие человека; ИИ его не выполняет от чужого имени.
 
 ## Константы — не в коде, а в конфигурации домена
 

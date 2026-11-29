@@ -1,0 +1,24 @@
+id: 01a227b5-dc86-75ea-92fa-90956b4cf191
+slug: shoulder-circles
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Кола плечима
+  ru-RU: Круги плечами
+  en-US: Shoulder circles
+  es-ES: Círculos de hombros
+summary:
+  uk-UA: Великі кола плечима вперед і назад.
+  ru-RU: Большие круги плечами вперёд и назад.
+  en-US: Big shoulder circles forwards and back.
+  es-ES: Círculos amplios de hombros hacia delante y atrás.
+dosage:
+  measure: reps
+  amount: 10
+  tempoSeconds: 2
+  progression:
+    step: 2
+    min: 6
+    max: 20
+defaultPhase: warmup

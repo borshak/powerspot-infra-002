@@ -1,0 +1,33 @@
+id: 01a227b5-dc86-75ea-92fa-909c26980424
+slug: morning-stretch
+status: active
+kind: full
+title:
+  uk-UA: Ранкова розтяжка
+  ru-RU: Утренняя растяжка
+  en-US: Morning stretch
+  es-ES: Estiramiento matutino
+summary:
+  uk-UA: 'Повне ранкове тренування: розминка, нахили, присід.'
+  ru-RU: 'Полная утренняя тренировка: разминка, наклоны, присед.'
+  en-US: 'A full morning session: warm-up, folds, squat.'
+  es-ES: 'Una sesión matutina completa: calentamiento, flexiones, sentadilla.'
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: hip-circles
+- phase: leadIn
+  exercise: half-forward-fold
+  retire:
+    after: 5
+- phase: main
+  exercise: forward-fold
+- phase: main
+  exercise: cat-cow
+- phase: main
+  exercise: deep-squat-hold
+- phase: cooldown
+  exercise: childs-pose

@@ -1,0 +1,19 @@
+id: 01a227b5-dc87-71e1-8cfe-ea7e80105923
+slug: hips-break
+status: active
+kind: short
+title:
+  uk-UA: Розминка для стегон
+  ru-RU: Разминка для бёдер
+  en-US: Hips break
+  es-ES: Pausa para la cadera
+summary:
+  uk-UA: Рухливість стегон і спини.
+  ru-RU: Подвижность бёдер и спины.
+  en-US: Hip and back mobility.
+  es-ES: Movilidad de cadera y espalda.
+blocks:
+- phase: warmup
+  exercise: hip-circles
+- phase: main
+  exercise: cat-cow
