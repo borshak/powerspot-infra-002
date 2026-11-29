@@ -7,7 +7,8 @@
 | Путь | Что |
 | --- | --- |
 | [`caddy/Caddyfile`](caddy/Caddyfile) | сайт на любом сервере с Caddy; адрес и каталог — из окружения |
-| [`caddy/powerspot.site.caddyfile`](caddy/powerspot.site.caddyfile) | **сгенерирован** fe-002 (`npm run edge:caddy`), руками не править |
+| [`caddy/powerspot.site.caddyfile`](caddy/powerspot.site.caddyfile) | **сгенерирован** fe-002 (`npm run edge:generate`), руками не править |
+| [`edge-contract.json`](edge-contract.json) | **сгенерирован** там же: контракт края данными — для исполнителей не на TS (будущий Go-сервер, ADR-0008 D7) |
 | [`cloudfront/viewer-request.js`](cloudfront/viewer-request.js) | CloudFront Function: маршруты клиента → `index.html` |
 
 ## Локальная проверка (как будет на сервере)
