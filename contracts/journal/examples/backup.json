@@ -1,0 +1,69 @@
+{
+  "format": "powerspot.journal",
+  "formatVersion": 1,
+  "exportedAt": 1764432000000,
+  "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+  "app": { "name": "powerspot-web", "version": "0.1.0" },
+  "events": [
+    {
+      "id": "019ad0b5-4c00-7000-8000-000000000001",
+      "type": "settings.changed",
+      "at": 1764403200000,
+      "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+      "source": "user",
+      "schema": 1,
+      "payload": { "key": "locale", "value": "es-ES" }
+    },
+    {
+      "id": "019ad0b5-4c01-7000-8000-000000000002",
+      "type": "practice.started",
+      "at": 1764403260000,
+      "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+      "source": "user",
+      "schema": 1,
+      "payload": {
+        "practiceId": "019ad0b5-4c01-7000-8000-0000000000a1",
+        "session": { "id": "019ad0b5-0000-7000-8000-00000000c001", "revision": 1 },
+        "kind": "short",
+        "stepCount": 1,
+        "plannedEffortSeconds": 30
+      }
+    },
+    {
+      "id": "019ad0b5-4c02-7000-8000-000000000003",
+      "type": "step.completed",
+      "at": 1764403300000,
+      "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+      "source": "user",
+      "schema": 1,
+      "payload": {
+        "practiceId": "019ad0b5-4c01-7000-8000-0000000000a1",
+        "stepId": "s1",
+        "exercise": { "id": "019ad0b5-0000-7000-8000-00000000e001", "revision": 2 },
+        "phase": "main",
+        "difficulty": 2,
+        "measure": "hold",
+        "planned": 30,
+        "tempoSeconds": 1
+      }
+    },
+    {
+      "id": "019ad0b5-4c03-7000-8000-000000000004",
+      "type": "practice.completed",
+      "at": 1764403310000,
+      "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+      "source": "user",
+      "schema": 1,
+      "payload": { "practiceId": "019ad0b5-4c01-7000-8000-0000000000a1" }
+    },
+    {
+      "id": "019ad0b5-4c04-7000-8000-000000000005",
+      "type": "future.thing",
+      "at": 1764403320000,
+      "deviceId": "019ad0b5-4c00-7a10-8b2c-0d9e3f4a5b6c",
+      "source": "sensor",
+      "schema": 3,
+      "payload": { "note": "an event type a newer client wrote; older readers keep it and ignore it" }
+    }
+  ]
+}

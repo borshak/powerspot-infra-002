@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://powerspot.invalid/contracts/journal/backup.schema.json",
+  "title": "PowerSpot journal backup",
+  "description": "A file with a person's practice journal: export from one installation, import into another (or into a future backend at first sync). See docs/adr/0002 D7. Import is a set union by event id; unknown event types are kept as facts and ignored by readers that do not know them.",
+  "type": "object",
+  "required": ["format", "formatVersion", "exportedAt", "deviceId", "events"],
+  "additionalProperties": true,
+  "properties": {
+    "format": { "const": "powerspot.journal" },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of the file envelope. Readers accept their own major and refuse newer ones."
+    },
+    "exportedAt": { "type": "integer", "minimum": 0, "description": "Unix ms, UTC" },
+    "deviceId": { "type": "string", "minLength": 1, "description": "Installation that wrote the file" },
+    "app": {
+      "type": "object",
+      "description": "Informational: which client wrote the file",
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Event" }
+    }
+  },
+  "$defs": {
+    "Event": {
+      "type": "object",
+      "description": "Journal event envelope (ADR-0002 D1). Payload shapes per type are versioned by `schema` and described in the ADR and the client code.",
+      "required": ["id", "type", "at", "deviceId", "source", "schema", "payload"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "UUIDv7, lowercase",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "type": { "type": "string", "pattern": "^[a-z][a-zA-Z]*(\\.[a-z][a-zA-Z]*)+$" },
+        "at": { "type": "integer", "minimum": 0, "description": "Unix ms, UTC" },
+        "deviceId": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["user", "system", "sensor"] },
+        "schema": { "type": "integer", "minimum": 1 },
+        "payload": { "type": "object" }
+      }
+    }
+  }
+}
