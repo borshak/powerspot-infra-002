@@ -139,3 +139,11 @@ def test_every_demo_exercise_has_an_illustration_with_alt_in_all_locales():
         assert e.get("media"), e["slug"]
         assert set(e["media"][0]["alt"]) == set(c.locales), e["slug"]
         assert c.media[e["media"][0]["key"]].width == 320
+
+
+def test_contract_example_bundle_satisfies_the_schema():
+    from jsonschema import Draft202012Validator
+
+    schema = json.loads((REPO / "contracts/content/content.schema.json").read_text(encoding="utf-8"))
+    example = json.loads((REPO / "contracts/content/examples/minimal-bundle.json").read_text(encoding="utf-8"))
+    assert [e.message for e in Draft202012Validator(schema).iter_errors(example)] == []
