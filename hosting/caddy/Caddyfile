@@ -1,0 +1,33 @@
+# PowerSpot static site on any host with Caddy (infra ADR-0008). The headers come from the generated
+# snippet (fe-002 edge contract); this file only says where the files are and how routes resolve.
+#
+# Environment:
+#   POWERSPOT_SITE_ADDRESS  site address: a domain (automatic HTTPS) or `:4280` for a local check
+#   POWERSPOT_ROOT          directory with the built site (fe-002 apps/web/dist)
+#   POWERSPOT_CADDY_GLOBAL  extra global options, e.g. `local_certs` for a local HTTPS check; empty in production
+{
+	{$POWERSPOT_CADDY_GLOBAL}
+}
+
+# Defines the snippets (powerspot_site, powerspot_stand, powerspot_errors).
+import powerspot.site.caddyfile
+
+{$POWERSPOT_SITE_ADDRESS} {
+	import powerspot_site
+	# A test stand stays out of search engines; remove for production.
+	import powerspot_stand
+
+	root * {$POWERSPOT_ROOT}
+	encode zstd gzip
+
+	# Client-side routes (/settings, /practice/…) have no dot and get the app shell. Files always
+	# have an extension: a missing asset is an honest 404, never index.html with an immutable header.
+	@route path_regexp route ^[^.]*$
+	rewrite @route /index.html
+
+	file_server
+
+	handle_errors {
+		import powerspot_errors
+	}
+}

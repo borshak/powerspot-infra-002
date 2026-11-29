@@ -49,6 +49,9 @@
 - [`docs/adr/`](docs/adr/README.md) — постоянные решения, которые дорого переигрывать.
 - [`docs/specs/`](docs/specs/) — живые спецификации доменной логики (формулы, правила, константы).
 - [`contracts/content/`](contracts/content/) — JSON Schema контента и общие примеры (бандл, Markdown).
+- [`docs/WORK_ORDER.md`](docs/WORK_ORDER.md) — сквозной порядок работ: что следующее и почему.
+- [`contracts/journal/`](contracts/journal/) — формат файла резервной копии журнала.
+- [`hosting/`](hosting/README.md) — исполнители контракта края (Caddy, CloudFront); сниппет Caddy генерирует fe-002.
 - [`content/`](content/) — наш контент (YAML), [`tools/content/`](tools/content/README.md) — пайплайн `psc`.
   Апрув (`psc approve`) — действие человека; ИИ его не выполняет от чужого имени.
 
