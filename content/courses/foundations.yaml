@@ -1,0 +1,17 @@
+id: 01a227b5-dc87-71e1-8cfe-ea7f1d558c56
+slug: foundations
+status: active
+title:
+  uk-UA: Основи
+  ru-RU: Основы
+  en-US: Foundations
+  es-ES: Fundamentos
+summary:
+  uk-UA: Щоденна база гнучкості.
+  ru-RU: Ежедневная база гибкости.
+  en-US: A daily flexibility base.
+  es-ES: Una base diaria de flexibilidad.
+sessions:
+- morning-stretch
+- desk-break
+- hips-break

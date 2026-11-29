@@ -1,0 +1,58 @@
+id: 01a227b5-dc86-75ea-92fa-909413001ff3
+slug: neck-rolls
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Оберти шиєю
+  ru-RU: Вращения шеей
+  en-US: Neck rolls
+  es-ES: Giros de cuello
+summary:
+  uk-UA: Повільні кола головою, плечі розслаблені.
+  ru-RU: Медленные круги головой, плечи расслаблены.
+  en-US: Slow head circles with relaxed shoulders.
+  es-ES: Círculos lentos con la cabeza, hombros relajados.
+description:
+  uk-UA: |-
+    Сядьте або встаньте рівно.
+
+    - Опустіть підборіддя до грудей.
+    - Ведіть голову по колу, **не закидаючи** її назад різко.
+    - Дихайте рівно.
+  ru-RU: |-
+    Сядьте или встаньте ровно.
+
+    - Опустите подбородок к груди.
+    - Ведите голову по кругу, **не запрокидывая** её резко назад.
+    - Дышите ровно.
+  en-US: |-
+    Sit or stand tall.
+
+    - Drop your chin towards your chest.
+    - Roll your head in a circle **without throwing** it back.
+    - Keep breathing evenly.
+  es-ES: |-
+    Siéntate o ponte de pie con la espalda recta.
+
+    - Baja la barbilla hacia el pecho.
+    - Gira la cabeza en círculo **sin echarla** bruscamente hacia atrás.
+    - Respira de forma regular.
+media:
+- file: neck-rolls.png
+  kind: animation
+  alt:
+    uk-UA: Схематична фігура повільно обертає головою
+    ru-RU: Схематичная фигура медленно вращает головой
+    en-US: A schematic figure slowly rolls its head
+    es-ES: Una figura esquemática gira la cabeza despacio
+dosage:
+  measure: reps
+  amount: 5
+  sides: each
+  tempoSeconds: 4
+  progression:
+    step: 1
+    min: 3
+    max: 10
+defaultPhase: warmup

@@ -1,0 +1,21 @@
+id: 01a227b5-dc87-71e1-8cfe-ea7da0a4758f
+slug: desk-break
+status: active
+kind: short
+title:
+  uk-UA: Перерва від столу
+  ru-RU: Перерыв от стола
+  en-US: Desk break
+  es-ES: Pausa del escritorio
+summary:
+  uk-UA: Коротка розминка для шиї та плечей.
+  ru-RU: Короткая разминка для шеи и плеч.
+  en-US: A short break for neck and shoulders.
+  es-ES: Una pausa breve para cuello y hombros.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+  dosage:
+    amount: 3
+- phase: warmup
+  exercise: shoulder-circles

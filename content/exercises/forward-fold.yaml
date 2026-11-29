@@ -1,0 +1,80 @@
+id: 01a227b5-dc86-75ea-92fa-9097f302577e
+slug: forward-fold
+status: active
+discipline: stretching
+difficulty: 2
+title:
+  uk-UA: Нахил уперед
+  ru-RU: Наклон вперёд
+  en-US: Forward fold
+  es-ES: Flexión hacia delante
+summary:
+  uk-UA: Повний нахил із розслабленою шиєю.
+  ru-RU: Полный наклон с расслабленной шеей.
+  en-US: A full fold with a relaxed neck.
+  es-ES: Flexión completa con el cuello relajado.
+description:
+  uk-UA: |-
+    ### Техніка
+
+    Нахиляйтеся від тазу, а не від попереку.
+
+    - Коліна **м'які**.
+    - Видих — на опусканні.
+
+    > Не тягніться силою: дайте вазі тіла працювати.
+  ru-RU: |-
+    ### Техника
+
+    Наклоняйтесь от таза, а не от поясницы.
+
+    - Колени **мягкие**.
+    - Выдох — на опускании.
+
+    > Не тянитесь силой: дайте весу тела работать.
+  en-US: |-
+    ### Technique
+
+    Hinge from the hips, not the lower back.
+
+    - Keep the knees **soft**.
+    - Exhale as you lower.
+
+    > Don't force it: let the weight of your body do the work.
+  es-ES: |-
+    ### Técnica
+
+    Inclínate desde la cadera, no desde la zona lumbar.
+
+    - Rodillas **suaves**.
+    - Exhala al bajar.
+
+    > No fuerces: deja que el peso del cuerpo trabaje.
+media:
+- file: forward-fold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура плавно нахиляється вперед, долоні до підлоги
+    ru-RU: Фигура плавно наклоняется вперёд, ладони к полу
+    en-US: The figure folds forward, palms towards the floor
+    es-ES: La figura se inclina hacia delante, palmas hacia el suelo
+dosage:
+  measure: hold
+  amount: 30
+  sets: 2
+  restSeconds: 15
+  progression:
+    step: 10
+    min: 20
+    max: 90
+defaultPhase: main
+resources:
+- url: https://en.wikipedia.org/wiki/Uttanasana
+  kind: article
+  locale: en
+  title:
+    uk-UA: 'Стаття: уттанасана'
+    ru-RU: 'Статья: уттанасана'
+    en-US: 'Article: Uttanasana'
+    es-ES: 'Artículo: Uttanasana'
+easierVariant: half-forward-fold

@@ -1,0 +1,23 @@
+{
+  "description": "Shared cases for the restricted Markdown subset (docs/specs/rich-text.md). Both the pipeline (Python) and the client core (TS) must report exactly these disallowed node names.",
+  "cases": [
+    { "md": "ok **fine** *x* [l](https://a.b)\n\n- a\n  - b\n\n> q\n\n### H3\n\n#### H4", "disallowed": [] },
+    { "md": "line  \nbreak", "disallowed": [] },
+    { "md": "bare https://a.b url stays text", "disallowed": [] },
+    { "md": "1. one\n2. two", "disallowed": [] },
+    { "md": "# h1", "disallowed": ["heading1"] },
+    { "md": "## h2", "disallowed": ["heading2"] },
+    { "md": "##### h5", "disallowed": ["heading5"] },
+    { "md": "<b>x</b>", "disallowed": ["html"] },
+    { "md": "text <span>x</span> text", "disallowed": ["html"] },
+    { "md": "![i](https://a/i.png)", "disallowed": ["image"] },
+    { "md": "[j](javascript:x)", "disallowed": ["linkScheme"] },
+    { "md": "[h](http://a.b)", "disallowed": ["linkScheme"] },
+    { "md": "```\ncode\n```", "disallowed": ["code"] },
+    { "md": "    indented code", "disallowed": ["code"] },
+    { "md": "inline `code`", "disallowed": ["inlineCode"] },
+    { "md": "- a\n  - b\n    - c", "disallowed": ["listDepth"] },
+    { "md": "a\n\n---\n\nb", "disallowed": ["thematicBreak"] },
+    { "md": "[x][1]\n\n[1]: https://a.b", "disallowed": ["definition", "linkReference"] }
+  ]
+}

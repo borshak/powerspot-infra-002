@@ -1,0 +1,32 @@
+id: 01a227b5-dc86-75ea-92fa-90981c2406b1
+slug: half-forward-fold
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Напівнахил
+  ru-RU: Полунаклон
+  en-US: Half forward fold
+  es-ES: Media flexión
+summary:
+  uk-UA: Нахил із рівною спиною до паралелі з підлогою.
+  ru-RU: Наклон с ровной спиной до параллели с полом.
+  en-US: Flat-back hinge to parallel with the floor.
+  es-ES: Flexión con espalda recta hasta quedar paralelo al suelo.
+media:
+- file: half-forward-fold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура нахиляється з рівною спиною до паралелі з підлогою
+    ru-RU: Фигура наклоняется с ровной спиной до параллели с полом
+    en-US: The figure hinges with a flat back until parallel to the floor
+    es-ES: La figura se inclina con la espalda recta hasta quedar paralela al suelo
+dosage:
+  measure: hold
+  amount: 20
+  sets: 2
+  restSeconds: 10
+defaultPhase: leadIn
+leadsInto:
+- forward-fold
+harderVariant: forward-fold

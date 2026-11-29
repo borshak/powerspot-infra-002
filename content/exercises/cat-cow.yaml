@@ -1,0 +1,32 @@
+id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
+slug: cat-cow
+status: active
+discipline: stretching
+difficulty: 1
+title:
+  uk-UA: Кішка-корова
+  ru-RU: Кошка-корова
+  en-US: Cat-cow
+  es-ES: Gato-vaca
+summary:
+  uk-UA: 'На четвереньках: прогин і округлення спини з диханням.'
+  ru-RU: 'На четвереньках: прогиб и округление спины с дыханием.'
+  en-US: 'On all fours: arch and round the back with the breath.'
+  es-ES: 'A cuatro patas: arquea y redondea la espalda con la respiración.'
+media:
+- file: cat-cow.png
+  kind: animation
+  alt:
+    uk-UA: На четвереньках фігура по черзі прогинає й округлює спину
+    ru-RU: На четвереньках фигура поочерёдно прогибает и округляет спину
+    en-US: On all fours the figure arches and rounds its back
+    es-ES: A cuatro patas, la figura arquea y redondea la espalda
+dosage:
+  measure: breaths
+  amount: 6
+  tempoSeconds: 6
+  progression:
+    step: 2
+    min: 4
+    max: 12
+defaultPhase: main

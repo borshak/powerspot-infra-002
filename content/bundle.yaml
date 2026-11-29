@@ -1,0 +1,11 @@
+id: 01a227b5-dc87-71e1-8cfe-ea80d310345d
+publisher:
+  id: 01a227b5-dc87-71e1-8cfe-ea8103a40e2f
+  name: PowerSpot
+license: CC-BY-SA-4.0
+locales:
+- uk-UA
+- ru-RU
+- en-US
+- es-ES
+dependsOn: []

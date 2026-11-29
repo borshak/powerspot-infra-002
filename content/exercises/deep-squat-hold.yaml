@@ -1,0 +1,33 @@
+id: 01a227b5-dc86-75ea-92fa-909af3b525f1
+slug: deep-squat-hold
+status: active
+discipline: stretching
+difficulty: 3
+title:
+  uk-UA: Глибокий присід
+  ru-RU: Глубокий присед
+  en-US: Deep squat hold
+  es-ES: Sentadilla profunda
+summary:
+  uk-UA: Утримуйте глибокий присід, п'яти на підлозі.
+  ru-RU: Удерживайте глубокий присед, пятки на полу.
+  en-US: Hold a deep squat with heels down.
+  es-ES: Mantén una sentadilla profunda con los talones en el suelo.
+media:
+- file: deep-squat-hold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура опускається в глибокий присід і утримує його
+    ru-RU: Фигура опускается в глубокий присед и удерживает его
+    en-US: The figure lowers into a deep squat and holds it
+    es-ES: La figura baja a una sentadilla profunda y la mantiene
+dosage:
+  measure: hold
+  amount: 30
+  sets: 2
+  restSeconds: 20
+  progression:
+    step: 10
+    min: 15
+    max: 120
+defaultPhase: main

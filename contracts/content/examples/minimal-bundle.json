@@ -1,0 +1,240 @@
+{
+  "bundle": {
+    "id": "01a227a0-1707-7692-86f2-44dd844c8e42",
+    "version": "2026-11-29.1",
+    "schemaVersion": "1.0.0",
+    "publisher": {
+      "id": "01a227a0-1707-7692-86f2-44de1103069b",
+      "name": "PowerSpot"
+    },
+    "license": "CC-BY-SA-4.0",
+    "dependsOn": [],
+    "generatedAt": "2026-11-29T12:00:00Z"
+  },
+  "locales": [
+    "uk-UA",
+    "ru-RU",
+    "en-US",
+    "es-ES"
+  ],
+  "disciplines": [
+    {
+      "id": "01a2279d-8337-7629-b6a8-a897c0a0c796",
+      "slug": "stretch",
+      "revision": 1,
+      "status": "active",
+      "title": {
+        "uk-UA": "Розтяжка",
+        "ru-RU": "Растяжка",
+        "en-US": "Stretching",
+        "es-ES": "Estiramiento"
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "01a2279d-8337-7629-b6a8-a898fe9a9bac",
+      "slug": "neck-rolls",
+      "revision": 1,
+      "status": "active",
+      "discipline": "01a2279d-8337-7629-b6a8-a897c0a0c796",
+      "difficulty": 1,
+      "defaultPhase": "warmup",
+      "title": {
+        "uk-UA": "Оберти шиєю",
+        "ru-RU": "Вращения шеей",
+        "en-US": "Neck rolls",
+        "es-ES": "Giros de cuello"
+      },
+      "summary": {
+        "uk-UA": "Повільні оберти головою для розминки шиї.",
+        "ru-RU": "Медленные вращения головой для разминки шеи.",
+        "en-US": "Slow head circles to warm up the neck.",
+        "es-ES": "Giros lentos de cabeza para calentar el cuello."
+      },
+      "description": {
+        "uk-UA": "Повільно обертайте головою по колу.",
+        "ru-RU": "Медленно вращайте головой по кругу.",
+        "en-US": "Slowly roll your head in a circle.",
+        "es-ES": "Gira la cabeza lentamente en círculo."
+      },
+      "dosage": {
+        "measure": "reps",
+        "amount": 8,
+        "sides": "each",
+        "tempoSeconds": 4,
+        "progression": {
+          "step": 2,
+          "min": 4,
+          "max": 16
+        }
+      },
+      "extensions": {
+        "org.example.notes": {
+          "authorComment": "demo of a publisher extension"
+        }
+      }
+    },
+    {
+      "id": "01a2279d-8337-7629-b6a8-a8992caa3e6d",
+      "slug": "half-forward-fold",
+      "revision": 1,
+      "status": "active",
+      "discipline": "01a2279d-8337-7629-b6a8-a897c0a0c796",
+      "difficulty": 1,
+      "defaultPhase": "leadIn",
+      "title": {
+        "uk-UA": "Напівнахил",
+        "ru-RU": "Полунаклон",
+        "en-US": "Half forward fold",
+        "es-ES": "Media flexión hacia delante"
+      },
+      "summary": {
+        "uk-UA": "Нахил з рівною спиною до паралелі з підлогою.",
+        "ru-RU": "Наклон с ровной спиной до параллели с полом.",
+        "en-US": "Flat-back hinge to parallel with the floor.",
+        "es-ES": "Flexión con la espalda recta hasta quedar paralelo al suelo."
+      },
+      "description": {
+        "uk-UA": "Нахиліться вперед з рівною спиною до паралелі з підлогою.",
+        "ru-RU": "Наклонитесь вперёд с ровной спиной до параллели с полом.",
+        "en-US": "Hinge forward with a flat back until parallel to the floor.",
+        "es-ES": "Inclínate hacia delante con la espalda recta hasta quedar paralelo al suelo."
+      },
+      "dosage": {
+        "measure": "hold",
+        "amount": 20,
+        "sets": 2,
+        "restSeconds": 10
+      },
+      "leadsInto": [
+        "01a2279d-8337-7629-b6a8-a89a84727ce5"
+      ],
+      "harderVariant": "01a2279d-8337-7629-b6a8-a89a84727ce5"
+    },
+    {
+      "id": "01a2279d-8337-7629-b6a8-a89a84727ce5",
+      "slug": "forward-fold",
+      "revision": 1,
+      "status": "active",
+      "discipline": "01a2279d-8337-7629-b6a8-a897c0a0c796",
+      "difficulty": 2,
+      "defaultPhase": "main",
+      "title": {
+        "uk-UA": "Нахил вперед",
+        "ru-RU": "Наклон вперёд",
+        "en-US": "Forward fold",
+        "es-ES": "Flexión hacia delante"
+      },
+      "summary": {
+        "uk-UA": "Повний нахил уперед з розслабленою шиєю.",
+        "ru-RU": "Полный наклон вперёд с расслабленной шеей.",
+        "en-US": "Full forward fold with a relaxed neck.",
+        "es-ES": "Flexión completa hacia delante con el cuello relajado."
+      },
+      "description": {
+        "uk-UA": "Повільно нахиліться вперед, розслабивши шию.\n\n- Коліна **м'які**, не замкнені.\n- Видихайте на опусканні.\n\nДетальніше про техніку — у [розборі нахилу](https://example.org/forward-fold).",
+        "ru-RU": "Медленно наклонитесь вперёд, расслабив шею.\n\n- Колени **мягкие**, не замкнуты.\n- Выдыхайте на опускании.\n\nПодробнее о технике — в [разборе наклона](https://example.org/forward-fold).",
+        "en-US": "Slowly fold forward, letting your neck relax.\n\n- Keep your knees **soft**, not locked.\n- Exhale as you lower.\n\nMore on the technique in this [forward fold breakdown](https://example.org/forward-fold).",
+        "es-ES": "Inclínate lentamente hacia delante, relajando el cuello.\n\n- Rodillas **suaves**, sin bloquear.\n- Exhala al bajar.\n\nMás sobre la técnica en este [análisis de la flexión](https://example.org/forward-fold)."
+      },
+      "resources": [
+        {
+          "url": "https://example.org/forward-fold-video",
+          "kind": "video",
+          "locale": "en",
+          "title": {
+            "uk-UA": "Відео: нахил уперед",
+            "ru-RU": "Видео: наклон вперёд",
+            "en-US": "Video: forward fold",
+            "es-ES": "Vídeo: flexión hacia delante"
+          }
+        }
+      ],
+      "dosage": {
+        "measure": "hold",
+        "amount": 30,
+        "sets": 2,
+        "restSeconds": 15,
+        "progression": {
+          "step": 10,
+          "min": 15,
+          "max": 90
+        }
+      },
+      "easierVariant": "01a2279d-8337-7629-b6a8-a8992caa3e6d"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "01a2279d-8337-7629-b6a8-a89b6f49c7e2",
+      "slug": "morning-stretch",
+      "revision": 1,
+      "status": "active",
+      "kind": "full",
+      "title": {
+        "uk-UA": "Ранкова розтяжка",
+        "ru-RU": "Утренняя растяжка",
+        "en-US": "Morning stretch",
+        "es-ES": "Estiramiento matutino"
+      },
+      "blocks": [
+        {
+          "phase": "warmup",
+          "exercise": "01a2279d-8337-7629-b6a8-a898fe9a9bac"
+        },
+        {
+          "phase": "leadIn",
+          "exercise": "01a2279d-8337-7629-b6a8-a8992caa3e6d",
+          "retire": {
+            "after": 5
+          }
+        },
+        {
+          "phase": "main",
+          "exercise": "01a2279d-8337-7629-b6a8-a89a84727ce5"
+        }
+      ]
+    },
+    {
+      "id": "01a2279d-8337-7629-b6a8-a89c98de1ee8",
+      "slug": "neck-break",
+      "revision": 1,
+      "status": "active",
+      "kind": "short",
+      "title": {
+        "uk-UA": "Розминка для шиї",
+        "ru-RU": "Разминка для шеи",
+        "en-US": "Neck break",
+        "es-ES": "Pausa para el cuello"
+      },
+      "blocks": [
+        {
+          "phase": "warmup",
+          "exercise": "01a2279d-8337-7629-b6a8-a898fe9a9bac",
+          "dosage": {
+            "amount": 6
+          }
+        }
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "01a2279d-8337-7629-b6a8-a89db8b628dc",
+      "slug": "foundations",
+      "revision": 1,
+      "status": "active",
+      "title": {
+        "uk-UA": "Основи",
+        "ru-RU": "Основы",
+        "en-US": "Foundations",
+        "es-ES": "Fundamentos"
+      },
+      "sessions": [
+        "01a2279d-8337-7629-b6a8-a89b6f49c7e2"
+      ]
+    }
+  ],
+  "media": []
+}
