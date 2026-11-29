@@ -13,6 +13,14 @@ summary:
   ru-RU: Сядьте на пятки, вытянитесь руками вперёд, дышите.
   en-US: Sit back on your heels, reach forward, breathe.
   es-ES: Siéntate sobre los talones, estira los brazos hacia delante y respira.
+media:
+- file: childs-pose.png
+  kind: animation
+  alt:
+    uk-UA: Фігура сідає на п’яти й витягується вперед, спокійно дихаючи
+    ru-RU: Фигура садится на пятки и вытягивается вперёд, спокойно дыша
+    en-US: The figure sits back on its heels and reaches forward, breathing calmly
+    es-ES: La figura se sienta sobre los talones y se estira hacia delante respirando con calma
 dosage:
   measure: breaths
   amount: 8

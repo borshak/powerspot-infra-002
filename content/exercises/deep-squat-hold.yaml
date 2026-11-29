@@ -13,6 +13,14 @@ summary:
   ru-RU: Удерживайте глубокий присед, пятки на полу.
   en-US: Hold a deep squat with heels down.
   es-ES: Mantén una sentadilla profunda con los talones en el suelo.
+media:
+- file: deep-squat-hold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура опускається в глибокий присід і утримує його
+    ru-RU: Фигура опускается в глубокий присед и удерживает его
+    en-US: The figure lowers into a deep squat and holds it
+    es-ES: La figura baja a una sentadilla profunda y la mantiene
 dosage:
   measure: hold
   amount: 30

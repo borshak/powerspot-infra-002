@@ -38,6 +38,14 @@ description:
     - Baja la barbilla hacia el pecho.
     - Gira la cabeza en círculo **sin echarla** bruscamente hacia atrás.
     - Respira de forma regular.
+media:
+- file: neck-rolls.png
+  kind: animation
+  alt:
+    uk-UA: Схематична фігура повільно обертає головою
+    ru-RU: Схематичная фигура медленно вращает головой
+    en-US: A schematic figure slowly rolls its head
+    es-ES: Una figura esquemática gira la cabeza despacio
 dosage:
   measure: reps
   amount: 5

@@ -50,6 +50,14 @@ description:
     - Exhala al bajar.
 
     > No fuerces: deja que el peso del cuerpo trabaje.
+media:
+- file: forward-fold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура плавно нахиляється вперед, долоні до підлоги
+    ru-RU: Фигура плавно наклоняется вперёд, ладони к полу
+    en-US: The figure folds forward, palms towards the floor
+    es-ES: La figura se inclina hacia delante, palmas hacia el suelo
 dosage:
   measure: hold
   amount: 30

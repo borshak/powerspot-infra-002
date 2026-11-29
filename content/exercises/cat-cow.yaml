@@ -13,6 +13,14 @@ summary:
   ru-RU: 'На четвереньках: прогиб и округление спины с дыханием.'
   en-US: 'On all fours: arch and round the back with the breath.'
   es-ES: 'A cuatro patas: arquea y redondea la espalda con la respiración.'
+media:
+- file: cat-cow.png
+  kind: animation
+  alt:
+    uk-UA: На четвереньках фігура по черзі прогинає й округлює спину
+    ru-RU: На четвереньках фигура поочерёдно прогибает и округляет спину
+    en-US: On all fours the figure arches and rounds its back
+    es-ES: A cuatro patas, la figura arquea y redondea la espalda
 dosage:
   measure: breaths
   amount: 6

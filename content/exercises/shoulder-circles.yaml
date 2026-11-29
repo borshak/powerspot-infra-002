@@ -13,6 +13,14 @@ summary:
   ru-RU: Большие круги плечами вперёд и назад.
   en-US: Big shoulder circles forwards and back.
   es-ES: Círculos amplios de hombros hacia delante y atrás.
+media:
+- file: shoulder-circles.png
+  kind: animation
+  alt:
+    uk-UA: Фігура робить кола плечима
+    ru-RU: Фигура делает круги плечами
+    en-US: The figure circles its shoulders
+    es-ES: La figura hace círculos con los hombros
 dosage:
   measure: reps
   amount: 10

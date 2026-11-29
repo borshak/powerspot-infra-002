@@ -13,6 +13,14 @@ summary:
   ru-RU: Наклон с ровной спиной до параллели с полом.
   en-US: Flat-back hinge to parallel with the floor.
   es-ES: Flexión con espalda recta hasta quedar paralelo al suelo.
+media:
+- file: half-forward-fold.png
+  kind: animation
+  alt:
+    uk-UA: Фігура нахиляється з рівною спиною до паралелі з підлогою
+    ru-RU: Фигура наклоняется с ровной спиной до параллели с полом
+    en-US: The figure hinges with a flat back until parallel to the floor
+    es-ES: La figura se inclina con la espalda recta hasta quedar paralela al suelo
 dosage:
   measure: hold
   amount: 20

@@ -13,6 +13,14 @@ summary:
   ru-RU: Руки на поясе, медленные круги тазом.
   en-US: Hands on hips, slow hip circles.
   es-ES: Manos en la cintura, círculos lentos de cadera.
+media:
+- file: hip-circles.png
+  kind: animation
+  alt:
+    uk-UA: Руки на поясі, фігура робить кола тазом
+    ru-RU: Руки на поясе, фигура делает круги тазом
+    en-US: Hands on hips, the figure circles its hips
+    es-ES: Manos en la cintura, la figura hace círculos de cadera
 dosage:
   measure: reps
   amount: 8
