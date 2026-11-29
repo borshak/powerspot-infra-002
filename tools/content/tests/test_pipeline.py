@@ -17,8 +17,10 @@ CASES = json.loads((REPO / "contracts/content/examples/markdown-cases.json").rea
 
 @pytest.fixture
 def content_dir(tmp_path: Path) -> Path:
+    """A copy of our content with no approvals: tests set up the approval state they check."""
     d = tmp_path / "content"
     shutil.copytree(CONTENT, d)
+    (d / "approvals.yaml").unlink(missing_ok=True)
     return d
 
 
