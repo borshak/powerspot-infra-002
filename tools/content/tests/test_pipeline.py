@@ -39,10 +39,13 @@ def test_our_content_is_clean():
 
 
 def test_lock_bumps_revision_only_for_changed_items(content_dir):
+    c = load(content_dir)
+    cat_cow = next(i for _, i in c.all_items() if i["slug"] == "cat-cow")
+    before = pipeline.read_lock(content_dir)["items"][cat_cow["id"]]["revision"]
     edit(content_dir / "exercises/cat-cow.yaml", "amount: 6", "amount: 8")
     assert pipeline.validate(load(content_dir))  # stale lock is an error
     changes = pipeline.lock(load(content_dir))
-    assert changes == ["changed exercise cat-cow r2"]
+    assert changes == [f"changed exercise cat-cow r{before + 1}"]
     assert pipeline.validate(load(content_dir)) == []
 
 
@@ -108,16 +111,14 @@ def test_markdown_outside_the_subset_is_rejected(content_dir):
 def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
     gif = b"GIF89a" + struct.pack("<HH", 320, 240) + b"\x00" * 20
     (content_dir / "media/neck.gif").write_bytes(gif)
-    edit(
-        content_dir / "exercises/neck-rolls.yaml",
-        "defaultPhase: warmup",
-        "defaultPhase: warmup\nmedia:\n- file: neck.gif\n  kind: animation\n  alt:\n    en-US: Neck rolls\n    ru-RU: Вращения шеей\n    uk-UA: Оберти шиєю\n    es-ES: Giros de cuello",
-    )
+    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.png", "file: neck.gif")
     pipeline.lock(load(content_dir))
     out = tmp_path / "out"
     assert pipeline.build(load(content_dir), out, drafts=True, version="2026-11-29.1") == []
     bundle = json.loads((out / "bundle.json").read_text(encoding="utf-8"))
-    (asset,) = bundle["media"]
+    (asset,) = [a for a in bundle["media"] if a["key"].endswith(".gif")]
+    neck = next(e for e in bundle["exercises"] if e["slug"] == "neck-rolls")
+    assert neck["media"][0]["key"] == asset["key"]
     assert asset["key"].startswith("sha256/") and asset["key"].endswith(".gif")
     assert (asset["width"], asset["height"], asset["contentType"]) == (320, 240, "image/gif")
     assert (out / "media" / asset["key"]).read_bytes() == gif
@@ -130,3 +131,11 @@ def test_new_creates_an_item_with_uuid7_and_all_locales(content_dir):
     pipeline.lock(load(content_dir))
     msgs = [str(p) for p in pipeline.validate(load(content_dir))]
     assert any("plank" in m and "unknown discipline" in m for m in msgs)
+
+
+def test_every_demo_exercise_has_an_illustration_with_alt_in_all_locales():
+    c = load(CONTENT)
+    for e in c.items["exercises"]:
+        assert e.get("media"), e["slug"]
+        assert set(e["media"][0]["alt"]) == set(c.locales), e["slug"]
+        assert c.media[e["media"][0]["key"]].width == 320
