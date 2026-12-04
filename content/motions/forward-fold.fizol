@@ -1,0 +1,29 @@
+fizol stretch "Forward fold"
+  rig humanoid
+  pose start = standing
+
+  step "Fold" 1.6s flow:
+    pelvis: hinge 110
+    knees: flex 8
+    spine: flex 30
+    chest: flex 15
+    neck: flex 20
+    shoulders: flex 110
+    ground-lock: feet
+    reach: hands floor
+
+  step "Hang" 1.4s linear:
+    ground-lock: feet
+    reach: hands floor
+
+  step "Roll up" 1.6s settle:
+    pelvis: hinge 0
+    knees: flex 0
+    spine: flex 0
+    chest: flex 0
+    neck: flex 0
+    shoulders: flex 0
+    elbows: flex 0
+    ground-lock: feet
+
+  repeat 3

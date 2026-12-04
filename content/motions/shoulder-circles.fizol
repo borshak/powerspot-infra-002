@@ -1,0 +1,25 @@
+fizol exercise "Shoulder circles"
+  rig humanoid
+  pose start = standing
+
+  step "Shoulders up" 0.6s flow:
+    scapulae: elevate 30
+    scapulae: protract 0
+    ground-lock: feet
+
+  step "Shoulders back" 0.6s flow:
+    scapulae: elevate 10
+    scapulae: retract 20
+    ground-lock: feet
+
+  step "Shoulders down" 0.6s flow:
+    scapulae: depress 5
+    scapulae: retract 0
+    ground-lock: feet
+
+  step "Shoulders forward" 0.6s flow:
+    scapulae: elevate 10
+    scapulae: protract 25
+    ground-lock: feet
+
+  repeat 8

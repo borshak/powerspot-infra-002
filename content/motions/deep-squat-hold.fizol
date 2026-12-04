@@ -1,0 +1,24 @@
+fizol exercise "Deep squat hold"
+  rig humanoid
+  pose start = standing
+
+  step "Lower" 1.6s settle:
+    hips: flex 115
+    knees: flex 135
+    ankles: dorsiflex 30
+    shoulders: flex 80
+    ground-lock: feet
+    balance: auto
+
+  step "Hold, heels down" 2s linear:
+    ground-lock: feet
+    balance: auto
+
+  step "Rise" 1.4s drive:
+    hips: flex 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulders: flex 0
+    ground-lock: feet
+
+  repeat 2

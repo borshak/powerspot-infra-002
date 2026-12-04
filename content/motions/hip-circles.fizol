@@ -1,0 +1,48 @@
+fizol exercise "Hip circles"
+  rig humanoid
+  pose start = standing:
+    shoulders: abduct 35
+    elbows: flex 90
+    shoulders: rotate-in 60
+
+  # The pelvis travels in a circle over planted feet: the legs sway as a whole, the hips keep the
+  # pelvis level and the ankles keep the feet flat. Backwards the range is small: the heels are close.
+  step "Hips to the right" 0.7s flow:
+    hip_right: adduct 8
+    hip_left: abduct 8
+    ankle_right: evert 8
+    ankle_left: invert 8
+    spine: abduct 5
+    ground-lock: feet
+
+  step "Hips forward" 0.7s flow:
+    hips: adduct 0
+    hips: abduct 0
+    ankles: invert 0
+    ankles: evert 0
+    spine: abduct 0
+    hips: flex 8
+    ankles: dorsiflex 8
+    ground-lock: feet
+
+  step "Hips to the left" 0.7s flow:
+    hips: flex 0
+    ankles: dorsiflex 0
+    hip_left: adduct 8
+    hip_right: abduct 8
+    ankle_left: evert 8
+    ankle_right: invert 8
+    spine: adduct 5
+    ground-lock: feet
+
+  step "Hips back" 0.7s flow:
+    hips: adduct 0
+    hips: abduct 0
+    ankles: invert 0
+    ankles: evert 0
+    spine: adduct 0
+    hips: extend 3
+    ankles: plantarflex 3
+    ground-lock: feet
+
+  repeat 6

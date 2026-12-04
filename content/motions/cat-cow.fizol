@@ -1,0 +1,19 @@
+fizol stretch "Cat-cow"
+  rig humanoid
+  pose start = all-fours
+
+  # Hands and knees stay planted. Only the spine and neck are written: the solver tilts the pelvis
+  # (hips) and moves the arms so the supports stay where they are (closed chain, ADR-0009 D4).
+  step "Cow: chest forward, back sags" 1.2s flow:
+    spine: extend 20
+    chest: extend 10
+    neck: extend 30
+    ground-lock: hands, knees, shins
+
+  step "Cat: back rounds up" 1.2s flow:
+    spine: flex 30
+    chest: flex 10
+    neck: flex 40
+    ground-lock: hands, knees, shins
+
+  repeat 6

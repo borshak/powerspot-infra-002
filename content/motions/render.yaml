@@ -1,0 +1,12 @@
+# Render configuration for our motions: presentation, not motion (ADR-0009 D5).
+# camera: side | front; facing (side view): right | left.
+defaults:
+  camera: side
+  facing: right
+motions:
+  neck-rolls:
+    camera: front
+  hip-circles:
+    camera: front
+  shoulder-circles:
+    camera: front
