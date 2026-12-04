@@ -67,7 +67,13 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 5. Repeat until there are no errors and the sheet matches the intent; then hand it to a person for
    approval.
 
-## 6. Example
+## 6. Presentation is not the motion
+
+Camera, close-ups and the file format live in `render.yaml` next to the motions, not in the document:
+`camera: side|front|oblique`, `focus: head|upper-body|hands|feet` for close-ups (neck rolls, wrist
+rotations), `media: svg|apng`. Do not bend the motion to make a picture readable — change the camera.
+
+## 7. Example
 
 ```fizol
 fizol exercise "Deep squat hold"

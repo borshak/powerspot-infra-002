@@ -1,0 +1,26 @@
+fizol exercise "Wrist and forearm rolls"
+  rig humanoid
+  pose start = standing:
+    shoulders: flex 70
+    elbows: flex 15
+
+  # Close-up example (render with `focus: hands`): forearm rotation and wrist bends.
+  step "Palms down" 1.2s flow:
+    forearms: pronate 80
+    ground-lock: feet
+
+  step "Wrists down" 1.2s flow:
+    wrists: flex 60
+    ground-lock: feet
+
+  step "Palms up, wrists back" 1.6s flow:
+    forearms: supinate 80
+    wrists: extend 55
+    ground-lock: feet
+
+  step "Back to neutral" 1.4s settle:
+    forearms: supinate 0
+    wrists: extend 0
+    ground-lock: feet
+
+  repeat 4

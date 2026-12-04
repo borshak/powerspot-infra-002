@@ -24,3 +24,37 @@ def test_our_motions_build_without_errors(tmp_path):
 def test_failing_document_exits_with_1(tmp_path, doc):
     bad = doc('  step "Descend" 1s settle:\n    hips: flex 80\n    knees: flex 95\n    ground-lock: feet\n')
     assert main([str(bad), "--out", str(tmp_path), "--styles", "sheet"]) == 1
+
+
+def test_media_follows_the_render_config_and_apng_stays_available(tmp_path, doc):
+    motion = doc('  step "Nod" 1s flow:\n    neck: flex 20\n    ground-lock: feet\n', name="nod.fizol")
+    svg_cfg = tmp_path / "svg.yaml"
+    svg_cfg.write_text("defaults: {media: svg}\n")
+    apng_cfg = tmp_path / "apng.yaml"
+    apng_cfg.write_text("defaults: {camera: front}\nmotions: {nod: {media: apng, focus: head}}\n")
+    assert main([str(motion), "--out", str(tmp_path / "a"), "--config", str(svg_cfg), "--styles", "media"]) == 0
+    assert [p.name for p in (tmp_path / "a").iterdir()] == ["nod.svg"]
+    assert main([str(motion), "--out", str(tmp_path / "b"), "--config", str(apng_cfg), "--styles", "media"]) == 0
+    assert [p.name for p in (tmp_path / "b").iterdir()] == ["nod.png"]
+
+
+def test_close_up_frames_the_region_larger_than_the_full_figure(doc):
+    from fizol_solver import solve_document
+    from fizol_solver.render.common import camera_from, fit
+
+    r = solve_document(doc('  step "Tilt" 1s flow:\n    neck: abduct 30\n    ground-lock: feet\n'))
+    frames = r.frames["frames"]
+    full = fit(frames, camera_from({"camera": "front"}, r.rig.raw))
+    close = fit(frames, camera_from({"camera": "front", "focus": "head"}, r.rig.raw))
+    assert close.scale > 2.5 * full.scale
+    assert not close.ground_visible() and full.ground_visible()
+
+
+def test_close_up_of_the_hands_draws_palms(doc):
+    from fizol_solver import solve_document
+    from fizol_solver.render.common import camera_from, strokes
+
+    r = solve_document(doc('  step "Turn" 1s flow:\n    shoulders: flex 70\n    forearms: pronate 80\n    ground-lock: feet\n'))
+    frame = r.frames["frames"][-1]
+    ss, _, _ = strokes(frame, camera_from({"camera": "oblique", "focus": "hands"}, r.rig.raw))
+    assert sum(s.fill for s in ss) == 2  # a palm per hand

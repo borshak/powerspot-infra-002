@@ -13,7 +13,8 @@
     "ankle actions invert / evert (frontal plane, feet flat while the legs sway)",
     "ground-lock contacts knees, knee_left, knee_right, shins, shin_left, shin_right",
     "start poses kneeling and all-fours",
-    "geometry, masses and contact surfaces (solver only)"
+    "geometry, masses and contact surfaces (solver only)",
+    "focus regions for close-up framing and the hand glyph (renderers only)"
   ],
   "convention": {
     "up": "+Y",
@@ -262,6 +263,20 @@
     { "bone": "ankle_left", "name": "foot", "mass": 0.0137, "com": [0.05, 0.015, 0.029] },
     { "bone": "ankle_right", "name": "foot", "mass": 0.0137, "com": [-0.05, 0.015, 0.029] }
   ],
+  "focus": {
+    "head": { "joints": ["chest", "neck", "head", "scapula_left", "scapula_right", "shoulder_left", "shoulder_right"], "tips": [], "head": true },
+    "upper-body": { "joints": ["spine", "chest", "neck", "head", "shoulder_left", "shoulder_right", "elbow_left", "elbow_right", "wrist_left", "wrist_right"], "tips": ["wrist_left", "wrist_right"], "head": true },
+    "hands": { "joints": ["elbow_left", "elbow_right", "wrist_left", "wrist_right"], "tips": ["wrist_left", "wrist_right"], "head": false },
+    "feet": { "joints": ["knee_left", "knee_right", "ankle_left", "ankle_right"], "tips": ["ankle_left", "ankle_right"], "head": false }
+  },
+  "hand": {
+    "palmLength": 0.06,
+    "fingerLength": 0.045,
+    "halfWidth": 0.022,
+    "thumbLength": 0.035,
+    "restDirection": [0, -1, 0],
+    "restThumbSide": { "left": [1, 0, 0], "right": [-1, 0, 0] }
+  },
   "figure": {
     "headCentre": { "bone": "head", "point": [0, 0.935, 0], "radius": 0.065 },
     "tips": {

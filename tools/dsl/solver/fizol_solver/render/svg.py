@@ -9,11 +9,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .common import EMERALD, FAR_ALPHA, GROUND, H, W, Camera, fit, strokes
+from .common import EMERALD, FAR_ALPHA, H, W, Camera, fit, strokes
 
 
-def _d(points) -> str:
-    return "M" + "L".join(f"{round(x)} {round(y)}" for x, y in points)
+def _d(points, closed: bool = False) -> str:
+    return "M" + "L".join(f"{round(x)} {round(y)}" for x, y in points) + ("Z" if closed else "")
 
 
 def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
@@ -23,7 +23,7 @@ def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
     per_frame = []
     for frame in frames:
         ss, centre, radius = strokes(frame, cam)
-        per_frame.append(([(_d(f.px(p) for p in s.points), s.width, s.far) for s in ss], f.px(centre), radius * f.scale))
+        per_frame.append(([(_d((f.px(p) for p in s.points), s.fill), s.width, s.far, s.fill) for s in ss], f.px(centre), radius * f.scale))
     per_frame.append(per_frame[0])  # close the loop smoothly
     dur = f"{len(frames) / fps:.2f}s"
     colour = "#{:02x}{:02x}{:02x}".format(*EMERALD)
@@ -32,18 +32,20 @@ def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         f'<g fill="none" stroke="{colour}" stroke-linecap="round" stroke-linejoin="round">',
-        f'<path d="M24 {GROUND}H{W - 24}" stroke="#94a3b8" stroke-opacity=".43" stroke-width="2"/>',
     ]
+    if f.ground_visible():
+        parts.append(f'<path d="M24 {round(f.dy)}H{W - 24}" stroke="#94a3b8" stroke-opacity=".43" stroke-width="2"/>')
     strokes0 = per_frame[0][0]
     far_paths, near_paths = [], []
-    for index, (_, width, far) in enumerate(strokes0):
+    for index, (_, width, far, filled) in enumerate(strokes0):
         values = ";".join(frame[0][index][0] for frame in per_frame)
         static = len(set(frame[0][index][0] for frame in per_frame)) == 1
         anim = "" if static else f'<animate attributeName="d" dur="{dur}" repeatCount="indefinite" values="{values}"/>'
-        el = f'<path d="{strokes0[index][0]}" stroke-width="{width}">{anim}</path>'
+        paint = f' fill="{colour}" stroke-width="{round(f.w(2), 1)}"' if filled else f' stroke-width="{round(f.w(width), 1)}"'
+        el = f'<path d="{strokes0[index][0]}"{paint}>{anim}</path>'
         (far_paths if far else near_paths).append(el)
     if far_paths:
-        parts.append(f'<g stroke-opacity="{far_opacity}">' + "".join(far_paths) + "</g>")
+        parts.append(f'<g opacity="{far_opacity}">' + "".join(far_paths) + "</g>")  # the group fades as a whole
     parts += near_paths
     parts.append("</g>")
     (cx0, cy0), r = per_frame[0][1], per_frame[0][2]

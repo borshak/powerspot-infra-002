@@ -2,6 +2,7 @@
 
     fizol-build content/motions --out build/fizol [--config content/motions/render.yaml]
                 [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json]
+    fizol-build content/motions --out content/media --config content/motions/render.yaml --styles media
 
 Exit code 1 when any document has errors (a falling pose, a parse error, an unsupported feature).
 """
@@ -43,6 +44,18 @@ def _sheet(result: Result, cam: Camera, out: Path, slug: str) -> Path:
 # Renderer registry (ADR-0009 D5): a new style is a new entry; external renderers (Blender…) are a seam.
 RENDERERS = {"stick-2d": _stick, "svg-anim": _svg, "sheet": _sheet}
 
+# The illustration a motion ships as (`media` in the render config): SVG by default; animated PNG
+# stays a first-class format — it is also what processed photos will arrive as (a seam).
+MEDIA_STYLES = {"svg": "svg-anim", "apng": "stick-2d"}
+DEFAULT_MEDIA = "svg"
+
+
+def _media(result: Result, cam: Camera, out: Path, slug: str, config: dict) -> Path:
+    kind = config.get("media", DEFAULT_MEDIA)
+    if kind not in MEDIA_STYLES:
+        raise ValueError(f"{slug}: unknown media {kind!r}; known: {', '.join(MEDIA_STYLES)}")
+    return RENDERERS[MEDIA_STYLES[kind]](result, cam, out, slug)
+
 
 def collect(inputs: list[str]) -> list[Path]:
     files: list[Path] = []
@@ -60,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("inputs", nargs="+")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--config", type=Path, help="render config: defaults and per-slug camera")
-    ap.add_argument("--styles", default="stick-2d,svg-anim,sheet")
+    ap.add_argument("--styles", default="stick-2d,svg-anim,sheet", help="renderers, or `media`: the format each motion ships as (render config `media`)")
     ap.add_argument("--fps", type=float, default=10.0)
     ap.add_argument("--json", action="store_true", help="print diagnostics as JSON")
     ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json")
@@ -70,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     defaults = (config or {}).get("defaults", {})
     per_slug = (config or {}).get("motions", {}) or {}
     styles = [s.strip() for s in args.styles.split(",") if s.strip()]
-    unknown = [s for s in styles if s not in RENDERERS]
+    unknown = [s for s in styles if s not in RENDERERS and s != "media"]
     if unknown:
         print(f"unknown style(s): {', '.join(unknown)}; known: {', '.join(RENDERERS)}", file=sys.stderr)
         return 2
@@ -79,11 +92,12 @@ def main(argv: list[str] | None = None) -> int:
     for path in collect(args.inputs):
         slug = path.stem
         result = solve_document(path, fps=args.fps)
-        cam = camera_from({**defaults, **per_slug.get(slug, {})})
+        motion_config = {**defaults, **per_slug.get(slug, {})}
+        cam = camera_from(motion_config, result.rig.raw)
         written = []
         if result.frames is not None:
             for style in styles:
-                out = RENDERERS[style](result, cam, args.out, slug)
+                out = _media(result, cam, args.out, slug, motion_config) if style == "media" else RENDERERS[style](result, cam, args.out, slug)
                 written.append({"style": style, "file": str(out), "bytes": out.stat().st_size})
             if args.frames:
                 (args.out / f"{slug}.frames.json").write_text(json.dumps(result.frames))

@@ -32,7 +32,7 @@ def render_sheet(keys: list[dict], cam: Camera, path: Path, title: str = "") -> 
     sheet = Image.new("RGBA", (CELL_W * cols, CELL_H * rows + LABEL_H), (255, 255, 255, 255))
     draw = ImageDraw.Draw(sheet)
     draw.text((10, 8), title, fill=(17, 24, 39, 255), font=_font(18))
-    f = fit(keys, cam, width=CELL_W, ground=GROUND_IN_CELL)
+    f = fit(keys, cam, width=CELL_W, height=CELL_H, ground=GROUND_IN_CELL)
     for index, key in enumerate(keys):
         ox, oy = (index % cols) * CELL_W, (index // cols) * CELL_H + LABEL_H
         cell = Image.new("RGBA", (CELL_W, CELL_H), (255, 255, 255, 0))
@@ -40,22 +40,30 @@ def render_sheet(keys: list[dict], cam: Camera, path: Path, title: str = "") -> 
 
         px = f.px
 
-        d.line([(10, GROUND_IN_CELL), (CELL_W - 10, GROUND_IN_CELL)], fill=(148, 163, 184, 255), width=2)
+        floor = f.dy
+        if f.ground_visible():
+            d.line([(10, floor), (CELL_W - 10, floor)], fill=(148, 163, 184, 255), width=2)
         support = key.get("support") or []
-        if support:
-            xs = [cam.project((x, 0.0, z))[0] for x, z in support]
-            d.line([(px((min(xs), 0))[0], GROUND_IN_CELL), (px((max(xs), 0))[0], GROUND_IN_CELL)], fill=SUPPORT_COLOUR, width=6)
+        if support and f.ground_visible():
+            pts = [px(cam.project((x, 0.0, z))) for x, z in support]
+            if len(pts) >= 3:
+                d.polygon(pts, outline=SUPPORT_COLOUR, width=3)
+            else:
+                d.line(pts, fill=SUPPORT_COLOUR, width=6)
         ss, centre, radius = strokes(key, cam)
         for s in ss:
             colour = FAR_COLOUR if s.far else EMERALD + (255,)
             pts = [px(p) for p in s.points]
-            d.line(pts, fill=colour, width=int(s.width), joint="curve")
+            if s.fill:
+                d.polygon(pts, fill=colour)
+            else:
+                d.line(pts, fill=colour, width=int(f.w(s.width)), joint="curve")
         cx, cy = px(centre)
         r = radius * f.scale
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=EMERALD + (255,))
-        com = cam.project(key["com"])
-        mx, my = px(com)
-        d.line([(mx, my), (mx, GROUND_IN_CELL)], fill=COM_COLOUR, width=2)
+        mx, my = px(cam.project(key["com"]))
+        gx, gy = px(cam.project((key["com"][0], 0.0, key["com"][2])))
+        d.line([(mx, my), (gx, min(gy, CELL_H))], fill=COM_COLOUR, width=2)
         d.ellipse((mx - 5, my - 5, mx + 5, my + 5), outline=COM_COLOUR, width=3)
         margin = key.get("margin")
         bad = margin is not None and margin < 0 and key.get("balance") != "off"

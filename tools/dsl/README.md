@@ -35,10 +35,24 @@ python3.14 -m venv tools/dsl/solver/.venv
 tools/dsl/solver/.venv/bin/pip install -e "tools/dsl/solver[test]"
 tools/dsl/solver/.venv/bin/pytest tools/dsl/solver
 
-# наши движения → картинки и контактные листы (out/ не в git)
+# наши движения → картинки и контактные листы для просмотра (out/ не в git)
 tools/dsl/solver/.venv/bin/fizol-build content/motions --out tools/dsl/out \
   --config content/motions/render.yaml
+
+# иллюстрации контента: формат каждого движения — из конфига (`media`), затем psc lock
+tools/dsl/solver/.venv/bin/fizol-build content/motions --out content/media \
+  --config content/motions/render.yaml --styles media
 ```
+
+## Конфигурация отрисовки
+
+Представление, а не движение: [`content/motions/render.yaml`](../../content/motions/render.yaml).
+
+| Ключ | Значения |
+| --- | --- |
+| `camera` | `side`, `front`, `oblique` (три четверти, чуть сверху); `facing: right|left`; `yaw`, `pitch` — углы вручную |
+| `focus` | крупный план региона рига: `head`, `upper-body`, `hands`, `feet`; без него — фигура целиком. В крупных планах рук кисть рисуется ладонью с большим пальцем |
+| `media` | формат иллюстрации: `svg` (по умолчанию) или `apng`. Анимированный PNG остаётся равноправным: в нём придут обработанные фото (шов) |
 
 `fizol-build` печатает диагностику по каждому документу (`--json` — для ИИ-автора) и завершается с
 кодом 1, если есть ошибки: падающая поза, проход сквозь пол, ошибка разбора.

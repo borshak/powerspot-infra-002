@@ -48,6 +48,7 @@ def frame_record(fk: Fk, surfaces: list[str], label: str) -> dict:
     joints = {b: fk.p[b].round(4).tolist() for b in rig.order if b.split("_")[0] not in {"thumb", "index", "middle", "ring", "pinky"}}
     return {
         "label": label,
+        "palms": palms(fk),
         "joints": joints,
         "tips": {b: fk.tip(b).round(4).tolist() for b in rig.tips},
         "head": {"centre": centre.round(4).tolist(), "radius": round(radius, 4)},
@@ -56,6 +57,30 @@ def frame_record(fk: Fk, surfaces: list[str], label: str) -> dict:
         "margin": round(float(bal.margin), 4) if np.isfinite(bal.margin) else None,
         "contacts": list(surfaces),
     }
+
+
+def palms(fk: Fk) -> dict:
+    """The hand as a palm with a thumb, in world space: shows wrist flexion and forearm rotation."""
+    rig = fk.rig
+    hand = rig.raw["hand"]
+    h = rig.height
+    out = {}
+    for side in ("left", "right"):
+        R, wrist = fk.R[f"wrist_{side}"], fk.p[f"wrist_{side}"]
+        d = R @ np.asarray(hand["restDirection"], dtype=float)
+        w = R @ np.asarray(hand["restThumbSide"][side], dtype=float)
+        lp, lf, hw, lt = (hand[k] * h for k in ("palmLength", "fingerLength", "halfWidth", "thumbLength"))
+        poly = [
+            wrist + w * hw * 0.8,
+            wrist + d * lp + w * hw,
+            wrist + d * (lp + lf) + w * hw * 0.6,
+            wrist + d * (lp + lf) - w * hw * 0.6,
+            wrist + d * lp - w * hw,
+            wrist - w * hw * 0.8,
+        ]
+        thumb = [wrist + d * lp * 0.3 + w * hw, wrist + d * lp * 0.75 + w * (hw + lt)]
+        out[side] = {"poly": [p.round(4).tolist() for p in poly], "thumb": [p.round(4).tolist() for p in thumb]}
+    return out
 
 
 def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostics) -> dict:

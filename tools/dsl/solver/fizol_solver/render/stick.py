@@ -10,7 +10,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from .common import EMERALD, FAR_ALPHA, GROUND, GROUND_COLOUR, H, W, Camera, fit, strokes
+from .common import EMERALD, FAR_ALPHA, GROUND_COLOUR, H, W, Camera, fit, strokes
 
 S = 3  # supersampling
 
@@ -19,19 +19,23 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
     img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     far_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
     near, far = ImageDraw.Draw(img), ImageDraw.Draw(far_layer)
-    near.line([(24 * S, GROUND * S), ((W - 24) * S, GROUND * S)], fill=GROUND_COLOUR, width=2 * S)
+    if f.ground_visible():
+        near.line([(24 * S, f.dy * S), ((W - 24) * S, f.dy * S)], fill=GROUND_COLOUR, width=2 * S)
 
-    def poly(draw, pts, width):
+    def poly(draw, pts, width, fill=False):
         pts = [(x * S, y * S) for x, y in (f.px(p) for p in pts)]
-        draw.line(pts, fill=EMERALD + (255,), width=int(width * S), joint="curve")
-        r = width * S / 2
+        if fill:
+            draw.polygon(pts, fill=EMERALD + (255,))
+            return
+        draw.line(pts, fill=EMERALD + (255,), width=int(f.w(width) * S), joint="curve")
+        r = f.w(width) * S / 2
         for x, y in pts:
             draw.ellipse((x - r, y - r, x + r, y + r), fill=EMERALD + (255,))
 
     ss, centre, radius = strokes(frame, cam)
     for s in ss:
         if s.far:
-            poly(far, s.points, s.width)
+            poly(far, s.points, s.width, s.fill)
     if any(s.far for s in ss):
         # far limbs: drawn opaque on their own layer, then faded as a whole (no overlap artefacts)
         alpha = far_layer.getchannel("A").point(lambda a: a * FAR_ALPHA // 255)
@@ -41,7 +45,7 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
         near = ImageDraw.Draw(img)
     for s in ss:
         if not s.far:
-            poly(near, s.points, s.width)
+            poly(near, s.points, s.width, s.fill)
     cx, cy = f.px(centre)
     r = radius * f.scale * S
     near.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=EMERALD + (255,))
