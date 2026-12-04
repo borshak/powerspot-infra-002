@@ -25,13 +25,17 @@
 `reach` к полу); отрисовщики `stick-2d` (APNG), `svg-anim` (SVG), контактный лист; CLI `fizol-build`;
 8 упражнений растяжки на Fizol (`content/motions/`), все без ошибок; руководство для ИИ-автора; CI.
 
+**Сделано 2026-12-05 (продолжение):** иллюстрации контента — SVG из Fizol (`content/media`), контракт
+допускает `image/svg+xml`, `psc` проверяет SVG на активное содержимое; крупные планы (`focus`) и камера
+`oblique`; формат медиа выбирается для каждого движения (`svg` или `apng` — шов под фото);
+`tools/illustrations` удалён.
+
 **Осталось:**
 
-- **владелец:** сравнить новые картинки со старыми (`fizol-build` → `tools/dsl/out/`, листы
-  `_compare-*.png`) и решить, заменяем ли `content/media`, и чем — SVG (≈ 70 КБ на все 8 против 381 КБ
-  APNG) или APNG;
-- после решения: `image/svg+xml` в `MediaAsset.contentType` (если SVG), сборка медиа из `psc`, замена
-  `tools/illustrations` на Fizol;
+- **владелец:** повторный апрув 8 упражнений на 4 языках — тексты не менялись, сменились ключи
+  медиа: `psc status` показывает `~`, затем `psc approve --locale <локаль> --by "<имя>" all`;
+- после апрува, `fe-002`: синхронизировать контракт (`scripts/sync-contracts.mjs`) и пересобрать
+  демо-бандл (`psc build … --out ../powerspot-fe-002/apps/web/public/bundles/powerspot-demo`);
 - JSON Schema для IR и кадров (контракты между этапами по ADR-0009 D5).
 
 ### 1a. Контент — владелец, `infra-002`
