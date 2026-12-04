@@ -1,3 +1,5 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: ROM table moved into the rig registry; ankle and wrist ranges widened.
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Configured Range-of-Motion (ROM) limits per joint type and action, in degrees.
  *
@@ -18,108 +20,12 @@ export interface RomLimit {
 
 type ActionLimits = Record<string, RomLimit>;
 
-/** Keyed by joint type (see joints.boneType). */
-const ROM: Record<string, ActionLimits> = {
-  // --- Upper extremity (research Table 1) ---
-  shoulder: {
-    flex: { min: 0, max: 180 }, // flexion (lifting up)
-    extend: { min: 0, max: 60 }, // extension (pulling back)
-    abduct: { min: 0, max: 180 },
-    adduct: { min: 0, max: 50 },
-    "rotate-in": { min: 0, max: 70 }, // internal rotation
-    "rotate-out": { min: 0, max: 90 }, // external rotation
-  },
-  elbow: {
-    flex: { min: 0, max: 154 },
-    extend: { min: 0, max: 10 }, // slight hyperextension
-    supinate: { min: 0, max: 92 },
-    pronate: { min: 0, max: 84 },
-  },
-  wrist: {
-    flex: { min: 0, max: 80 },
-    extend: { min: 0, max: 70 },
-    // Radial/ulnar deviation expressed in the DSL's midline-relative terms.
-    abduct: { min: 0, max: 20 },
-    adduct: { min: 0, max: 30 },
-  },
-  // --- Lower extremity (research Table 2) ---
-  hip: {
-    flex: { min: 0, max: 135 },
-    extend: { min: 0, max: 20 },
-    abduct: { min: 0, max: 45 },
-    adduct: { min: 0, max: 30 },
-    "rotate-in": { min: 0, max: 40 },
-    "rotate-out": { min: 0, max: 45 },
-  },
-  knee: {
-    flex: { min: 0, max: 144 },
-    extend: { min: 0, max: 5 }, // hyperextension risk limit
-  },
-  ankle: {
-    dorsiflex: { min: 0, max: 15 },
-    plantarflex: { min: 0, max: 50 },
-  },
-  // --- Pelvis / hip-hinge (trunk-on-thigh angle) ---
-  // The hinge pivots the torso forward over the hip line while the legs stay
-  // vertical. ~120° is a deep hip-dominant fold (athletic deadlift / forward
-  // fold); beyond that the movement is spinal flexion, not a hinge.
-  pelvis: {
-    hinge: { min: 0, max: 120 },
-  },
-  // --- Axial (conservative literature values) ---
-  spine: {
-    flex: { min: 0, max: 90 },
-    extend: { min: 0, max: 30 },
-    abduct: { min: 0, max: 35 }, // lateral flexion
-    adduct: { min: 0, max: 35 },
-    "rotate-in": { min: 0, max: 45 },
-    "rotate-out": { min: 0, max: 45 },
-    "twist-left": { min: 0, max: 45 },
-    "twist-right": { min: 0, max: 45 },
-  },
-  chest: {
-    flex: { min: 0, max: 30 },
-    extend: { min: 0, max: 20 },
-    "rotate-in": { min: 0, max: 35 },
-    "rotate-out": { min: 0, max: 35 },
-    "twist-left": { min: 0, max: 35 },
-    "twist-right": { min: 0, max: 35 },
-  },
-  neck: {
-    flex: { min: 0, max: 50 },
-    extend: { min: 0, max: 60 },
-    abduct: { min: 0, max: 45 },
-    adduct: { min: 0, max: 45 },
-    "rotate-in": { min: 0, max: 80 },
-    "rotate-out": { min: 0, max: 80 },
-    "twist-left": { min: 0, max: 80 },
-    "twist-right": { min: 0, max: 80 },
-  },
-  // The head control is the upper-cervical share of motion, not a second full
-  // neck. Conservative limits prevent neck+head targets from silently doubling
-  // the complete cervical range.
-  head: {
-    flex: { min: 0, max: 25 },
-    extend: { min: 0, max: 25 },
-    abduct: { min: 0, max: 20 },
-    adduct: { min: 0, max: 20 },
-    "rotate-in": { min: 0, max: 40 },
-    "rotate-out": { min: 0, max: 40 },
-    "twist-left": { min: 0, max: 40 },
-    "twist-right": { min: 0, max: 40 },
-  },
-  // --- Hand / fingers (single-DOF curl per finger) ---
-  index: { flex: { min: 0, max: 100 }, extend: { min: 0, max: 20 } },
-  middle: { flex: { min: 0, max: 100 }, extend: { min: 0, max: 20 } },
-  ring: { flex: { min: 0, max: 100 }, extend: { min: 0, max: 20 } },
-  pinky: { flex: { min: 0, max: 100 }, extend: { min: 0, max: 20 } },
-  thumb: {
-    flex: { min: 0, max: 80 },
-    extend: { min: 0, max: 20 },
-    abduct: { min: 0, max: 50 },
-    adduct: { min: 0, max: 30 },
-  },
-};
+/**
+ * Keyed by joint type (see joints.boneType). Registry data: `rom` in the rig. Fizol widens ankle
+ * dorsiflexion to 35° (weight-bearing deep squat) and wrist extension to 85° (hands flat on the
+ * floor) and adds the scapula.
+ */
+const ROM: Record<string, ActionLimits> = RIG.rom;
 
 import {
   ACTION_NAMES,
@@ -130,6 +36,7 @@ import {
   isLeft,
 } from "./joints.js";
 import type { Axis } from "./types.js";
+import { RIG } from "./rig.js";
 
 /** Look up the ROM limit for a bone + action, or null if undefined. */
 export function romFor(boneId: string, action: string): RomLimit | null {
@@ -159,7 +66,7 @@ export function actionsForJoint(joint: string): string[] {
   );
 }
 
-const AXIAL_TYPES = new Set(["spine", "chest", "neck", "head"]);
+const AXIAL_TYPES = new Set(RIG.axialTypes);
 
 /** True for the accepted-but-deprecated ambiguous axial rotation spelling. */
 export function isLegacyAxialAction(boneId: string, action: string): boolean {

@@ -1,3 +1,5 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: vocabulary tables moved into the rig registry (registry/rigs/humanoid@1.json).
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Joint vocabulary and the semantic-action → rotation-axis mapping.
  *
@@ -13,75 +15,17 @@
  */
 
 import type { Axis } from "./types.js";
+import { RIG } from "./rig.js";
 
-/** Every bone the rig exposes. The renderer must provide a Bone for each id. */
-export const BONES = [
-  "pelvis",
-  "spine",
-  "chest",
-  "neck",
-  "head",
-  "shoulder_left",
-  "shoulder_right",
-  "elbow_left",
-  "elbow_right",
-  "wrist_left",
-  "wrist_right",
-  "hip_left",
-  "hip_right",
-  "knee_left",
-  "knee_right",
-  "ankle_left",
-  "ankle_right",
+/** Every bone the rig exposes (registry data, ADR-0009 D3). The renderer must provide a Bone for each id. */
+export const BONES: readonly string[] = RIG.bones.map((bone) => bone.id);
 
-  // Hand rig: one curl bone per finger (single DOF), off each wrist.
-  "thumb_left",
-  "index_left",
-  "middle_left",
-  "ring_left",
-  "pinky_left",
-  "thumb_right",
-  "index_right",
-  "middle_right",
-  "ring_right",
-  "pinky_right",
-] as const;
-
-export type BoneId = (typeof BONES)[number];
+export type BoneId = string;
 
 const BONE_SET = new Set<string>(BONES);
 
-/** Symmetric DSL group names → the bones they expand to. */
-const FINGERS_LEFT: BoneId[] = [
-  "thumb_left",
-  "index_left",
-  "middle_left",
-  "ring_left",
-  "pinky_left",
-];
-const FINGERS_RIGHT: BoneId[] = [
-  "thumb_right",
-  "index_right",
-  "middle_right",
-  "ring_right",
-  "pinky_right",
-];
-
-const GROUPS: Record<string, BoneId[]> = {
-  shoulders: ["shoulder_left", "shoulder_right"],
-  elbows: ["elbow_left", "elbow_right"],
-  // Anatomical authoring alias: forearm axial rotation lives on the elbow
-  // bone in the rig, but `forearms: pronate 80` is clearer to authors.
-  forearms: ["elbow_left", "elbow_right"],
-  wrists: ["wrist_left", "wrist_right"],
-  hips: ["hip_left", "hip_right"],
-  knees: ["knee_left", "knee_right"],
-  ankles: ["ankle_left", "ankle_right"],
-  // Finger groups: curl one hand, or both with `fingers`.
-  fingers_left: FINGERS_LEFT,
-  fingers_right: FINGERS_RIGHT,
-  fingers: [...FINGERS_LEFT, ...FINGERS_RIGHT],
-};
+/** Symmetric DSL group names → the bones they expand to (registry data). */
+const GROUPS: Record<string, string[]> = RIG.groups;
 
 /** Symmetric group names usable as joints in the DSL (e.g. "shoulders"). */
 export const JOINT_GROUP_NAMES = Object.keys(GROUPS);
@@ -100,33 +44,11 @@ export function expandJoint(name: string): string[] {
   return [];
 }
 
-/** Per-side reach/pin effectors (friendly aliases the renderer maps to bones). */
-const EFFECTOR_SIDES = [
-  "hand_left",
-  "hand_right",
-  // Closed-fist floor contacts use the wrist chain for positioning, but retain
-  // their semantic contact surface for the renderer's orientation solver.
-  "fist_left",
-  "fist_right",
-  "elbow_left",
-  "elbow_right",
-  "knee_left",
-  "knee_right",
-  "foot_left",
-  "foot_right",
-  // Axial support point for floor-based poses such as cobra. Unlike a reach,
-  // pinning the pelvis moves the root while the spine and limbs articulate.
-  "pelvis",
-] as const;
+/** Per-side reach/pin effectors (friendly aliases the solver maps to contact surfaces; registry data). */
+const EFFECTOR_SIDES: readonly string[] = RIG.effectors.sides;
 
-/** Symmetric effector groups → the per-side effectors they expand to. */
-const EFFECTOR_GROUPS: Record<string, string[]> = {
-  hands: ["hand_left", "hand_right"],
-  fists: ["fist_left", "fist_right"],
-  forearms: ["elbow_left", "elbow_right"],
-  knees: ["knee_left", "knee_right"],
-  feet: ["foot_left", "foot_right"],
-};
+/** Symmetric effector groups → the per-side effectors they expand to (registry data). */
+const EFFECTOR_GROUPS: Record<string, string[]> = RIG.effectors.groups;
 
 /** Every effector name `reach:` / `pin:` accept: groups + per-side aliases. */
 export const EFFECTOR_NAMES = [...Object.keys(EFFECTOR_GROUPS), ...EFFECTOR_SIDES];
@@ -140,20 +62,10 @@ export const GRIP_EFFECTOR_NAMES = ["hands", "hand_left", "hand_right"] as const
  * Contacts accepted by `ground-lock:`. Ground locking has historically
  * supported the symmetric hand/forearm/foot groups; per-side aliases let a
  * movement keep one support planted while the opposite limb moves freely.
- * `back` is an axial surface contact for supine floor work.
+ * `back` is an axial surface contact for supine floor work. Fizol adds `knees` / `shins` (and their
+ * per-side forms) for kneeling and all-fours work. Registry data: `groundLock` in the rig.
  */
-export const GROUND_LOCK_EFFECTOR_NAMES = [
-  "hands",
-  "hand_left",
-  "hand_right",
-  "forearms",
-  "elbow_left",
-  "elbow_right",
-  "feet",
-  "foot_left",
-  "foot_right",
-  "back",
-] as const;
+export const GROUND_LOCK_EFFECTOR_NAMES: readonly string[] = Object.keys(RIG.groundLock);
 
 const GROUND_LOCK_EFFECTOR_SET = new Set<string>(GROUND_LOCK_EFFECTOR_NAMES);
 
@@ -180,39 +92,13 @@ export interface ActionAxis {
   sign: number;
 }
 
-const ACTIONS: Record<string, ActionAxis> = {
-  flex: { axis: "x", sign: 1 },
-  extend: { axis: "x", sign: -1 },
-  // Frontal plane. The unmirrored sign is the RIGHT side's; with every bone
-  // resting along -Y and the right side of the body at -X, carrying a limb
-  // AWAY from the midline (abduction) is a -Z rotation. The left side mirrors
-  // to +Z. (Base sign +1 here was a bug that swung both arms and both legs
-  // through the torso.) For the unmirrored axial bones (spine/neck) abduct
-  // reads as lateral flexion toward the person's left.
-  abduct: { axis: "z", sign: -1 },
-  adduct: { axis: "z", sign: 1 },
-  "rotate-in": { axis: "y", sign: 1 },
-  "rotate-out": { axis: "y", sign: -1 },
-  // Axial rotation must use world-independent anatomical directions. Internal
-  // and external rotation make sense for paired ball-and-socket joints, but
-  // are ambiguous on the spine/cervical chain. Facing +Z, +Y turns the torso
-  // toward the person's left (+X), and -Y turns it right (-X).
-  "twist-left": { axis: "y", sign: 1 },
-  "twist-right": { axis: "y", sign: -1 },
-  // From the palm-forward driver rest, pronation turns each palm toward its
-  // own thigh. The left-side mirror in clamp.ts supplies the opposite sign.
-  supinate: { axis: "y", sign: -1 },
-  pronate: { axis: "y", sign: 1 },
-  // The foot points FORWARD (+Z): lifting the toes toward the shin
-  // (dorsiflexion) is a -X rotation, pointing them is +X.
-  dorsiflex: { axis: "x", sign: -1 },
-  plantarflex: { axis: "x", sign: 1 },
-  // Hip hinge: tip the torso forward over the hip line (deadlift, row, bow,
-  // good-morning). Applied to the `pelvis`, whose torso child points UP, so
-  // forward is +X (like spine flexion). The renderer counter-rotates the hips
-  // so the legs stay planted; see posecode-render/src/timeline.ts.
-  hinge: { axis: "x", sign: 1 },
-};
+/**
+ * Semantic action → local rotation axis and sign (registry data). The unmirrored sign is the RIGHT
+ * side's: with limbs resting along -Y and the body's right at -X, abduction is a -Z rotation; the
+ * left side mirrors Y and Z. Dorsiflexion (toes toward the shin) is -X; `hinge` on the pelvis is +X
+ * like spine flexion. Fizol adds scapular `elevate` / `depress` (Z) and `protract` / `retract` (Y).
+ */
+const ACTIONS: Record<string, ActionAxis> = RIG.actions;
 
 /** Every semantic action name the DSL accepts (e.g. "flex", "abduct"). */
 export const ACTION_NAMES = Object.keys(ACTIONS);
@@ -232,16 +118,10 @@ export function actionAxis(action: string): ActionAxis | null {
  * flex/extend per joint so a squat folds and a crunch curls forward instead
  * of inverting.
  */
-const FLEXION_SIGN: Record<string, number> = {
-  knee: 1,
-  spine: 1,
-  chest: 1,
-  neck: 1,
-  head: 1,
-};
+const FLEXION_SIGN: Record<string, number> = RIG.flexionSign;
 
 export function flexionSign(boneType: string): number {
-  return FLEXION_SIGN[boneType] ?? -1;
+  return FLEXION_SIGN[boneType] ?? FLEXION_SIGN.default ?? -1;
 }
 
 /** Reduce a bone id to its joint type (drops `_left` / `_right`). */

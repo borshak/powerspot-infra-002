@@ -1,3 +1,5 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: registry-driven rig/start-pose enums; `balance` on steps.
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Zod schema for the AST: a defensive boundary check before resolution.
  *
@@ -19,6 +21,9 @@ import {
 } from "./protocol.js";
 
 export const MODES = ["flow", "settle", "drive", "snap", "linear"] as const;
+
+/** Fizol: per-phase balance handling (ADR-0009 D4). Default when omitted: `check`. */
+export const BALANCE_MODES = ["off", "check", "auto", "dynamic"] as const;
 
 /** Deprecated easing names → canonical mode. Kept so existing docs never break. */
 export const LEGACY_MODE_ALIASES: Record<string, TimingMode> = {
@@ -74,19 +79,20 @@ const stepSchema = z.object({
   turn: z.number().optional(),
   travel: z.object({ x: z.number(), z: z.number() }).optional(),
   cue: z.string().optional(),
+  balance: z.enum(BALANCE_MODES).optional(),
   line: z.number(),
 });
 
 const docSchema = z.object({
   kind: z.enum(MOVEMENT_KINDS),
   name: z.string().min(1),
-  rig: z.enum(RIG_NAMES),
+  rig: z.enum(RIG_NAMES as [string, ...string[]]),
   avatar: z.enum(AVATAR_NAMES).optional(),
-  startPose: z.enum(START_POSE_NAMES).optional(),
+  startPose: z.enum(START_POSE_NAMES as [string, ...string[]]).optional(),
   startPoseOverrides: z.array(jointTargetSchema),
   props: z.array(z.enum(PROP_TYPES)),
   repeat: z.number().int().positive(),
-  steps: z.array(stepSchema).min(1, "a Posecode document requires at least one step"),
+  steps: z.array(stepSchema).min(1, "a document requires at least one step"),
 });
 
 /**

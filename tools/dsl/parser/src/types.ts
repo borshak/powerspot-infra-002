@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: `balance` on phases; rigId, startPoseBase, startContacts in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`; Fizol version added.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
@@ -99,7 +100,12 @@ export interface Phase {
   travel?: { x: number; z: number };
   /** Display-only coaching text; never changes validation or motion solving. */
   cue?: string;
+  /** Fizol: balance handling for this phase (ADR-0009 D4); omitted = `check`. */
+  balance?: BalanceMode;
 }
+
+/** Fizol: `off` skips the check, `check` fails on a falling pose, `auto` lets the solver correct it, `dynamic` adds the ZMP check. */
+export type BalanceMode = "off" | "check" | "auto" | "dynamic";
 
 /** The full validated, ROM-clamped movement. */
 export interface FizolIR {
@@ -108,9 +114,15 @@ export interface FizolIR {
   kind: string;
   name: string;
   rig: string;
+  /** Fizol: the registry id the rig name resolves to, e.g. `humanoid@1`. */
+  rigId?: string;
   /** Optional character appearance, independent of the skeleton topology. */
   avatar?: string;
   startPose?: string;
+  /** Fizol: the start pose's own joint channels from the rig's pose library, resolved like phase targets. */
+  startPoseBase?: JointTarget[];
+  /** Fizol: the start pose's default floor contacts (ground-lock names) from the rig's pose library. */
+  startContacts?: string[];
   /** Sparse, ROM-clamped joint channels layered over the built-in start pose. */
   startPoseOverrides?: JointTarget[];
   /** Scene props declared with `prop <type>`, e.g. ["chair", "bar"]. */

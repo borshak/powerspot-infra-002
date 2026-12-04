@@ -1,25 +1,28 @@
-/** Closed vocabulary for document-level Posecode protocol declarations. */
+// Modified for Fizol (PowerSpot), 2026-12-05: rig names and start poses read from the rig registry.
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
+/** Closed vocabulary for document-level declarations. Rig names and start poses come from the rig registry. */
+
+import { RIG } from "./rig.js";
 
 export const MOVEMENT_KINDS = ["exercise", "stretch", "posture"] as const;
 export type MovementKind = (typeof MOVEMENT_KINDS)[number];
 
-export const RIG_NAMES = ["humanoid"] as const;
-export type RigName = (typeof RIG_NAMES)[number];
+/** Rig names a document may declare: the registry id's aliases (`humanoid` → `humanoid@1`). */
+export const RIG_NAMES: readonly string[] = RIG.aliases;
+export type RigName = string;
+
+/** The registry id a declared rig name resolves to. */
+export function rigIdFor(name: string): string | null {
+  return RIG.aliases.includes(name) || name === RIG.id ? RIG.id : null;
+}
 
 /** Hosted-character choices are appearance, not skeleton topology. */
 export const AVATAR_NAMES = ["avatar1", "avatar2", "avatar3"] as const;
 export type AvatarName = (typeof AVATAR_NAMES)[number];
 
-export const START_POSE_NAMES = [
-  "neutral",
-  "standing",
-  "first-position",
-  "plank",
-  "supine",
-  "prone",
-  "seated",
-] as const;
-export type StartPoseName = (typeof START_POSE_NAMES)[number];
+/** Start poses from the rig's pose library (Posecode's seven plus Fizol's `kneeling` and `all-fours`). */
+export const START_POSE_NAMES: readonly string[] = Object.keys(RIG.poses);
+export type StartPoseName = string;
 
 export const PROP_TYPES = ["chair", "wall", "bar", "box", "dip-bars"] as const;
 export type PropType = (typeof PROP_TYPES)[number];

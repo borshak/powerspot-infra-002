@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: `balance:` step directive; `left/right knee|shin` ground-lock forms.
 // Modified for Fizol (PowerSpot), 2026-12-05: header accepts `fizol` as well as `posecode`.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
@@ -13,7 +14,7 @@ import { tokenize, TokenizeError, type Line, type Token } from "./tokenizer.js";
 /** Document header keywords: Fizol's own and Posecode 0.4 for syntactic compatibility. */
 const HEADER_KEYWORDS: ReadonlySet<string> = new Set(["fizol", "posecode"]);
 import type { ParseError } from "./types.js";
-import { normalizeMode, MODES } from "./schema.js";
+import { normalizeMode, MODES, BALANCE_MODES } from "./schema.js";
 import { GROUND_LOCK_EFFECTOR_NAMES } from "./joints.js";
 import {
   MOVEMENT_KINDS,
@@ -66,6 +67,8 @@ export interface AstStep {
   /** Root ground position (world X/Z metres) at the end of this phase. */
   travel?: { x: number; z: number };
   cue?: string;
+  /** Fizol: `balance: off|check|auto|dynamic`. */
+  balance?: string;
   line: number;
 }
 
@@ -423,7 +426,8 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
       const next = words[i + 1];
       if (value === "left" || value === "right") {
         const base = next === "hand" ? "hand" : next === "foot" ? "foot" :
-          next === "forearm" || next === "elbow" ? "elbow" : null;
+          next === "forearm" || next === "elbow" ? "elbow" :
+          next === "knee" ? "knee" : next === "shin" ? "shin" : null;
         if (base) {
           effectors.push(`${base}_${value}`);
           i++;
@@ -479,6 +483,23 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
       return { line: ln.line, message: "expected `grip: <effector> <anchor>`" };
     }
     current.grips.push({ effector, anchor, line: ln.line });
+    return null;
+  }
+
+  if (head === "balance") {
+    // Fizol: `balance: off|check|auto|dynamic` — how the solver treats this phase's balance.
+    if (!current) return { line: ln.line, message: "`balance` outside of a step" };
+    const mode = word(t[2]);
+    if (t.length !== 3 || t[1]?.type !== "colon" || !mode) {
+      return { line: ln.line, message: `expected \`balance: ${BALANCE_MODES.join("|")}\`` };
+    }
+    if (!(BALANCE_MODES as readonly string[]).includes(mode)) {
+      return {
+        line: ln.line,
+        message: `unknown balance mode "${mode}"; expected one of ${BALANCE_MODES.join(", ")}`,
+      };
+    }
+    current.balance = mode;
     return null;
   }
 

@@ -1,3 +1,5 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: ankle ROM dorsiflexion 15 -> 35, plantarflexion 50 -> 70.
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 import { describe, it, expect } from "vitest";
 import { romFor, eulerRomFor } from "../src/rom.js";
 import { expandJoint, actionAxis } from "../src/joints.js";
@@ -72,7 +74,9 @@ describe("euler ROM boxes (eulerRomFor)", () => {
 
   it("covers the ankle via dorsiflex/plantarflex and the pelvis via hinge", () => {
     // Toes point +Z: dorsiflexion (toes up) is -X, plantarflexion +X.
-    expect(eulerRomFor("ankle_left")!.x).toEqual({ min: -15, max: 50 });
+    // Fizol widens dorsiflexion to 35° (weight-bearing deep squat) and plantarflexion to 70° (the foot
+    // bone carries ankle and midfoot: kneeling with the feet flat).
+    expect(eulerRomFor("ankle_left")!.x).toEqual({ min: -35, max: 70 });
     // The pelvis' torso child points up: the forward hinge is +X.
     expect(eulerRomFor("pelvis")!.x).toEqual({ min: 0, max: 120 });
   });

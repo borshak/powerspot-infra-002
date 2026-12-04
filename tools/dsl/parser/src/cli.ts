@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// Modified for Fizol (PowerSpot), 2026-12-05: `fizol ir <file>` command.
 // Modified for Fizol (PowerSpot), 2026-12-05: validates `.fizol` and `.posecode` files; Fizol command name.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
@@ -81,7 +82,30 @@ export function renderValidation(summary: ValidationSummary): string {
   return lines.join("\n");
 }
 
+/**
+ * Fizol: `fizol ir <file>` prints `{ ir, warnings, errors }` as JSON — the parser stage's output
+ * for the solver (ADR-0009 D5). Exit code 1 when the document has errors.
+ */
+export function irCommand(file: string): { output: string; code: number } {
+  const result = parse(readFileSync(file, "utf8"));
+  return { output: JSON.stringify(result, null, 2), code: result.errors.length > 0 ? 1 : 0 };
+}
+
 export function main(argv: string[]): number {
+  if (argv[0] === "ir") {
+    if (argv.length !== 2) {
+      console.error("Usage: fizol ir <file>");
+      return 2;
+    }
+    try {
+      const { output, code } = irCommand(argv[1]!);
+      console.log(output);
+      return code;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      return 2;
+    }
+  }
   const args = argv[0] === "validate" ? argv.slice(1) : argv;
   const json = args.includes("--json");
   const strict = args.includes("--strict");

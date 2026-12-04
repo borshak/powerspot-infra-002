@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: start-pose base from the rig pose library; rigId, startPoseBase, startContacts, balance in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
@@ -15,6 +16,7 @@ import type {
   GripTarget,
   JointTarget,
   FizolIR,
+  BalanceMode,
   ParseError,
   Phase,
   PinTarget,
@@ -34,7 +36,8 @@ import {
   isLeft,
 } from "./joints.js";
 import { actionsForJoint, clampAngle, romFor } from "./rom.js";
-import { anchorsForProps, propForAnchor } from "./protocol.js";
+import { anchorsForProps, propForAnchor, rigIdFor } from "./protocol.js";
+import { RIG } from "./rig.js";
 
 export interface ResolveResult {
   ir: FizolIR;
@@ -55,7 +58,23 @@ export function resolve(ast: AstDoc): ResolveResult {
   const warnings: Warning[] = [];
   const errors: ParseError[] = [];
   const declaredAnchors = anchorsForProps(ast.props);
-  const semanticState = initialSemanticState(ast.startPose);
+  // Fizol: the start pose's own channels come from the rig's pose library and resolve exactly like
+  // phase targets (sign, mirroring, ROM), so the solver receives them ready to apply.
+  const basePose = ast.startPose ? RIG.poses[ast.startPose] : undefined;
+  const baseStep: AstStep = {
+    name: "start pose base",
+    durationSec: 0,
+    easing: "linear",
+    targets: (basePose?.targets ?? []).map((target) => ({ ...target, line: 1 })),
+    groundLock: [],
+    reaches: [],
+    pins: [],
+    grips: [],
+    line: 1,
+  };
+  const basePhase = resolveStep(baseStep, declaredAnchors, warnings, errors);
+  const semanticState = new Map<string, EulerDeg>();
+  applyPhaseToState(semanticState, basePhase);
   const startOverrideStep: AstStep = {
     name: "start pose",
     durationSec: 0,
@@ -97,8 +116,11 @@ export function resolve(ast: AstDoc): ResolveResult {
     kind: ast.kind,
     name: ast.name,
     rig: ast.rig,
+    rigId: rigIdFor(ast.rig) ?? ast.rig,
     ...(ast.avatar ? { avatar: ast.avatar } : {}),
     ...(ast.startPose ? { startPose: ast.startPose } : {}),
+    ...(basePhase.targets.length > 0 ? { startPoseBase: basePhase.targets } : {}),
+    ...(basePose ? { startContacts: [...basePose.contacts] } : {}),
     ...(startOverridePhase.targets.length > 0
       ? { startPoseOverrides: startOverridePhase.targets }
       : {}),
@@ -338,6 +360,7 @@ function resolveStep(
     ...(step.turn !== undefined ? { turnDeg: step.turn } : {}),
     ...(travel ? { travel } : {}),
     ...(step.cue ? { cue: step.cue } : {}),
+    ...(step.balance ? { balance: step.balance as BalanceMode } : {}),
   };
 }
 
@@ -517,15 +540,6 @@ function setPhaseAxis(phase: Phase, bone: string, axis: Axis, value: number): vo
   if (!target) return;
   target.euler[axis] = value;
   if (target.axes && !target.axes.includes(axis)) target.axes.push(axis);
-}
-
-function initialSemanticState(startPose: string | undefined): Map<string, EulerDeg> {
-  const state = new Map<string, EulerDeg>();
-  if (startPose === "seated") {
-    state.set("hip_left", { x: -90, y: 0, z: 0 });
-    state.set("hip_right", { x: -90, y: 0, z: 0 });
-  }
-  return state;
 }
 
 function applyPhaseToState(state: Map<string, EulerDeg>, phase: Phase): void {
