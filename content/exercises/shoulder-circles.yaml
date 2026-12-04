@@ -14,7 +14,7 @@ summary:
   en-US: Big shoulder circles forwards and back.
   es-ES: Círculos amplios de hombros hacia delante y atrás.
 media:
-- file: shoulder-circles.png
+- file: shoulder-circles.svg
   kind: animation
   alt:
     uk-UA: Фігура робить кола плечима

@@ -7,43 +7,43 @@ items:
   01a227b5-dc86-75ea-92fa-909413001ff3:
     kind: exercises
     slug: neck-rolls
-    revision: 2
-    hash: ade5fbaab5589238900c9592872fea3eb78cc51b41f3a4097acec85ba1ff1f1a
+    revision: 3
+    hash: 66100cccfa1a273b5dc86113293c882562fcf8e7fd6ad82ba23bcec077748af3
   01a227b5-dc86-75ea-92fa-90956b4cf191:
     kind: exercises
     slug: shoulder-circles
-    revision: 2
-    hash: 19fa1fe7401cdad90f90e27c49de7a2ff0d98c29d7cb821585c3db410a45ee5d
+    revision: 3
+    hash: 808eea0157a9843a6e902813fc0f8fc5f41a3389948065cc2437251023f1d000
   01a227b5-dc86-75ea-92fa-90969ca47877:
     kind: exercises
     slug: hip-circles
-    revision: 2
-    hash: b6ad85b87041ef7c38bb1c0a0bd1f92c5dfe52bcbb8e89e0324af17460859b10
+    revision: 3
+    hash: 89019c52fc215a87163d5a7946f075be309741d518f6d8a7a54ffdbf7063c02d
   01a227b5-dc86-75ea-92fa-9097f302577e:
     kind: exercises
     slug: forward-fold
-    revision: 2
-    hash: b31730ef0da989347640d5f7faf6a20b299580fcaac5101015eee422bdc44769
+    revision: 3
+    hash: 6c4fd3fb0e1233e5d63d1f4fdc3e20d98e28035aadceacb1ca18656a586ee59d
   01a227b5-dc86-75ea-92fa-90981c2406b1:
     kind: exercises
     slug: half-forward-fold
-    revision: 2
-    hash: 2cd23d96323e33417ab1e32e0b8f54055a61c2746156d5dfb345da279ab50aad
+    revision: 3
+    hash: dce3b579f488d81638981e4c4c29bdca6a0b867fdca27b8c198dfb0e8a6dd7d8
   01a227b5-dc86-75ea-92fa-9099d494fd8f:
     kind: exercises
     slug: cat-cow
-    revision: 2
-    hash: cba76eae29d9c27f6a1762132ffa0e2e62d38b24bbd5a57ad441e51107cc5f95
+    revision: 3
+    hash: 3422b7678fbff0d7d54c9e1a34d0a70d459cc18bf36974ecf6c9d467049010b2
   01a227b5-dc86-75ea-92fa-909af3b525f1:
     kind: exercises
     slug: deep-squat-hold
-    revision: 2
-    hash: a9392dc26d266e72d0cdc164349ea06639bfa946b75b1e65dc66e0f71a9ad744
+    revision: 3
+    hash: d1dccd3d061703e8a5e66f1f9271826dac0d97a8feffc91ddf495e4c3a9e7c19
   01a227b5-dc86-75ea-92fa-909bbcf13801:
     kind: exercises
     slug: childs-pose
-    revision: 2
-    hash: 9718e56f2e44a25021948430d60c0aac318a0670fa710aa99504acfd696f1f38
+    revision: 3
+    hash: 9edc26fdd70db459130f174696631123b723cddafe97c63e332be04fb81a7806
   01a227b5-dc86-75ea-92fa-909c26980424:
     kind: sessions
     slug: morning-stretch

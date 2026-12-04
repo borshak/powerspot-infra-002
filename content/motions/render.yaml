@@ -1,11 +1,17 @@
 # Render configuration for our motions: presentation, not motion (ADR-0009 D5).
-# camera: side | front; facing (side view): right | left.
+#   camera: side | front | oblique (three-quarter, slightly from above); facing: right | left;
+#           yaw / pitch (degrees) override the camera's angles
+#   focus: a close-up region from the rig — head | upper-body | hands | feet (omit: full figure)
+#   media: the format the illustration ships as — svg (default) | apng
+#          (animated PNG stays first-class: processed photos will arrive in it)
 defaults:
   camera: side
   facing: right
+  media: svg
 motions:
   neck-rolls:
     camera: front
+    focus: head
   hip-circles:
     camera: front
   shoulder-circles:
