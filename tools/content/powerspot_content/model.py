@@ -32,7 +32,28 @@ MEDIA_TYPES = {
     ".apng": "image/apng",
     ".webp": "image/webp",
     ".avif": "image/avif",
+    ".svg": "image/svg+xml",
 }
+
+# An SVG reaches people through <img> (no scripts run there), but a file opened on its own is a
+# document of our origin: it must not carry anything active or reach outside (ADR-0008 CSP).
+SVG_FORBIDDEN = [
+    (re.compile(rb"<\s*script", re.I), "a <script> element"),
+    (re.compile(rb"<\s*foreignObject", re.I), "a <foreignObject> element"),
+    (re.compile(rb"\son[a-z]+\s*=", re.I), "an event handler attribute"),
+    (re.compile(rb"javascript:", re.I), "a javascript: URL"),
+    (re.compile(rb"(?:xlink:)?href\s*=\s*[\"'](?!#)", re.I), "a reference outside the file (href)"),
+    (re.compile(rb"url\(\s*[\"']?(?!#)", re.I), "a reference outside the file (url())"),
+    (re.compile(rb"<!DOCTYPE|<!ENTITY", re.I), "a DTD or an entity"),
+    (re.compile(rb"@import", re.I), "a CSS @import"),
+]
+SVG_SIZE_RE = re.compile(rb"<svg\b[^>]*?\swidth=\"(\d+)\"[^>]*?\sheight=\"(\d+)\"", re.S)
+
+
+def svg_problems(data: bytes) -> list[str]:
+    if not data.lstrip().startswith(b"<svg"):
+        return ["not an SVG document (must start with <svg)"]
+    return [f"SVG contains {what}" for rx, what in SVG_FORBIDDEN if rx.search(data)]
 
 
 class ContentError(Exception):
@@ -97,6 +118,8 @@ def image_size(data: bytes, suffix: str) -> tuple[int | None, int | None]:
         return struct.unpack("<HH", data[6:10])
     if suffix in (".png", ".apng") and data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
         return struct.unpack(">II", data[16:24])
+    if suffix == ".svg" and (m := SVG_SIZE_RE.search(data)):
+        return int(m.group(1)), int(m.group(2))
     return None, None
 
 
@@ -180,6 +203,9 @@ def load(root: Path) -> Content:
         if suffix not in MEDIA_TYPES:
             problems.append(Problem("error", where, f"unsupported media type {suffix}"))
         data = path.read_bytes()
+        if suffix == ".svg":
+            for problem in svg_problems(data):
+                problems.append(Problem("error", where, f"media {file}: {problem}"))
         key = f"sha256/{sha256(data)}{suffix}"
         w, h = image_size(data, suffix)
         media[key] = Media(key, path, MEDIA_TYPES.get(suffix, "application/octet-stream"), len(data), w, h)

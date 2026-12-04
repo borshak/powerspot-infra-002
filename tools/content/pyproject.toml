@@ -7,7 +7,6 @@ dependencies = ["PyYAML>=6", "jsonschema>=4.23", "markdown-it-py>=3"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
-illustrations = ["Pillow>=11"]
 
 [project.scripts]
 psc = "powerspot_content.cli:main"

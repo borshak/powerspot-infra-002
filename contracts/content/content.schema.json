@@ -580,7 +580,8 @@
             "image/png",
             "image/apng",
             "image/webp",
-            "image/avif"
+            "image/avif",
+            "image/svg+xml"
           ]
         },
         "bytes": {
