@@ -65,7 +65,7 @@
 
 ```
 .fizol → парсер (TypeScript 7) → IR (JSON Schema)
-       → решатель (Python: Pinocchio + QP-решатель напрямую) → кадры (JSON Schema) + диагностика
+       → решатель (Python: NumPy + SciPy; Pinocchio — с динамикой L2) → кадры (JSON) + диагностика
        → реестр отрисовщиков: stick-2d (APNG), svg-anim (SVG), three-3d (Three.js); внешние (Blender и др.) — шов
        → content/media + psc lock
 ```

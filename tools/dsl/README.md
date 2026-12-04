@@ -6,27 +6,42 @@ Fizol (от FIZO Language) описывает упражнение как дви
 [спайк 0001](../../docs/spikes/0001-motion-dsl.md).
 
 Fizol — форк Apache-части [Posecode](https://github.com/posecode-dev/posecode) (см. [`FORK.md`](FORK.md)):
-синтаксически совместим с Posecode 0.4, но со своей семантикой (равновесие, `hinge`, реестры —
-[`spec/FIZOL.md`](spec/FIZOL.md)).
+синтаксически совместим с Posecode 0.4, но со своей семантикой — [`spec/FIZOL.md`](spec/FIZOL.md).
 
-## Состав
+## Конвейер
 
-| Папка | Что | Язык |
-| --- | --- | --- |
-| [`parser/`](parser/) | Парсер и валидатор: `.fizol` → IR (JSON) | TypeScript 7 |
-| [`spec/`](spec/) | Спецификация Fizol, базовая спецификация Posecode 0.4, примеры | — |
-| `solver/` | Решатель: IR → кадры, равновесие (этап 0, впереди) | Python |
-| `render/` | Отрисовщики: `stick-2d` (APNG), `svg-anim` (SVG), `three-3d` (этап 0 и далее, впереди) | Python, TS |
+```
+content/motions/<slug>.fizol
+  → parser (TypeScript 7)      fizol ir           → IR (JSON)
+  → solver (Python 3.14)       опоры, равновесие  → ключевые позы, кадры, диагностика
+  → render                     stick-2d (APNG), svg-anim (SVG), sheet (контактный лист)
+```
+
+| Папка | Что |
+| --- | --- |
+| [`registry/rigs/`](registry/rigs/) | Риг `humanoid@1`: словарь для парсера, геометрия, массы, опоры, позы — для решателя |
+| [`parser/`](parser/) | Парсер и валидатор (форк `posecode-parser`), TypeScript 7 |
+| [`solver/`](solver/) | Решатель и отрисовщики (`fizol_solver`), CLI `fizol-build`, Python 3.14 |
+| [`spec/`](spec/) | Отличия Fizol, руководство для ИИ-автора, базовая спецификация Posecode 0.4, её 78 примеров |
 
 ## Команды
 
 ```sh
-cd tools/dsl/parser
-npm ci
-npm test                       # тесты парсера, включая 78 примеров Posecode
-npm run typecheck
-npm run build && node dist/cli.js validate ../spec/examples   # проверка документов
+# парсер
+cd tools/dsl/parser && npm ci && npm run build && npm test
+
+# решатель: отдельное окружение на Python 3.14 (Pinocchio и др. пока без колёс под 3.15)
+python3.14 -m venv tools/dsl/solver/.venv
+tools/dsl/solver/.venv/bin/pip install -e "tools/dsl/solver[test]"
+tools/dsl/solver/.venv/bin/pytest tools/dsl/solver
+
+# наши движения → картинки и контактные листы (out/ не в git)
+tools/dsl/solver/.venv/bin/fizol-build content/motions --out tools/dsl/out \
+  --config content/motions/render.yaml
 ```
+
+`fizol-build` печатает диагностику по каждому документу (`--json` — для ИИ-автора) и завершается с
+кодом 1, если есть ошибки: падающая поза, проход сквозь пол, ошибка разбора.
 
 ## Лицензия
 

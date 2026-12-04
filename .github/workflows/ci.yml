@@ -39,3 +39,22 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build && node dist/cli.js validate --strict ../spec/examples
+
+  fizol-solver:
+    name: Fizol solver (tests, our motions build without errors)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/dsl/parser/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: npm ci && npm run build
+        working-directory: tools/dsl/parser
+      - run: pip install -e "tools/dsl/solver[test]"
+      - run: pytest tools/dsl/solver
+      - run: fizol-build content/motions --out "$RUNNER_TEMP/fizol" --config content/motions/render.yaml
