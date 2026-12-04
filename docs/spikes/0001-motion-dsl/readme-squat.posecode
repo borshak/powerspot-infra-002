@@ -1,0 +1,18 @@
+posecode exercise "Body-weight squat"
+  rig humanoid
+  pose start = standing
+
+  step "Descend" 1.6s settle:
+    hips: flex 80
+    knees: flex 95
+    ankles: dorsiflex 14
+    ground-lock: feet
+    cue "Sit the hips back"
+
+  step "Drive up" 1.2s drive:
+    hips: flex 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    ground-lock: feet
+
+  repeat 8

@@ -50,9 +50,11 @@
 - [`docs/specs/`](docs/specs/) — живые спецификации доменной логики (формулы, правила, константы).
 - [`contracts/content/`](contracts/content/) — JSON Schema контента и общие примеры (бандл, Markdown).
 - [`docs/WORK_ORDER.md`](docs/WORK_ORDER.md) — сквозной порядок работ: что следующее и почему.
+- [`docs/spikes/`](docs/spikes/) — спайки: исследования и брейншторм до ADR (например, язык движений Fizol).
 - [`contracts/journal/`](contracts/journal/) — формат файла резервной копии журнала.
 - [`hosting/`](hosting/README.md) — исполнители контракта края (Caddy, CloudFront); сниппет Caddy генерирует fe-002.
 - [`content/`](content/) — наш контент (YAML), [`tools/content/`](tools/content/README.md) — пайплайн `psc`.
+  [`tools/dsl/`](tools/dsl/README.md) — язык движений Fizol (форк Posecode, Apache-2.0; ADR-0009).
   Апрув (`psc approve`) — действие человека; ИИ его не выполняет от чужого имени.
 
 ## Константы — не в коде, а в конфигурации домена
