@@ -1,0 +1,98 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: Fizol public API names (`FizolIR`, `FIZOL_VERSION`).
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
+/**
+ * Fizol parser: public API.
+ *
+ * `parse()` turns `.fizol` (or Posecode 0.4 `.posecode`) source into a validated, ROM-clamped `FizolIR`.
+ * Pipeline: tokenize → parse to AST → zod boundary validation → resolve+clamp.
+ * Errors are always returned structurally, never thrown.
+ */
+
+import { parseToAst } from "./parser.js";
+import { validateAst } from "./schema.js";
+import { resolve } from "./clamp.js";
+import type { ParseResult } from "./types.js";
+
+export function parse(source: string): ParseResult {
+  const { ast, errors: parseErrors } = parseToAst(source);
+  if (!ast) {
+    return { ir: null, warnings: [], errors: parseErrors };
+  }
+
+  const schemaErrors = validateAst(ast);
+  const errors = [...parseErrors, ...schemaErrors];
+  if (errors.length > 0) {
+    return { ir: null, warnings: [], errors };
+  }
+
+  const { ir, warnings, errors: resolveErrors } = resolve(ast);
+  if (resolveErrors.length > 0) {
+    return { ir: null, warnings, errors: resolveErrors };
+  }
+
+  return { ir, warnings, errors: [] };
+}
+
+export type {
+  Axis,
+  Easing,
+  TimingMode,
+  EulerDeg,
+  JointTarget,
+  ReachTarget,
+  PinTarget,
+  GripTarget,
+  Phase,
+  FizolIR,
+  Warning,
+  ParseError,
+  ParseResult,
+} from "./types.js";
+export { POSECODE_VERSION, FIZOL_VERSION } from "./types.js";
+export {
+  BONES,
+  JOINT_GROUP_NAMES,
+  JOINT_NAMES,
+  ACTION_NAMES,
+  EFFECTOR_NAMES,
+  REACH_EFFECTOR_NAMES,
+  PIN_EFFECTOR_NAMES,
+  GRIP_EFFECTOR_NAMES,
+  GROUND_LOCK_EFFECTOR_NAMES,
+  expandJoint,
+  expandEffector,
+  isGroundLockEffector,
+  actionAxis,
+  boneType,
+} from "./joints.js";
+export {
+  romFor,
+  clampAngle,
+  eulerRomFor,
+  isActionAllowed,
+  actionsForJoint,
+  isLegacyAxialAction,
+  type RomLimit,
+  type EulerRom,
+} from "./rom.js";
+export { EASINGS, MODES, LEGACY_MODE_ALIASES, normalizeMode } from "./schema.js";
+export {
+  MOVEMENT_KINDS,
+  AVATAR_NAMES,
+  RIG_NAMES,
+  START_POSE_NAMES,
+  PROP_TYPES,
+  PROP_ANCHORS,
+  isMovementKind,
+  isAvatarName,
+  isRigName,
+  isStartPoseName,
+  isPropType,
+  propForAnchor,
+  anchorsForProps,
+  type MovementKind,
+  type AvatarName,
+  type RigName,
+  type StartPoseName,
+  type PropType,
+} from "./protocol.js";

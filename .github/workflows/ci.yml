@@ -21,3 +21,21 @@ jobs:
       - run: pip install -e "tools/content[test,illustrations]"
       - run: pytest tools/content
       - run: psc --content content validate
+
+  fizol:
+    name: Fizol parser (typecheck, tests, examples)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/dsl/parser
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/dsl/parser/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build && node dist/cli.js validate --strict ../spec/examples
