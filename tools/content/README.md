@@ -36,7 +36,7 @@ $P build --drafts --version 2026-11-29.2 --out ../powerspot-fe-002/apps/web/publ
 
 | Файл | Кто пишет |
 | --- | --- |
-| `bundle.yaml` | автор: id бандла, издатель, лицензия, локали, зависимости |
+| `bundle.yaml` | автор: id бандла, издатель, лицензия, локали, зависимости; `order` — порядок издателя (ADR-0005 D5) |
 | `disciplines/`, `equipment/`, `exercises/`, `sessions/`, `courses/` — по файлу на элемент | автор |
 | `media/` | собирает Fizol (`fizol-build … --styles media`, см. [`tools/dsl`](../dsl/README.md)); SVG по умолчанию, анимированный PNG — тоже; в бандле ключ — `sha256/<хеш>.<ext>`. SVG проверяется: без скриптов, обработчиков событий и ссылок наружу |
 | `content.lock.yaml` | **только `psc lock`**: ревизии и хеши |

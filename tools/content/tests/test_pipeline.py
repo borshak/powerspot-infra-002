@@ -190,3 +190,17 @@ def test_equipment_is_referenced_by_slug_and_published_only_when_there_is_some(c
     pipeline.lock(load(content_dir))
     assert pipeline.build(load(content_dir), tmp_path / "without", drafts=True, version="2026-01-01.1") == []
     assert "equipment" not in json.loads((tmp_path / "without/bundle.json").read_text(encoding="utf-8"))
+
+
+def test_the_publisher_orders_items_in_bundle_yaml(content_dir, tmp_path):
+    manifest = content_dir / "bundle.yaml"
+    last = sorted(p.stem for p in (content_dir / "sessions").glob("*.yaml"))[-1]
+    manifest.write_text(manifest.read_text(encoding="utf-8") + f"order:\n  sessions:\n  - {last}\n", encoding="utf-8")
+    assert pipeline.build(load(content_dir), tmp_path / "b", drafts=True, version="2026-01-01.1") == []
+    bundle = json.loads((tmp_path / "b/bundle.json").read_text(encoding="utf-8"))
+    slugs = [s["slug"] for s in bundle["sessions"]]
+    assert slugs[0] == last and slugs[1:] == sorted(slugs[1:])  # the rest by slug
+    assert "order" not in bundle["bundle"]  # authoring, not published
+
+    manifest.write_text(manifest.read_text(encoding="utf-8") + "  - no-such-session\n", encoding="utf-8")
+    assert any("unknown session 'no-such-session'" in str(p) for p in pipeline.validate(load(content_dir)))

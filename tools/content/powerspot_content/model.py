@@ -2,7 +2,8 @@
 
 Layout of a content directory (any publisher, not only ours):
 
-    bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?
+    bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?,
+                           order? {kind: [slug, …]} — the publisher's order (ADR-0005 D5)
     disciplines/*.yaml     one item per file
     equipment/*.yaml       what exercises need besides the body (optional)
     exercises/*.yaml
@@ -245,11 +246,33 @@ def load(root: Path) -> Content:
                 item["sessions"] = [ref("sessions", v, f"{where}: sessions") for v in item.get("sessions", [])]
             items[kind].append(item)
 
+    _apply_order(manifest.get("order"), items, problems)
+
     for key in ("id", "publisher", "license", "locales"):
         if key not in manifest:
             problems.append(Problem("error", "bundle.yaml", f"{key} is required"))
 
     return Content(root, manifest, items, files, kinds, media, problems)
+
+
+def _apply_order(order: Any, items: dict[str, list[dict]], problems: list[Problem]) -> None:
+    """`order` in bundle.yaml: per kind, the slugs that come first, in this order; the rest follow by
+    slug. Clients show and offer items in the bundle's array order (a newcomer's first session)."""
+    if order is None:
+        return
+    if not isinstance(order, dict):
+        problems.append(Problem("error", "bundle.yaml", "order must map a kind to a list of slugs"))
+        return
+    for kind, slugs in order.items():
+        if kind not in KINDS or not isinstance(slugs, list):
+            problems.append(Problem("error", "bundle.yaml", f"order.{kind}: expected one of {', '.join(KINDS)} with a list of slugs"))
+            continue
+        known = {i["slug"]: i for i in items[kind]}
+        for slug in slugs:
+            if slug not in known:
+                problems.append(Problem("error", "bundle.yaml", f"order.{kind}: unknown {singular(kind)} {slug!r}"))
+        first = [known[s] for s in dict.fromkeys(slugs) if s in known]
+        items[kind] = first + [i for i in items[kind] if i["slug"] not in slugs]
 
 
 def localized_fields(item: dict) -> list[tuple[str, dict]]:
