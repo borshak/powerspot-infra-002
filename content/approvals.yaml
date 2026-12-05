@@ -290,27 +290,27 @@ approvals:
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: en-US
-  hash: 9666bd50182c88a8740c6165e07bfede8e71c37db5cb8c804f8ff81b192366f8
+  hash: bbc19178562eec7f915fcc857686bae593feb87b009c1685570880e1b6746087
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: es-ES
-  hash: 586d62d825536dcc57ddfc11ffbc836c054277ccf63e363cc80bd90d9125bdd2
+  hash: 923f690f73d37e98669337d352b0cf92822d17958dfb2a3d593b4297256e3e88
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: ru-RU
-  hash: 85e97ecded43fc1cdf8b3a82aca239b1a6217e7f6b269360bcd2a0f9bf535eec
+  hash: 8d0e6b32190d8f5b32cee940d67967f1cf3a280f52937f8a7aa65dfe48468c49
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: uk-UA
-  hash: 0b9cf4e9b861077693c22e09fa3c3b1e28dfd982924fd82e9753a1eea95892d6
+  hash: 5b1b95d228c8a394820ab72c6649e297a8bfaec965f7797c08de8f05d757ecc3
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-24d4-70e4-9f4b-eb31f8763528
   slug: general-fitness-foundations
   locale: en-US
@@ -362,27 +362,51 @@ approvals:
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: en-US
-  hash: 256cf0ee99f525f9ca0a0a322fa5187a1ced983f8e3248d1b57295f1230b88a6
+  hash: 6022ee53bef66f0cd8643c6fc26f2f8b3eeaa48371f1a454c45b4248fbf5632b
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: es-ES
-  hash: b97b23981ecf62dcb208d5a95f32ae24eb8218fcf09d76cdbeadd0cdd2a4a42d
+  hash: de68ea027998a5f6831a37a9520b6afb3bfaa20622bbbb4ccf8ebde78efa5185
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: ru-RU
-  hash: 2059b8b26e33857e5d872496e61c320339981e6ccf5e45ab3bce738f9f05b916
+  hash: 19d286111a75287145a245d9d96b9456ec165a51fa1161dbfc08f33565a18a60
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: uk-UA
-  hash: 9c7b9a6cdbf88134e261f35452b77ebcaaeee6bb81cbf960932f6002e80aa6a2
+  hash: 51a63c17536f9062c9ba3cc418187669c0975f0616ea29f2b7bf636f834d1905
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a9c5-7207-bc61-e7611008a6b3
+  slug: general-fitness-push-up
+  locale: en-US
+  hash: e2a9fac76564d52e85d82d92016df4fb0d6dd9426b427ba5b6c64c5ddfacacf5
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a9c5-7207-bc61-e7611008a6b3
+  slug: general-fitness-push-up
+  locale: es-ES
+  hash: b1a0be76405bc1409477c4ad29e743dd28f36ec40f209d796de7291a8d883916
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a9c5-7207-bc61-e7611008a6b3
+  slug: general-fitness-push-up
+  locale: ru-RU
+  hash: 8498851343cfa4487eb283c0dd0e38597a6484e895aaf16dd6804b324aa6912d
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a9c5-7207-bc61-e7611008a6b3
+  slug: general-fitness-push-up
+  locale: uk-UA
+  hash: 31d2b7502d5bd4de01e23857fe851debe30d6cd145f64abc4a8ae19ddbdba3a8
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: en-US
@@ -1058,27 +1082,27 @@ approvals:
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: en-US
-  hash: 7e094386ca9d05cfa52abe7e295b21ff833a7f3fa1416d7047851da3795bdc3c
+  hash: 2c772e932f9ec465f4e211b42c496cd763b9733dfce2805d1171cd3dffae19c5
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: es-ES
-  hash: caf5c275ce91467ec7125fbc32210a291fe3510f55286edb40fb9d57a8bc054c
+  hash: 7178634ef4e08a8a1a0511ce0df7fb022677664c65e08770a53a29b1294e8669
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: ru-RU
-  hash: fb64f375c7260d9d0b0b59f0ecd3bd19af9e313ea09ac0b04b5a24d90fbf443f
+  hash: 5f33b22fcfa80af0abc645bc7fc7a968ec970aade6fcb47a093edf13f002165a
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: uk-UA
-  hash: ac1b3885c67853fa30f52ec5661d7406fb4f436f6c1a0db7fc37a6a658cef834
+  hash: 1550934f691c27e8911fef271fd15d05e37663ff1123042f74bbfff95002f976
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: en-US
@@ -1103,6 +1127,30 @@ approvals:
   hash: e06b837bdb4312cc54210d95796f6139a6c5daa681927809a59289ce7ac129af
   by: borshak
   at: '2026-12-05T22:39:50Z'
+- id: 01a24864-a925-7059-9a37-eea2040a9f8a
+  slug: yoga-cobra
+  locale: en-US
+  hash: 54627929bea50ac67eac2077d5d694c242fca7758552dcfa2ba5161a471362b9
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a925-7059-9a37-eea2040a9f8a
+  slug: yoga-cobra
+  locale: es-ES
+  hash: 6db78bcc8779e2240f0e995c02092f7c6909d9be326c78bfb928b8afab7cc115
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a925-7059-9a37-eea2040a9f8a
+  slug: yoga-cobra
+  locale: ru-RU
+  hash: 14df54968979e5389e50658864d004644606848da3377146f06b77c7cf9a9c05
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
+- id: 01a24864-a925-7059-9a37-eea2040a9f8a
+  slug: yoga-cobra
+  locale: uk-UA
+  hash: fd9cbf7b03c52331a3e351d001acb913bbcb9cfd5702982b5580ee908efa4fd0
+  by: borshak
+  at: '2026-12-05T22:55:40Z'
 - id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
   slug: yoga-downward-dog
   locale: en-US
