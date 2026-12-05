@@ -1,7 +1,7 @@
 """`fizol-build`: motion descriptions → illustrations, with diagnostics for the authoring loop.
 
     fizol-build content/motions --out build/fizol [--config content/motions/render.yaml]
-                [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json]
+                [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json] [--gallery]
     fizol-build content/motions --out content/media --config content/motions/render.yaml --styles media
 
 Exit code 1 when any document has errors (a falling pose, a parse error, an unsupported feature).
@@ -19,6 +19,7 @@ import yaml
 from .contract import check
 from .pipeline import Result, solve_document
 from .render.common import Camera, camera_from
+from .render.gallery import entry_from, render_gallery
 from .render.sheet import render_sheet
 from .render.stick import render_apng
 from .render.svg import render_svg
@@ -78,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fps", type=float, default=10.0, help="frames per second; a motion's `fps` in the render config wins")
     ap.add_argument("--json", action="store_true", help="print the report as JSON (schema/report.schema.json)")
     ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json (schema/frames.schema.json)")
+    ap.add_argument("--gallery", action="store_true", help="also write <out>/index.html: every motion on one page, with playback controls")
     args = ap.parse_args(argv)
 
     config = yaml.safe_load(args.config.read_text()) if args.config else {}
@@ -89,28 +91,36 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown style(s): {', '.join(unknown)}; known: {', '.join(RENDERERS)}", file=sys.stderr)
         return 2
 
-    report, failed = [], 0
+    report, failed, entries = [], 0, []
     for path in collect(args.inputs):
         slug = path.stem
         motion_config = {**defaults, **per_slug.get(slug, {})}
         result = solve_document(path, fps=float(motion_config.get("fps", args.fps)))
         cam = camera_from(motion_config, result.rig.raw)
-        written = []
+        written, files = [], {}
         if result.frames is not None:
             for style in styles:
                 out = _media(result, cam, args.out, slug, motion_config) if style == "media" else RENDERERS[style](result, cam, args.out, slug)
                 written.append({"style": style, "file": str(out), "bytes": out.stat().st_size})
+                files[MEDIA_STYLES[motion_config.get("media", DEFAULT_MEDIA)] if style == "media" else style] = out
             if args.frames:
                 check("frames", result.frames)  # the contract with any renderer, ours or external
                 (args.out / f"{slug}.frames.json").write_text(json.dumps(result.frames))
         failed += not result.ok
         report.append({"slug": slug, "ok": result.ok, "diagnostics": result.diagnostics.as_json(), "files": written})
+        if args.gallery:
+            entries.append(entry_from(slug, result.name, result.ok, result.diagnostics.as_json(), result.frames, files))
         if not args.json:
             status = "ok" if result.ok else "FAILED"
             sizes = ", ".join(f"{w['style']} {w['bytes'] // 1024} KiB" for w in written)
             print(f"{slug}: {status}  ({sizes})")
             for line in result.diagnostics.render().splitlines():
                 print(f"  {line}")
+    if args.gallery:
+        page = args.out / "index.html"
+        size = render_gallery(entries, page)
+        if not args.json:
+            print(f"gallery: {page} ({size // 1024} KiB)")
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     return 1 if failed else 0

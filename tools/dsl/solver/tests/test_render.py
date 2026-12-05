@@ -65,3 +65,14 @@ def test_close_up_of_the_hands_draws_palms(doc):
     frame = r.frames["frames"][-1]
     ss, _, _ = strokes(frame, camera_from({"camera": "oblique", "focus": "hands"}, r.rig.raw))
     assert sum(s.fill for s in ss) == 2  # a palm per hand
+
+
+def test_the_gallery_shows_every_motion_with_its_steps(tmp_path):
+    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "svg-anim,sheet", "--gallery"])
+    assert code == 0
+    page = (tmp_path / "index.html").read_text()
+    for path in MOTIONS.glob("*.fizol"):
+        assert f'id="{path.stem}"' in page
+        assert f'src="{path.stem}.sheet.png"' in page
+    assert page.count("<svg") == len(list(MOTIONS.glob("*.fizol")))  # inlined: the page works as one file
+    assert page.count('class="scrub"') == page.count("<svg")

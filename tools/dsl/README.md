@@ -66,9 +66,11 @@ python3.14 -m venv tools/dsl/solver/.venv
 tools/dsl/solver/.venv/bin/pip install -e "tools/dsl/solver[test]"
 tools/dsl/solver/.venv/bin/pytest tools/dsl/solver
 
-# наши движения → картинки и контактные листы для просмотра (out/ не в git)
+# наши движения → картинки и контактные листы для просмотра (out/ не в git);
+# --gallery добавляет out/index.html: все анимации на одной странице — пауза, перемотка,
+# замедление, список шагов с переходом к ключевой позе, диагностика, контактные листы
 tools/dsl/solver/.venv/bin/fizol-build content/motions --out tools/dsl/out \
-  --config content/motions/render.yaml
+  --config content/motions/render.yaml --gallery
 
 # иллюстрации контента: формат каждого движения — из конфига (`media`), затем psc lock
 tools/dsl/solver/.venv/bin/fizol-build content/motions --out content/media \
