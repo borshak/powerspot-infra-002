@@ -53,6 +53,8 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Ankle, frontal plane | `ankles: invert|evert <deg>` — keeps the feet flat while the legs sway sideways |
 | Wider ranges | ankle dorsiflexion 35°, plantarflexion 70°, wrist extension 85° |
 | Start poses on the floor | `supine` (back, buttocks, legs), `seated` (buttocks, legs) |
+| Front contacts (0.3.1) | `chest`, `belly`, `thighs`, `insteps` (top of the foot) and one-side forms: lying face down |
+| Start poses (0.3.1) | `prone` (chest, belly, thighs, shins, insteps), `plank` (hands and toes, arms straight) |
 | Start contacts (0.2.1) | `ground-lock:` inside `pose start = ...:` — the start pose's own contacts; without it, the rig pose's |
 
 ## 4b. Fighting stance, kicks, standing on one leg (0.3)

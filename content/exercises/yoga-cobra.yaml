@@ -1,0 +1,83 @@
+id: 01a24864-a925-7059-9a37-eea2040a9f8a
+slug: yoga-cobra
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Кобра (бхуджангасана)
+  ru-RU: Кобра (бхуджангасана)
+  en-US: Cobra pose (Bhujangasana)
+  es-ES: Cobra (Bhujangasana)
+summary:
+  uk-UA: Лежачи на животі, на вдиху підніміть груди, таз лишається на підлозі.
+  ru-RU: Лёжа на животе, на вдохе поднимите грудь, таз остаётся на полу.
+  en-US: Lying face down, lift the chest on the inhale while the hips stay on the floor.
+  es-ES: Boca abajo, eleva el pecho al inhalar mientras la cadera se queda en el suelo.
+description:
+  uk-UA: |-
+    1. Ляжте на живіт, долоні біля грудей, лікті притиснуті.
+
+    2. На вдиху підніміть голову й груди, злегка спираючись на руки. Лікті зігнуті, плечі від вух.
+
+    3. Утримуйте кілька спокійних вдихів і видихів.
+
+    4. На видиху опустіться.
+
+    Прогин іде від грудей, а не від попереку; тиск у попереку — опустіться нижче.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Лягте на живот, ладони у груди, локти прижаты.
+
+    2. На вдохе поднимите голову и грудь, слегка опираясь на руки. Локти согнуты, плечи от ушей.
+
+    3. Удерживайте несколько спокойных вдохов и выдохов.
+
+    4. На выдохе опуститесь.
+
+    Прогиб идёт от груди, а не от поясницы; давление в пояснице — опуститесь ниже.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Lie face down, palms by the chest, elbows in.
+
+    2. On the inhale, lift the head and chest, pressing lightly into the hands. Elbows bent, shoulders away from the ears.
+
+    3. Hold for a few calm breaths.
+
+    4. On the exhale, come down.
+
+    The arch comes from the chest, not the lower back; feel pressure in the lower back — come lower.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Túmbate boca abajo, manos junto al pecho, codos pegados.
+
+    2. Al inhalar, eleva la cabeza y el pecho apoyándote un poco en las manos. Codos flexionados, hombros lejos de las orejas.
+
+    3. Mantén unas cuantas respiraciones tranquilas.
+
+    4. Al exhalar, baja.
+
+    La extensión sale del pecho, no de la zona lumbar; si notas presión lumbar, baja un poco.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 10
+media:
+- file: yoga-cobra.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура лежить на животі й піднімає груди, спираючись на руки
+    ru-RU: Фигура лежит на животе и поднимает грудь, опираясь на руки
+    en-US: Lying face down, the figure lifts the chest on its hands
+    es-ES: Boca abajo, la figura eleva el pecho apoyada en las manos
+defaultPhase: main

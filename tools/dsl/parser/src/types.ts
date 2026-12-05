@@ -20,7 +20,7 @@ export const POSECODE_VERSION = "0.4";
  * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
  * follows the minor part of this constant.
  */
-export const FIZOL_VERSION = "0.3.0";
+export const FIZOL_VERSION = "0.3.1";
 
 export type Axis = "x" | "y" | "z";
 

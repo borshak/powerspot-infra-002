@@ -45,3 +45,7 @@ motions:
     fps: 5
   yoga-seated-forward-bend:
     fps: 5
+  yoga-cobra:
+    fps: 5
+  general-fitness-forearm-plank:
+    fps: 5

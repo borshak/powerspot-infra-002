@@ -18,7 +18,8 @@
     "0.2: ground-lock contacts toes (the ball of the foot; the toes lie flat ahead of it, `spread`), heels, legs (calves and heels lying down), buttocks and their one-side forms; contacts of the start poses supine and seated",
     "0.2: limbs (arm_left, arm_right, group arms) for `lockout`; the grip point of the hand for held props",
     "0.2: body mass by default (75 kg) for props: their mass counts against the body's",
-    "0.3: pelvis twist-left / twist-right: the pelvis turns over the legs (the hips counter-rotate, as they do for hinge), up to 45°"
+    "0.3: pelvis twist-left / twist-right: the pelvis turns over the legs (the hips counter-rotate, as they do for hinge), up to 45°",
+    "0.3: front contacts chest, belly, thighs, insteps (and one-side forms); start poses prone (lying face down) and plank (hands and toes)"
   ],
   "convention": {
     "up": "+Y",
@@ -245,7 +246,15 @@
     "legs": ["calf_left", "heel_left", "calf_right", "heel_right"],
     "leg_left": ["calf_left", "heel_left"],
     "leg_right": ["calf_right", "heel_right"],
-    "buttocks": ["buttocks"]
+    "buttocks": ["buttocks"],
+    "chest": ["chest_front"],
+    "belly": ["belly"],
+    "thighs": ["thigh_left", "thigh_right"],
+    "thigh_left": ["thigh_left"],
+    "thigh_right": ["thigh_right"],
+    "insteps": ["instep_left", "instep_right"],
+    "instep_left": ["instep_left"],
+    "instep_right": ["instep_right"]
   },
   "surfaces": {
     "sole_left": { "bone": "ankle_left", "points": [[0.04, 0, -0.035], [0.06, 0, -0.035], [0.03, 0, 0.075], [0.075, 0, 0.07], [0.045, 0, 0.114]] },
@@ -265,7 +274,13 @@
     "forearm_left": { "bone": "elbow_left", "points": [[0.129, 0.632, -0.02], [0.129, 0.5, -0.015]] },
     "forearm_right": { "bone": "elbow_right", "points": [[-0.129, 0.632, -0.02], [-0.129, 0.5, -0.015]] },
     "back": { "bone": "chest", "points": [[-0.06, 0.76, -0.07], [0.06, 0.76, -0.07], [-0.06, 0.6, -0.07], [0.06, 0.6, -0.07]] },
-    "buttocks": { "bone": "pelvis", "points": [[-0.05, 0.5, -0.06], [0.05, 0.5, -0.06]] }
+    "buttocks": { "bone": "pelvis", "points": [[-0.05, 0.5, -0.06], [0.05, 0.5, -0.06]] },
+    "chest_front": { "bone": "chest", "points": [[-0.06, 0.76, 0.07], [0.06, 0.76, 0.07], [-0.05, 0.66, 0.07], [0.05, 0.66, 0.07]] },
+    "belly": { "bone": "pelvis", "points": [[-0.05, 0.55, 0.06], [0.05, 0.55, 0.06]] },
+    "thigh_left": { "bone": "hip_left", "points": [[0.05, 0.45, 0.05], [0.05, 0.36, 0.045]] },
+    "thigh_right": { "bone": "hip_right", "points": [[-0.05, 0.45, 0.05], [-0.05, 0.36, 0.045]] },
+    "instep_left": { "bone": "ankle_left", "points": [[0.05, 0.03, 0.035], [0.05, 0.015, 0.085]] },
+    "instep_right": { "bone": "ankle_right", "points": [[-0.05, 0.03, 0.035], [-0.05, 0.015, 0.085]] }
   },
   "bodyMass": { "defaultKg": 75, "note": "A held prop's mass adds to the body's: the solver needs both in kilograms. The default is an adult (de Leva's male subjects averaged 73 kg); a per-document `actor … mass` is a seam." },
   "volumes": {
@@ -328,9 +343,19 @@
     "neutral": { "targets": [], "contacts": ["feet"] },
     "standing": { "targets": [], "contacts": ["feet"] },
     "first-position": { "targets": [], "contacts": ["feet"] },
-    "plank": { "targets": [], "contacts": [] },
+    "plank": {
+      "targets": [
+        { "joint": "shoulders", "action": "flex", "degrees": 90 },
+        { "joint": "wrists", "action": "extend", "degrees": 85 },
+        { "joint": "ankles", "action": "dorsiflex", "degrees": 20 }
+      ],
+      "contacts": ["hands", "toes"]
+    },
     "supine": { "targets": [], "contacts": ["back", "buttocks", "legs"] },
-    "prone": { "targets": [], "contacts": [] },
+    "prone": {
+      "targets": [{ "joint": "ankles", "action": "plantarflex", "degrees": 60 }],
+      "contacts": ["chest", "belly", "thighs", "shins", "insteps"]
+    },
     "seated": { "targets": [{ "joint": "hips", "action": "flex", "degrees": 90 }], "contacts": ["buttocks", "legs"] },
     "kneeling": {
       "targets": [

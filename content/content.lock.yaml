@@ -192,8 +192,8 @@ items:
   01a24849-22cb-76db-a88a-40300026d589:
     kind: exercises
     slug: general-fitness-knee-push-up
-    revision: 1
-    hash: f6374d0299693dad0c984c5be15b89b0baf1e88c431fdc66782af5da7094147d
+    revision: 2
+    hash: 2f5044e4ec8ab21e7a026fb35e4a682b8cab7dc1f5165edbe868908317d1b847
   01a24849-234e-7730-92d7-60302c5d9504:
     kind: exercises
     slug: general-fitness-calf-raise
@@ -202,8 +202,8 @@ items:
   01a24849-23d4-7312-84f0-eb39f20f0a3a:
     kind: exercises
     slug: general-fitness-forearm-plank
-    revision: 1
-    hash: 45964ec3333e790d8c0387cc9c8c31ef694f5257ee02d8d7ddae74915e874ecf
+    revision: 2
+    hash: d8e332ce60b8028a51d4c62e2b0dbd878d72b17e6e4c5af54874f1b0ffbc8ba3
   01a24849-2451-7572-b795-6cdf705af816:
     kind: sessions
     slug: general-fitness-basics
@@ -247,10 +247,20 @@ items:
   01a24857-ecd1-745e-8e62-95debdfc22f2:
     kind: sessions
     slug: yoga-basics
-    revision: 1
-    hash: fccb4f08fd28fb5738276c63a799d0181a74d2bf6cb429f1146cb71c66b43a64
+    revision: 2
+    hash: bdc56912d27b60334dfc77e7aefe28a24c7502cd4664340ece11194ee2817cd9
   01a24857-ed46-7037-80c9-2337276e812d:
     kind: courses
     slug: yoga-foundations
     revision: 1
     hash: 74e79c7f17289aba87525135404978e31ff131de4bc695bd9cd1f212f7860bac
+  01a24864-a925-7059-9a37-eea2040a9f8a:
+    kind: exercises
+    slug: yoga-cobra
+    revision: 1
+    hash: 0e39be4e9619111c57e266e7828acb6ee55a5db1f2917f3b5cb32124f7aa2c94
+  01a24864-a9c5-7207-bc61-e7611008a6b3:
+    kind: exercises
+    slug: general-fitness-push-up
+    revision: 1
+    hash: d5f113a4365e19f72a7fb79bb66926d2d94330b4de89634b79f52b0acab115fa
