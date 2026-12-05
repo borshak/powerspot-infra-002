@@ -1,4 +1,5 @@
 fizol exercise "Front kick"
+  version 0.2
   rig humanoid
 
   # From a square stance (feet hip-width): the weight first moves over the left foot (the pelvis

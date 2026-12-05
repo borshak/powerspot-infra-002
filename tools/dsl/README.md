@@ -28,7 +28,10 @@ content/motions/<slug>.fizol
 | --- | --- | --- |
 | [`schema/ir.schema.json`](schema/ir.schema.json) | результат разбора `{ir, warnings, errors}`; версия IR — версия языка | `fizol ir` → решатель (проверяет на входе, код `ir.schema`) |
 | [`schema/frames.schema.json`](schema/frames.schema.json) | зацикленная анимация: мировые координаты суставов, кистей, головы, центр масс, опора по кадрам | решатель (`--frames`) → отрисовщики; в клиент, если понадобятся движения (D6) |
-| [`schema/report.schema.json`](schema/report.schema.json) | отчёт сборки и коды диагностики | `fizol-build --json` → ИИ-автор |
+| [`schema/report.schema.json`](schema/report.schema.json) | отчёт сборки `{version, documents}` и коды диагностики | `fizol-build --json` → ИИ-автор |
+
+Версии языка и каждого контракта, что поднимает патч, минор и мажор и кто их проверяет —
+[`spec/FIZOL.md` §0](spec/FIZOL.md#0-версии).
 
 Словари (кости, опоры, позы) в схемах не перечислены: они живут в реестрах (D3), схема проверяет
 форму. Новый код диагностики — изменение `report.schema.json` и руководства для ИИ-автора, тест это

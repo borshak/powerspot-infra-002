@@ -16,7 +16,7 @@ from pathlib import Path
 
 import yaml
 
-from .contract import check
+from .contract import REPORT_VERSION, check
 from .pipeline import Result, solve_document
 from .render.common import Camera, camera_from
 from .render.gallery import entry_from, render_gallery
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
                 check("frames", result.frames)  # the contract with any renderer, ours or external
                 (args.out / f"{slug}.frames.json").write_text(json.dumps(result.frames))
         failed += not result.ok
-        report.append({"slug": slug, "ok": result.ok, "diagnostics": result.diagnostics.as_json(), "files": written})
+        report.append({"slug": slug, "ok": result.ok, **({"fizol": result.fizol} if result.fizol else {}), "diagnostics": result.diagnostics.as_json(), "files": written})
         if args.gallery:
             entries.append(entry_from(slug, result.name, result.ok, result.diagnostics.as_json(), result.frames, files))
         if not args.json:
@@ -122,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.json:
             print(f"gallery: {page} ({size // 1024} KiB)")
     if args.json:
-        print(json.dumps(report, indent=2, ensure_ascii=False))
+        print(json.dumps({"version": REPORT_VERSION, "documents": report}, indent=2, ensure_ascii=False))
     return 1 if failed else 0
 
 

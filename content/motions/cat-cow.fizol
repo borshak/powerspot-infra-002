@@ -1,4 +1,5 @@
 fizol stretch "Cat-cow"
+  version 0.2
   rig humanoid
   pose start = all-fours
 

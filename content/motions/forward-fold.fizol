@@ -1,4 +1,5 @@
 fizol stretch "Forward fold"
+  version 0.2
   rig humanoid
   pose start = standing
 

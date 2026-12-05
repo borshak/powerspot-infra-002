@@ -14,7 +14,7 @@ import { tokenize, TokenizeError, type Line, type Token } from "./tokenizer.js";
 
 /** Document header keywords: Fizol's own and Posecode 0.4 for syntactic compatibility. */
 const HEADER_KEYWORDS: ReadonlySet<string> = new Set(["fizol", "posecode"]);
-import type { ParseError } from "./types.js";
+import { FIZOL_VERSION, type ParseError } from "./types.js";
 import { normalizeMode, MODES, BALANCE_MODES } from "./schema.js";
 import { GROUND_LOCK_EFFECTOR_NAMES } from "./joints.js";
 import {
@@ -31,7 +31,7 @@ import {
 } from "./protocol.js";
 
 const GROUND_LOCK_EFFECTORS = new Set<string>(GROUND_LOCK_EFFECTOR_NAMES);
-const TOP_LEVEL_HEADS = new Set(["rig", "avatar", "prop", "clip", "pose", "repeat", "step"]);
+const TOP_LEVEL_HEADS = new Set(["version", "rig", "avatar", "prop", "clip", "pose", "repeat", "step"]);
 
 export interface AstJointTarget {
   joint: string;
@@ -115,6 +115,8 @@ export interface AstDoc {
   propInstances: AstPropInstance[];
   /** Fizol: props already held in the start pose (`carry:` in the `pose start` block). */
   startCarries: AstCarry[];
+  /** Fizol: the language version the document declares (`version 0.2`); absent = the parser's own. */
+  version?: string;
   /** Fizol: the start pose's floor contacts (`ground-lock:` in the `pose start` block); absent = the pose's own. */
   startGroundLock?: string[];
   /** Optional mocap clip name (`clip "<name>"`), resolved to an asset by hosts. */
@@ -276,6 +278,12 @@ export function parseToAst(source: string): ParseAstResult {
     }
 
     switch (head) {
+      case "version": {
+        // Fizol: the language version the document is written for, `version <major>.<minor>`.
+        const err = parseVersion(ln, doc);
+        if (err) errors.push(err);
+        break;
+      }
       case "rig": {
         const r = word(t[1]);
         if (t.length !== 2 || !r) {
@@ -430,6 +438,29 @@ export function parseToAst(source: string): ParseAstResult {
   }
 
   return { ast: doc, errors };
+}
+
+/**
+ * `version <major>.<minor>`: the Fizol version a document is written for (spec/FIZOL.md §0). A parser
+ * reads documents of its own major version up to its own minor; a newer or another major is refused
+ * by name instead of failing on whatever syntax it does not know yet.
+ */
+function parseVersion(ln: Line, doc: AstDoc): ParseError | null {
+  const t = ln.tokens;
+  const value = t.length === 2 && t[1]?.type === "num" ? t[1].value : "";
+  const m = /^(\d+)\.(\d+)$/.exec(value);
+  if (!m) return { line: ln.line, message: "expected `version <major>.<minor>`, e.g. `version 0.2`" };
+  if (doc.version !== undefined) return { line: ln.line, message: "`version` is declared twice" };
+  const [major, minor] = [Number(m[1]), Number(m[2])];
+  const [ownMajor, ownMinor] = FIZOL_VERSION.split(".").map(Number) as [number, number];
+  if (major !== ownMajor || minor > ownMinor) {
+    return {
+      line: ln.line,
+      message: `the document is written for Fizol ${value}; this parser reads Fizol ${ownMajor}.0–${ownMajor}.${ownMinor} (${FIZOL_VERSION})`,
+    };
+  }
+  doc.version = value;
+  return null;
 }
 
 /** `ground-lock: <effectors>`: in a step, and (Fizol) in the start pose for its own contacts. */

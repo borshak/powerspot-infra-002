@@ -1,4 +1,5 @@
 fizol exercise "Jab and cross"
+  version 0.2
   rig humanoid
 
   # Orthodox fighting stance: left foot forward, right foot back, both soles flat, knees soft, hands up

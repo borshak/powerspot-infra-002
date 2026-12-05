@@ -1,4 +1,5 @@
 fizol exercise "Kettlebell long cycle jerk"
+  version 0.2
   rig humanoid
   prop kb = kettlebell 16kg
 

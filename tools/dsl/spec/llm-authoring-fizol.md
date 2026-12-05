@@ -7,7 +7,8 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 
 ## 1. Document
 
-- Header: `fizol <kind> "<name>"`. Files: `.fizol`.
+- Header: `fizol <kind> "<name>"`, then `version 0.2` on the first line beneath it: the language
+  version the document is written for. Files: `.fizol`.
 - Write every angle as an anatomical action from the neutral standing pose; the solver turns them
   into a figure. Never compensate for drawing by hand: the solver places the body on its contacts.
 
@@ -114,6 +115,7 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Code | Meaning | Usual fix |
 | --- | --- | --- |
 | `parse` | syntax or vocabulary error, with the line | follow the message |
+| `ir.version` | the parser and the solver speak different Fizol versions | use a matching toolchain; `version` in the document is not the fix |
 | `rom.clamp` | an angle was over the joint's range | use a smaller angle |
 | `balance.fall` | the figure would fall; direction given | §2: hinge, dorsiflex, `balance: auto` |
 | `floor.penetration` | named body points are below the floor | reduce the bend that drives them down |
@@ -143,6 +145,7 @@ rotations), `media: svg|apng`. Do not bend the motion to make a picture readable
 
 ```fizol
 fizol exercise "Deep squat hold"
+  version 0.2
   rig humanoid
   pose start = standing
 

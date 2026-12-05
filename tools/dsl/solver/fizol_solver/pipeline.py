@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-from .contract import problems
+from .contract import IR_VERSIONS, problems
 from .diagnostics import Diagnostics
 from .dynamics import check_dynamic
 from .ir import parse_file
@@ -24,6 +24,7 @@ class Result:
     solved: list[SolvedKey]
     frames: dict | None
     keys: list[dict]
+    fizol: str | None = None  # the language version of the IR (FIZOL_VERSION of the parser)
 
     @property
     def ok(self) -> bool:
@@ -36,6 +37,11 @@ IR_PROBLEMS_SHOWN = 5
 def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:
     """`parsed` is the parser's output (`{ir, warnings, errors}`, schema/ir.schema.json)."""
     diag = Diagnostics()
+    version = str((parsed.get("ir") or {}).get("version", ""))
+    if parsed.get("ir") is not None and ".".join(version.split(".")[:2]) not in IR_VERSIONS:
+        # A newer (or older) language than this solver knows: say so, rather than a schema mismatch.
+        diag.error("ir", "ir.version", f"the IR is Fizol {version}; this solver reads Fizol {', '.join(f'{v}.x' for v in IR_VERSIONS)}", version=version)
+        return Result("?", load_rig(DEFAULT_RIG, height), diag, [], None, [], version)
     mismatches = problems("ir", parsed)
     if mismatches:  # the parser broke its contract: nothing downstream can be trusted
         for line in mismatches[:IR_PROBLEMS_SHOWN]:
@@ -58,7 +64,7 @@ def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) 
     dynamic = [i for i, sk in enumerate(solved) if sk.key.balance == "dynamic"]  # frames["keys"] follow `solved`
     check_dynamic(frames, dynamic, diag)  # L2
     check_overlap(frames, diag, rig)
-    return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved, frames))
+    return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved, frames), ir["version"])
 
 
 def solve_document(path: Path, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:
