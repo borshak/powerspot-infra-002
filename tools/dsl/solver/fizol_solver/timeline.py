@@ -1,13 +1,15 @@
 """Frames between solved key poses: eased joint channels, contacts that stay where they were planted.
 
-The output (`frames`) is the solver's contract with the renderers (ADR-0009 D5): world positions
-of joints, tips, the head, the centre of mass and the support, per frame.
+The output (`frames`) is the solver's contract with the renderers (ADR-0009 D5,
+tools/dsl/schema/frames.schema.json): world positions of joints, tips, the head, the centre of mass
+and the support, per frame.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
+from .contract import FRAMES_VERSION
 from .diagnostics import Diagnostics
 from .kinematics import Fk, Pose
 from .rig import Rig
@@ -54,9 +56,14 @@ def frame_record(fk: Fk, surfaces: list[str], label: str) -> dict:
         "head": {"centre": centre.round(4).tolist(), "radius": round(radius, 4)},
         "com": bal.com.round(4).tolist(),
         "support": bal.hull.round(4).tolist(),
-        "margin": round(float(bal.margin), 4) if np.isfinite(bal.margin) else None,
+        "margin": _margin(bal.margin),
         "contacts": list(surfaces),
     }
+
+
+def _margin(value: float) -> float | None:
+    """Metres, rounded; None when there is no support to measure against (JSON has no infinity)."""
+    return round(float(value), 4) if np.isfinite(value) else None
 
 
 def palms(fk: Fk) -> dict:
@@ -104,7 +111,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
 
     first = solved[0]
     emit(first.pose, first.key.surfaces, first.support, first.key.turn, first.key.name)
-    key_frames = [{"name": first.key.name, "frame": 0, "margin": round(first.balance.margin, 4)}]
+    key_frames = [{"name": first.key.name, "frame": 0, "margin": _margin(first.balance.margin)}]
     for a, b, duration, easing in segments:
         n = max(1, int(round(duration * fps)))
         closing = b is first
@@ -117,8 +124,8 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
             yaw = a.key.turn + (b.key.turn - a.key.turn) * s
             emit(blend(a.pose, b.pose, s), src.key.surfaces, src.support, yaw, src.key.name)
         if not closing:
-            key_frames.append({"name": b.key.name, "frame": len(frames) - 1, "margin": round(b.balance.margin, 4)})
-    return {"rig": rig.id, "height": rig.height, "fps": fps, "frames": frames, "keys": key_frames}
+            key_frames.append({"name": b.key.name, "frame": len(frames) - 1, "margin": _margin(b.balance.margin)})
+    return {"version": FRAMES_VERSION, "rig": rig.id, "height": rig.height, "fps": fps, "frames": frames, "keys": key_frames}
 
 
 def key_records(rig: Rig, solved: list[SolvedKey]) -> list[dict]:

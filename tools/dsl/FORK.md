@@ -29,9 +29,9 @@ Fizol — форк Apache-части [Posecode](https://github.com/posecode-dev/
 | --- | --- |
 | `parser/src/parser.ts` | заголовок документа — `fizol` или `posecode`; директива `balance:`; формы `left knee` / `right shin` |
 | `parser/src/cli.ts` | проверяет `.fizol` и `.posecode`; команда `fizol`; `fizol ir <file>` |
-| `parser/src/types.ts` | тип IR переименован в `FizolIR`; добавлена `FIZOL_VERSION` |
+| `parser/src/types.ts` | тип IR переименован в `FizolIR`; добавлена `FIZOL_VERSION` — версия языка и IR |
 | `parser/src/index.ts` | публичные имена Fizol |
-| `parser/src/clamp.ts` | тип IR переименован в `FizolIR`; база стартовой позы из реестра; `rigId`, `startPoseBase`, `startContacts`, `balance` в IR |
+| `parser/src/clamp.ts` | тип IR переименован в `FizolIR`; база стартовой позы из реестра; `rigId`, `startPoseBase`, `startContacts`, `balance` в IR; `version` в IR — `FIZOL_VERSION` (контракт `schema/ir.schema.json`) |
 | `parser/src/joints.ts` | таблицы суставов, групп, эффекторов, опор и действий читаются из реестра рига |
 | `parser/src/rom.ts` | таблица ROM читается из реестра; расширены голеностоп и запястье |
 | `parser/src/protocol.ts` | имена ригов и стартовые позы — из реестра |
@@ -44,7 +44,8 @@ Fizol — форк Apache-части [Posecode](https://github.com/posecode-dev/
 ## Новые файлы (не из Posecode)
 
 `NOTICE`, `FORK.md`, `THIRD_PARTY.md`, `README.md`, `spec/FIZOL.md`, `spec/llm-authoring-fizol.md`,
-`parser/src/rig.ts`, `parser/test/fizol.test.ts`, `registry/`, `solver/`.
+`parser/src/rig.ts`, `parser/test/fizol.test.ts`, `parser/test/contract.test.ts`, `registry/`, `schema/`,
+`golden/`, `solver/`.
 
 ## Перенос изменений из Posecode
 

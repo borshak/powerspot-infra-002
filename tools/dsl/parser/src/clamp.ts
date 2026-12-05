@@ -1,5 +1,6 @@
 // Modified for Fizol (PowerSpot), 2026-12-05: start-pose base from the rig pose library; rigId, startPoseBase, startContacts, balance in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`.
+// Modified for Fizol (PowerSpot), 2026-12-05: `version` in the IR is the Fizol version (FIZOL_VERSION).
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Resolve an AST into the renderer-ready IR, applying ROM hard-clamping.
@@ -23,7 +24,7 @@ import type {
   ReachTarget,
   Warning,
 } from "./types.js";
-import { POSECODE_VERSION } from "./types.js";
+import { FIZOL_VERSION } from "./types.js";
 import type { AstDoc, AstJointTarget, AstStep } from "./parser.js";
 import {
   BONES,
@@ -112,7 +113,7 @@ export function resolve(ast: AstDoc): ResolveResult {
   }
 
   const ir: FizolIR = {
-    version: POSECODE_VERSION,
+    version: FIZOL_VERSION,
     kind: ast.kind,
     name: ast.name,
     rig: ast.rig,

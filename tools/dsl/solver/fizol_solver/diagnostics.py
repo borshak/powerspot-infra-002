@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import asdict, dataclass, field
 
 
@@ -35,7 +36,18 @@ class Diagnostics:
         return [d for d in self.items if d.level == "error"]
 
     def as_json(self) -> list[dict]:
-        return [asdict(d) for d in self.items]
+        """schema/report.schema.json `diagnostic`: plain JSON, no infinities (a pose without support)."""
+        return [{**asdict(d), "data": {k: _plain(v) for k, v in d.data.items()}} for d in self.items]
 
     def render(self) -> str:
         return "\n".join(f"{d.level}: [{d.where}] {d.code}: {d.message}" for d in self.items)
+
+
+def _plain(value):
+    if isinstance(value, (list, tuple)):
+        return [_plain(v) for v in value]
+    if hasattr(value, "tolist"):  # numpy scalars and arrays
+        return _plain(value.tolist())
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    return value

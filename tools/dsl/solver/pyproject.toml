@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Fizol solver and renderers: IR -> balanced key poses -> frames -> APNG / SVG / contact sheet (ADR-0009)"
 license = "Apache-2.0"
 requires-python = ">=3.14"
-dependencies = ["numpy>=2.2", "scipy>=1.15", "pillow>=11", "pyyaml>=6"]
+dependencies = ["numpy>=2.2", "scipy>=1.15", "pillow>=11", "pyyaml>=6", "jsonschema>=4.23"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
