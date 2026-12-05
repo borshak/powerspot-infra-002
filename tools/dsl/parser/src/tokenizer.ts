@@ -1,3 +1,5 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: a word may carry a registry version (`kettlebell@1`).
+// Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Line-oriented lexer for the `.posecode` DSL.
  *
@@ -27,7 +29,7 @@ const RULES: Array<{ type: TokenType | "skip"; re: RegExp }> = [
   { type: "str", re: /^"([^"]*)"/ },
   { type: "dur", re: /^(\d+(?:\.\d+)?s)\b/ },
   { type: "num", re: /^(-?\d+(?:\.\d+)?)/ },
-  { type: "word", re: /^([A-Za-z_][A-Za-z0-9_-]*)/ },
+  { type: "word", re: /^([A-Za-z_][A-Za-z0-9_-]*(?:@\d+)?)/ }, // Fizol: registry ids (`kettlebell@1`)
   { type: "colon", re: /^(:)/ },
   { type: "comma", re: /^(,)/ },
   { type: "eq", re: /^(=)/ },

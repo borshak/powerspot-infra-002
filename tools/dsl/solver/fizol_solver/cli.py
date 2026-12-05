@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--config", type=Path, help="render config: defaults and per-slug camera")
     ap.add_argument("--styles", default="stick-2d,svg-anim,sheet", help="renderers, or `media`: the format each motion ships as (render config `media`)")
-    ap.add_argument("--fps", type=float, default=10.0)
+    ap.add_argument("--fps", type=float, default=10.0, help="frames per second; a motion's `fps` in the render config wins")
     ap.add_argument("--json", action="store_true", help="print the report as JSON (schema/report.schema.json)")
     ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json (schema/frames.schema.json)")
     args = ap.parse_args(argv)
@@ -92,8 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     report, failed = [], 0
     for path in collect(args.inputs):
         slug = path.stem
-        result = solve_document(path, fps=args.fps)
         motion_config = {**defaults, **per_slug.get(slug, {})}
+        result = solve_document(path, fps=float(motion_config.get("fps", args.fps)))
         cam = camera_from(motion_config, result.rig.raw)
         written = []
         if result.frames is not None:

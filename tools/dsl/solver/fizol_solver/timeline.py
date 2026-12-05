@@ -3,6 +3,11 @@
 The output (`frames`) is the solver's contract with the renderers (ADR-0009 D5,
 tools/dsl/schema/frames.schema.json): world positions of joints, tips, the head, the centre of mass
 and the support, per frame.
+
+Props. Between two keys a prop stays in the hand only if both keys hold it in the same hand; the
+hold then turns from one to the other (a clean rolls the bell around the back of the hand). Otherwise
+it rests on the floor for the whole segment: where it was put down, or — before it is first taken —
+where the hand will take it. So taking and putting down never make it jump.
 """
 
 from __future__ import annotations
@@ -11,11 +16,18 @@ import numpy as np
 
 from .contract import FRAMES_VERSION
 from .diagnostics import Diagnostics
-from .kinematics import Fk, Pose
+from scipy.spatial.transform import Rotation, Slerp
+
+from .kinematics import Fk, Pose, forward, rot
+from .props import Carry, Instance, Placed, held, loads, on_floor, outline
 from .rig import Rig
-from .solve import SolvedKey, balance_of, place
+from .solve import Placement, SolvedKey, balance_of, flat_on, place
+
+NEVER_TAKEN_AT = (-0.35, 0.0)  # m (x, z): a prop no hand ever takes stands by the figure's right foot
 
 RETURN_SECONDS = 1.0  # when the last pose differs from the start, the loop eases back to it
+DRIFT_TOL = 0.02  # m: a body that ends this far from where it started eases back to it
+SPREAD_MIN = 0.03  # m: shared contacts narrower than this do not fix the body's turn
 
 
 def ease(mode: str, t: float) -> float:
@@ -38,15 +50,23 @@ def blend(a: Pose, b: Pose, s: float) -> Pose:
     return out
 
 
+def _drift(end: Placement | None, start: Placement | None, a: SolvedKey, b: SolvedKey) -> float:
+    """How far (m) the body at the end of the loop is from where it started, when the poses match."""
+    if end is None or start is None or a.key.surfaces != b.key.surfaces:
+        return 0.0
+    d = float(np.linalg.norm(end.fk.p["pelvis"] - start.fk.p["pelvis"]))
+    return d if d > DRIFT_TOL else 0.0
+
+
 def _differs(a: Pose, b: Pose, tol: float = 1.0) -> bool:
     return any(np.abs(a.get(k, np.zeros(3)) - b.get(k, np.zeros(3))).max() > tol for k in set(a) | set(b))
 
 
-def frame_record(fk: Fk, surfaces: list[str], label: str) -> dict:
-    """`surfaces`: the support (contacts plus limbs that reached the floor)."""
+def frame_record(fk: Fk, surfaces: list[str], label: str, props: list[Placed] = ()) -> dict:
+    """`surfaces`: the support (contacts plus limbs that reached the floor); `props`: held and on the floor."""
     rig = fk.rig
     centre, radius = fk.head_centre()
-    bal = balance_of(fk, surfaces)
+    bal = balance_of(fk, surfaces, loads(rig, list(props)))
     joints = {b: fk.p[b].round(4).tolist() for b in rig.order if b.split("_")[0] not in {"thumb", "index", "middle", "ring", "pinky"}}
     return {
         "label": label,
@@ -58,6 +78,7 @@ def frame_record(fk: Fk, surfaces: list[str], label: str) -> dict:
         "support": bal.hull.round(4).tolist(),
         "margin": _margin(bal.margin),
         "contacts": list(surfaces),
+        "props": [outline(p) for p in props],
     }
 
 
@@ -90,31 +111,147 @@ def palms(fk: Fk) -> dict:
     return out
 
 
-def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostics) -> dict:
-    segments = [(a, b, b.key.duration, b.key.easing) for a, b in zip(solved, solved[1:])]
-    if _differs(solved[-1].pose, solved[0].pose):
-        segments.append((solved[-1], solved[0], RETURN_SECONDS, "flow"))
-        diag.info("loop", "loop.return", f"the last pose differs from the start: the loop eases back to it in {RETURN_SECONDS:.1f} s")
+def _segment_carry(a: Carry | None, b: Carry | None, last: bool) -> tuple[Carry | None, Carry | None]:
+    """The hold during a segment a → b: (from, to), or (None, None) when the prop rests on the floor."""
+    if last:
+        return b, None
+    if a is not None and b is not None and a.hands == b.hands:
+        return a, b
+    return None, None
 
-    frames: list[dict] = []
-    state: dict = {"anchor": np.zeros(2), "surfaces": None, "fk": None}
 
-    def emit(pose: Pose, surfaces: list[str], support: list[str], yaw: float, label: str) -> None:
+def _points(fk: Fk, surfaces: list[str]) -> np.ndarray:
+    return np.vstack([fk.surface(x) for x in surfaces])
+
+
+def _shared(rig: Rig, a: list[str], b: list[str]) -> list[tuple[str, np.ndarray]]:
+    """Contact points two keys have in common, as (bone, rest point): the same surface, or the same
+    point of the body in two surfaces (the ball of the foot is in `toes` and in `feet`)."""
+    def pts(surfaces):
+        return [(rig.surfaces[x].bone, q) for x in surfaces for q in rig.surfaces[x].points]
+
+    theirs = pts(a)
+    out = []
+    for bone, q in pts(b):
+        if any(bone == ob and np.allclose(q, oq) for ob, oq in theirs) and not any(bone == sb and np.allclose(q, sq) for sb, sq in out):
+            out.append((bone, q))
+    return out
+
+
+def _at(fk: Fk, points: list[tuple[str, np.ndarray]]) -> np.ndarray:
+    return np.array([fk.point(bone, q) for bone, q in points])
+
+
+def _yaw_onto(moving: np.ndarray, fixed: np.ndarray) -> float | None:
+    """The turn about the vertical (degrees, as `rot('y')`) that lays the floor points `moving` onto
+    `fixed` (both (n, 3), same order), or None when they have no extent to turn by."""
+    a = moving[:, [0, 2]] - moving[:, [0, 2]].mean(axis=0)
+    b = fixed[:, [0, 2]] - fixed[:, [0, 2]].mean(axis=0)
+    if np.linalg.norm(a) < SPREAD_MIN:
+        return None
+    best = None
+    for sign in (1.0, -1.0):
+        angle = sign * float(np.degrees(np.arctan2(np.sum(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0]), np.sum(a * b))))
+        turned = (np.c_[a[:, 0], np.zeros(len(a)), a[:, 1]] @ rot("y", angle).T)[:, [0, 2]]
+        err = float(np.abs(turned - b).sum())
+        if best is None or err < best[0]:
+            best = (err, angle)
+    return best[1]
+
+
+def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostics, instances: dict[str, Instance] | None = None) -> dict:
+    """Two kinds of segment between keys:
+
+    - the same contacts at both ends (a stretch, a squat): every frame is placed on those contacts;
+    - the contacts change (lying → on the elbow → kneeling): the body's place in the world is blended
+      from one key to the next — placing an in-between pose on either key's contacts would tip it
+      over. The contacts both keys share stay where they are (the planted foot of a get-up); the next
+      key is turned and moved so they do.
+    """
+    instances = instances or {}
+
+    # First pass: the body, and for each frame how each prop is held (or that it is on the floor).
+    raw: list[tuple[Fk, list[str], str, dict]] = []
+    state: dict = {"anchor": np.zeros(2), "surfaces": None, "fk": None, "placement": None, "turn": 0.0}
+
+    def loads_for(holds: dict):
+        def frame_loads(fk: Fk) -> list:
+            return loads(rig, [held(fk, instances[n], frm, to, s) for n, (frm, to, s) in holds.items() if frm is not None])
+
+        return frame_loads
+
+    def record(placement: Placement, surfaces: list[str], support: list[str], label: str, holds: dict) -> None:
+        state["fk"], state["surfaces"], state["placement"] = placement.fk, surfaces, placement
+        raw.append((placement.fk, support, label, holds))
+
+    def emit(pose: Pose, surfaces: list[str], support: list[str], yaw: float, label: str, holds: dict) -> None:
         # Contacts stay where they were planted: when the contact set changes, the new set is
         # anchored where its surfaces were in the previous frame, so nothing jumps or slides.
         if state["fk"] is not None and surfaces != state["surfaces"]:
-            pts = np.vstack([state["fk"].surface(x) for x in surfaces])
-            state["anchor"] = pts.mean(axis=0)[[0, 2]]
-        placement = place(rig, pose, surfaces, yaw, state["anchor"])
-        state["fk"], state["surfaces"] = placement.fk, surfaces
-        frames.append(frame_record(placement.fk, support, label))
+            state["anchor"] = _points(state["fk"], surfaces).mean(axis=0)[[0, 2]]
+        record(place(rig, pose, surfaces, yaw + state["turn"], state["anchor"], loads_of=loads_for(holds)), surfaces, support, label, holds)
+
+    def holds_at(a: SolvedKey | None, b: SolvedKey, s: float, last: bool) -> dict:
+        out = {}
+        for name in instances:
+            ca = a.key.carries.get(name) if a is not None else None
+            frm, to = _segment_carry(ca, b.key.carries.get(name), last or a is None)
+            out[name] = (frm, to, s)
+        return out
+
+    def key_placement(a: SolvedKey, b: SolvedKey) -> Placement:
+        """Where key b lands after key a when the contacts change: the shared contacts stay put."""
+        fa = state["fk"]
+        shared = _shared(rig, a.key.surfaces, b.key.surfaces)
+        loads_b = loads_for(holds_at(None, b, 1.0, True))
+        yaw = b.key.turn + state["turn"]
+        trial = place(rig, b.pose, b.key.surfaces, yaw, np.zeros(2), loads_of=loads_b)
+        if shared and b.key.turn == a.key.turn:
+            turn = _yaw_onto(_at(trial.fk, shared), _at(fa, shared))
+            if turn is not None and abs(turn) > 0.5:
+                state["turn"] += turn
+                yaw += turn
+                trial = place(rig, b.pose, b.key.surfaces, yaw, np.zeros(2), loads_of=loads_b)
+        ref = shared or [(rig.surfaces[x].bone, q) for x in b.key.surfaces for q in rig.surfaces[x].points]
+        state["anchor"] = _at(fa, ref).mean(axis=0)[[0, 2]] - _at(trial.fk, ref).mean(axis=0)[[0, 2]]
+        return place(rig, b.pose, b.key.surfaces, yaw, state["anchor"], loads_of=loads_b)
+
+    def blended(a: SolvedKey, b: SolvedKey, wa: Placement, wb: Placement, n: int, easing: str, closing: bool) -> None:
+        shared = _shared(rig, a.key.surfaces, b.key.surfaces)
+        slerp = Slerp([0.0, 1.0], Rotation.from_matrix(np.stack([wa.R, wb.R])))
+        for i in range(1, n + 1):
+            if closing and i == n:
+                break
+            s_lin = i / n
+            s = ease(easing, s_lin)
+            src = a if s_lin < 0.5 else b
+            holds = holds_at(a, b, s, i == n)
+            if i == n:
+                record(wb, b.key.surfaces, b.support, b.key.name, holds)
+                break
+            pose = blend(a.pose, b.pose, s)
+            R, t = slerp(s).as_matrix(), wa.t + (wb.t - wa.t) * s
+            ref = shared or [(rig.surfaces[x].bone, q) for x in src.key.surfaces for q in rig.surfaces[x].points]
+            # keep the reference contacts where the two keys have them, and on the floor
+            target = _at(wa.fk, ref).mean(axis=0)[[0, 2]] * (1 - s) + _at(wb.fk, ref).mean(axis=0)[[0, 2]] * s
+            pts = _at(forward(rig, pose, R, t), ref)
+            t = t + np.array([target[0] - pts[:, 0].mean(), -pts[:, 1].min(), target[1] - pts[:, 2].mean()])
+            record(Placement(R, t, flat_on(forward(rig, pose, R, t), src.key.surfaces)), src.key.surfaces, src.support, src.key.name, holds)
 
     first = solved[0]
-    emit(first.pose, first.key.surfaces, first.support, first.key.turn, first.key.name)
+    emit(first.pose, first.key.surfaces, first.support, first.key.turn, first.key.name, holds_at(None, first, 1.0, True))
+    start_placement = state["placement"]
     key_frames = [{"name": first.key.name, "frame": 0, "margin": _margin(first.balance.margin)}]
-    for a, b, duration, easing in segments:
+
+    def run(a: SolvedKey, b: SolvedKey, duration: float, easing: str, closing: bool) -> None:
         n = max(1, int(round(duration * fps)))
-        closing = b is first
+        if closing and (a.key.surfaces != b.key.surfaces or _drift(state["placement"], start_placement, a, b)):
+            blended(a, b, state["placement"], start_placement, n, easing, closing)
+            return
+        if a.key.surfaces != b.key.surfaces:
+            wa = state["placement"]
+            blended(a, b, wa, key_placement(a, b), n, easing, closing)
+            return
         for i in range(1, n + 1):
             if closing and i == n:
                 break  # the loop's last frame is the first frame
@@ -122,20 +259,66 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
             s = ease(easing, s_lin)
             src = a if s_lin < 0.5 else b
             yaw = a.key.turn + (b.key.turn - a.key.turn) * s
-            emit(blend(a.pose, b.pose, s), src.key.surfaces, src.support, yaw, src.key.name)
-        if not closing:
-            key_frames.append({"name": b.key.name, "frame": len(frames) - 1, "margin": _margin(b.balance.margin)})
+            emit(blend(a.pose, b.pose, s), src.key.surfaces, src.support, yaw, src.key.name, holds_at(a, b, s, i == n))
+
+    for a, b in zip(solved, solved[1:]):
+        run(a, b, b.key.duration, b.key.easing, False)
+        key_frames.append({"name": b.key.name, "frame": len(raw) - 1, "margin": _margin(b.balance.margin)})
+    last = solved[-1]
+    drift = _drift(state["placement"], start_placement, last, first)
+    if _differs(last.pose, first.pose) or last.key.carries != first.key.carries or drift:
+        reason = f"the body ends {drift * 100:.0f} cm from where it started" if drift else "the last pose differs from the start"
+        diag.info("loop", "loop.return", f"{reason}: the loop eases back to it in {RETURN_SECONDS:.1f} s")
+        run(last, first, RETURN_SECONDS, "flow", True)
+
+    # Second pass: props in the hands are placed from the hand; props on the floor stand where they
+    # were put down, or where they will first be taken.
+    placed: list[dict[str, Placed]] = [{} for _ in raw]
+    for name, instance in instances.items():
+        in_hand = [None] * len(raw)
+        for index, (fk, _, _, holds) in enumerate(raw):
+            frm, to, s = holds[name]
+            if frm is not None:
+                in_hand[index] = held(fk, instance, frm, to, s)
+        taken = [i for i, p in enumerate(in_hand) if p is not None]
+        if not taken:
+            diag.warning("loop", "prop.unused", f"`{name}` is declared but no hand ever takes it")
+        for index, p in enumerate(in_hand):
+            if p is None:
+                before = [i for i in taken if i < index]
+                source = in_hand[before[-1]] if before else (in_hand[taken[0]] if taken else None)
+                where = source.centre[[0, 2]] if source is not None else np.array(NEVER_TAKEN_AT)
+                p = on_floor(instance, where)
+            placed[index][name] = p
+
+    frames = [frame_record(fk, support, label, list(placed[i].values())) for i, (fk, support, label, _) in enumerate(raw)]
     return {"version": FRAMES_VERSION, "rig": rig.id, "height": rig.height, "fps": fps, "frames": frames, "keys": key_frames}
 
 
-def key_records(rig: Rig, solved: list[SolvedKey]) -> list[dict]:
-    """Key poses on their own (for the contact sheet): placed independently, start at the origin."""
+def key_records(rig: Rig, solved: list[SolvedKey], frames: dict | None = None) -> list[dict]:
+    """Key poses on their own (for the contact sheet): placed independently, start at the origin.
+
+    Props come from the key's frame in the timeline (a prop on the floor is where the timeline put it),
+    moved with the body from the timeline's spot to the key's own."""
     out = []
-    for sk in solved:
-        rec = frame_record(sk.placement.fk, sk.support, sk.key.name)
+    for index, sk in enumerate(solved):
+        rec = frame_record(sk.placement.fk, sk.support, sk.key.name, sk.props)  # held props move the centre of mass
+        if frames is not None and index < len(frames["keys"]):
+            frame = frames["frames"][frames["keys"][index]["frame"]]
+            shift = sk.placement.fk.p["pelvis"] - np.asarray(frame["joints"]["pelvis"])
+            rec["props"] = [_shifted(p, shift) for p in frame["props"]]
         rec["balance"] = sk.key.balance
         out.append(rec)
     return out
+
+
+def _shifted(prop: dict, shift: np.ndarray) -> dict:
+    move = lambda q: (np.asarray(q) + shift).round(4).tolist()  # noqa: E731
+    return {
+        **prop,
+        "spheres": [{**sp, "centre": move(sp["centre"])} for sp in prop["spheres"]],
+        "lines": [[move(q) for q in line] for line in prop["lines"]],
+    }
 
 
 __all__ = ["build_frames", "key_records", "ease", "blend"]

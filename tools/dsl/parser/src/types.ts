@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: Fizol 0.2 — prop instances, carries, releases, lockouts in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: `balance` on phases; rigId, startPoseBase, startContacts in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`; Fizol version added.
 // Modified for Fizol (PowerSpot), 2026-12-05: the IR carries the Fizol version; its contract is ../../schema/ir.schema.json.
@@ -19,7 +20,7 @@ export const POSECODE_VERSION = "0.4";
  * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
  * follows the minor part of this constant.
  */
-export const FIZOL_VERSION = "0.1.0";
+export const FIZOL_VERSION = "0.2.0";
 
 export type Axis = "x" | "y" | "z";
 
@@ -79,6 +80,23 @@ export interface GripTarget {
   anchor: string;
 }
 
+/** Fizol: a prop held in one or both hands, the way named by the prop's registry (`rack`, `hang`). */
+export interface Carry {
+  /** The prop instance (`kb`). */
+  prop: string;
+  /** Per-side hand effectors, e.g. ["hand_right"]. */
+  hands: string[];
+  hold: string;
+}
+
+/** Fizol: a named instance of a registry prop (`prop kb = kettlebell 16kg`). */
+export interface PropInstance {
+  name: string;
+  /** Registry id, e.g. `kettlebell@1`. */
+  prop: string;
+  massKg: number;
+}
+
 /** One concurrent phase of a movement (e.g. "Lower" in a push-up). */
 export interface Phase {
   name: string;
@@ -107,6 +125,12 @@ export interface Phase {
   cue?: string;
   /** Fizol: balance handling for this phase (ADR-0009 D4); omitted = `check`. */
   balance?: BalanceMode;
+  /** Fizol: props taken or re-gripped this phase; the others keep their state. */
+  carries?: Carry[];
+  /** Fizol: props put down this phase: they stay where they are. */
+  releases?: string[];
+  /** Fizol: per-side limbs held straight up in the world (`arm_right`). */
+  lockouts?: string[];
 }
 
 /** Fizol: `off` skips the check, `check` fails on a falling pose, `auto` lets the solver correct it, `dynamic` adds the ZMP check. */
@@ -132,6 +156,10 @@ export interface FizolIR {
   startPoseOverrides?: JointTarget[];
   /** Scene props declared with `prop <type>`, e.g. ["chair", "bar"]. */
   props: string[];
+  /** Fizol: named instances of registry props. */
+  propInstances?: PropInstance[];
+  /** Fizol: props already held in the start pose. Declared props not listed here start on the floor. */
+  startCarries?: Carry[];
   /**
    * Optional mocap clip name declared with `clip "<name>"`. A renderer MAY
    * play a retargeted animation clip of this name (resolved by the host to an

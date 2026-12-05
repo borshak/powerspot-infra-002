@@ -9,7 +9,7 @@
  * means passing a loaded `Rig` through `parse()` instead of this module-level default.
  */
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
 export interface RigAction {
   axis: "x" | "y" | "z";
@@ -45,6 +45,8 @@ export interface Rig {
   effectors: { sides: string[]; groups: Record<string, string[]> };
   groundLock: Record<string, string[]>;
   poses: Record<string, RigPose>;
+  /** Fizol 0.2: whole limbs for `lockout` (`arm_right` → its joints; `arms` → both). */
+  limbs: { sides: Record<string, string[]>; groups: Record<string, string[]> };
 }
 
 /** Resolved from both `src/` (tests) and `dist/` (built CLI): each sits one level below `parser/`. */
@@ -56,3 +58,33 @@ export function loadRig(url: URL = DEFAULT_RIG_URL): Rig {
 
 /** The rig every document is parsed against (see the seam above). */
 export const RIG: Rig = loadRig();
+
+/** A hold of a prop: how many hands may hold it this way (the geometry is the solver's). */
+export interface PropHold {
+  hands: number[];
+}
+
+/** A prop from `registry/props/` (ADR-0009 D3): the parser needs its names, mass range and holds. */
+export interface PropSpec {
+  id: string;
+  aliases: string[];
+  mass: { defaultKg: number; minKg: number; maxKg: number };
+  holds: Record<string, PropHold>;
+}
+
+const PROPS_DIR = new URL("../../registry/props/", import.meta.url);
+
+export function loadProps(dir: URL = PROPS_DIR): PropSpec[] {
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => JSON.parse(readFileSync(new URL(name, dir), "utf8")) as PropSpec);
+}
+
+/** Every prop a document may declare with `prop <name> = <type>`: a new apparatus is a new file. */
+export const PROPS: readonly PropSpec[] = loadProps();
+
+/** The prop a written type resolves to: its id (`kettlebell@1`) or an alias (`kettlebell`). */
+export function propTypeFor(name: string): PropSpec | null {
+  return PROPS.find((prop) => prop.id === name || prop.aliases.includes(name)) ?? null;
+}

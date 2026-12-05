@@ -4,6 +4,8 @@
 #   focus: a close-up region from the rig — head | upper-body | hands | feet (omit: full figure)
 #   media: the format the illustration ships as — svg (default) | apng
 #          (animated PNG stays first-class: processed photos will arrive in it)
+#   fps: frames per second of the illustration (default 10). SVG interpolates between frames, so a
+#        slow, long motion reads as smoothly at 5 and stays small
 defaults:
   camera: side
   facing: right
@@ -16,3 +18,6 @@ motions:
     camera: front
   shoulder-circles:
     camera: front
+  kettlebell-turkish-get-up:
+    camera: oblique
+    fps: 5

@@ -1,0 +1,27 @@
+{
+  "id": "kettlebell@1",
+  "aliases": ["kettlebell"],
+  "description": "A competition kettlebell: one size for every weight, so the geometry does not depend on the mass. The document names an instance and gives the mass: `prop kb = kettlebell 16kg`.",
+  "sources": [
+    "Competition kettlebell dimensions (kettlebell sport rules): bell diameter 210 mm, overall height 280 mm, handle diameter 35 mm"
+  ],
+  "convention": "Metres. The prop's own frame: origin at the centre of the body, +Y towards the handle (up when the prop stands on the floor). Hold offsets are in the hand's rest frame (fingers along -Y, palm towards +Z, back of the hand towards -Z), measured from the hand's grip point (rig `hand.grip`); the handle sits in the grip, so the prop's +Y points from the body to the grip.",
+  "mass": { "defaultKg": 16, "minKg": 4, "maxKg": 48 },
+  "geometry": {
+    "body": { "shape": "sphere", "radius": 0.105 },
+    "handle": { "shape": "loop", "width": 0.13, "thickness": 0.035 },
+    "height": 0.28
+  },
+  "holds": {
+    "hang": {
+      "description": "The bell hangs from the handle: standing with the bell in front, the backswing between the legs, swings, the start of a clean or a snatch, taking the bell from the floor.",
+      "hands": [1],
+      "body": [0, -0.155, 0]
+    },
+    "rack": {
+      "description": "The handle lies across the palm and the bell rests on the back of the forearm: the rack at the chest, the lockout overhead, the Turkish get-up.",
+      "hands": [1],
+      "body": [0, 0.12, -0.13]
+    }
+  }
+}

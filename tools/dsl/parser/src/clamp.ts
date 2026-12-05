@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: Fizol 0.2 — prop instances, `carry`, `release`, `lockout`, `reach: <prop> floor`.
 // Modified for Fizol (PowerSpot), 2026-12-05: start-pose base from the rig pose library; rigId, startPoseBase, startContacts, balance in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`.
 // Modified for Fizol (PowerSpot), 2026-12-05: `version` in the IR is the Fizol version (FIZOL_VERSION).
@@ -13,6 +14,8 @@
 
 import type {
   Axis,
+  Carry,
+  PropInstance,
   EulerDeg,
   GripTarget,
   JointTarget,
@@ -25,7 +28,7 @@ import type {
   Warning,
 } from "./types.js";
 import { FIZOL_VERSION } from "./types.js";
-import type { AstDoc, AstJointTarget, AstStep } from "./parser.js";
+import type { AstCarry, AstDoc, AstJointTarget, AstStep } from "./parser.js";
 import {
   BONES,
   actionAxis,
@@ -38,7 +41,7 @@ import {
 } from "./joints.js";
 import { actionsForJoint, clampAngle, romFor } from "./rom.js";
 import { anchorsForProps, propForAnchor, rigIdFor } from "./protocol.js";
-import { RIG } from "./rig.js";
+import { PROPS, RIG, propTypeFor, type PropSpec } from "./rig.js";
 
 export interface ResolveResult {
   ir: FizolIR;
@@ -55,10 +58,14 @@ interface AuthoredEuler {
   axes: Set<Axis>;
 }
 
+/** Fizol: declared prop instances by name, with their registry type. */
+type Instances = ReadonlyMap<string, PropSpec>;
+
 export function resolve(ast: AstDoc): ResolveResult {
   const warnings: Warning[] = [];
   const errors: ParseError[] = [];
   const declaredAnchors = anchorsForProps(ast.props);
+  const { instances, propInstances } = resolvePropInstances(ast, errors);
   // Fizol: the start pose's own channels come from the rig's pose library and resolve exactly like
   // phase targets (sign, mirroring, ROM), so the solver receives them ready to apply.
   const basePose = ast.startPose ? RIG.poses[ast.startPose] : undefined;
@@ -71,9 +78,12 @@ export function resolve(ast: AstDoc): ResolveResult {
     reaches: [],
     pins: [],
     grips: [],
+    carries: [],
+    releases: [],
+    lockouts: [],
     line: 1,
   };
-  const basePhase = resolveStep(baseStep, declaredAnchors, warnings, errors);
+  const basePhase = resolveStep(baseStep, declaredAnchors, instances, warnings, errors);
   const semanticState = new Map<string, EulerDeg>();
   applyPhaseToState(semanticState, basePhase);
   const startOverrideStep: AstStep = {
@@ -85,11 +95,15 @@ export function resolve(ast: AstDoc): ResolveResult {
     reaches: [],
     pins: [],
     grips: [],
+    carries: [],
+    releases: [],
+    lockouts: [],
     line: ast.startPoseOverrides[0]?.line ?? 1,
   };
   const startOverridePhase = resolveStep(
     startOverrideStep,
     declaredAnchors,
+    instances,
     warnings,
     errors,
   );
@@ -100,13 +114,16 @@ export function resolve(ast: AstDoc): ResolveResult {
     warnings,
   );
   applyPhaseToState(semanticState, startOverridePhase);
+  const startCarries = resolveCarries(ast.startCarries, instances, errors);
+  const held = new Set(startCarries.map((carry) => carry.prop));
   const phases: Phase[] = [];
 
   // Resolve in document order so cross-joint mechanics can be checked against
   // the pose carried from preceding phases. This matters for a hinge authored
   // after a deep hip flexion (and vice versa), not only when both share a step.
   for (const step of ast.steps) {
-    const phase = resolveStep(step, declaredAnchors, warnings, errors);
+    const phase = resolveStep(step, declaredAnchors, instances, warnings, errors);
+    trackHeld(step, phase, held, errors);
     enforceHipHingeLimit(step, phase, semanticState, warnings);
     applyPhaseToState(semanticState, phase);
     phases.push(phase);
@@ -126,6 +143,8 @@ export function resolve(ast: AstDoc): ResolveResult {
       ? { startPoseOverrides: startOverridePhase.targets }
       : {}),
     props: ast.props,
+    ...(propInstances.length > 0 ? { propInstances } : {}),
+    ...(startCarries.length > 0 ? { startCarries } : {}),
     ...(ast.clip ? { clip: ast.clip } : {}),
     repeat: ast.repeat,
     phases,
@@ -137,6 +156,7 @@ export function resolve(ast: AstDoc): ResolveResult {
 function resolveStep(
   step: AstStep,
   declaredAnchors: ReadonlySet<string>,
+  instances: Instances,
   warnings: Warning[],
   errors: ParseError[],
 ): Phase {
@@ -263,6 +283,15 @@ function resolveStep(
   // ignored by the renderer, invisible to the authoring LLM.
   const reaches: ReachTarget[] = [];
   for (const r of step.reaches) {
+    // Fizol: a held prop reaches the floor (`reach: kb floor`): the arm that holds it moves.
+    if (instances.has(r.effector)) {
+      if (r.target !== "floor") {
+        errors.push({ line: r.line, message: `a prop reaches only the floor: \`reach: ${r.effector} floor\`` });
+        continue;
+      }
+      reaches.push({ effector: r.effector, target: r.target });
+      continue;
+    }
     const sides = expandEffector(r.effector);
     if (sides.length === 0) {
       errors.push({ line: r.line, message: `unknown reach effector: "${r.effector}"` });
@@ -362,7 +391,130 @@ function resolveStep(
     ...(travel ? { travel } : {}),
     ...(step.cue ? { cue: step.cue } : {}),
     ...(step.balance ? { balance: step.balance as BalanceMode } : {}),
+    ...fizolProps(step, instances, errors),
   };
+}
+
+/** Fizol 0.2: `carry`, `release`, `lockout` of one step; empty lists are left out of the IR. */
+function fizolProps(
+  step: AstStep,
+  instances: Instances,
+  errors: ParseError[],
+): Pick<Phase, "carries" | "releases" | "lockouts"> {
+  const carries = resolveCarries(step.carries, instances, errors);
+  const releases: string[] = [];
+  for (const release of step.releases) {
+    if (!instances.has(release.name)) {
+      errors.push({ line: release.line, message: undeclaredProp(release.name, instances) });
+      continue;
+    }
+    if (carries.some((carry) => carry.prop === release.name)) {
+      errors.push({ line: release.line, message: `\`${release.name}\` is both carried and released in one step` });
+      continue;
+    }
+    releases.push(release.name);
+  }
+  const lockouts: string[] = [];
+  for (const lockout of step.lockouts) {
+    const limbs = RIG.limbs.groups[lockout.name] ?? (RIG.limbs.sides[lockout.name] ? [lockout.name] : []);
+    if (limbs.length === 0) {
+      const known = [...Object.keys(RIG.limbs.groups), ...Object.keys(RIG.limbs.sides)];
+      errors.push({ line: lockout.line, message: `unknown lockout limb "${lockout.name}"; expected one of ${known.join(", ")}` });
+      continue;
+    }
+    for (const limb of limbs) if (!lockouts.includes(limb)) lockouts.push(limb);
+  }
+  return {
+    ...(carries.length > 0 ? { carries } : {}),
+    ...(releases.length > 0 ? { releases } : {}),
+    ...(lockouts.length > 0 ? { lockouts } : {}),
+  };
+}
+
+/** `prop <name> = <type> [<mass>kg]` → instances; the registry gives the type, the default mass and its range. */
+function resolvePropInstances(
+  ast: AstDoc,
+  errors: ParseError[],
+): { instances: Map<string, PropSpec>; propInstances: PropInstance[] } {
+  const instances = new Map<string, PropSpec>();
+  const propInstances: PropInstance[] = [];
+  const reserved = new Set<string>(["floor", ...BONES, ...Object.keys(RIG.effectors.groups), ...RIG.effectors.sides]);
+  for (const declared of ast.propInstances) {
+    const type = propTypeFor(declared.type);
+    if (!type) {
+      errors.push({ line: declared.line, message: `unknown prop "${declared.type}"; the prop registry has ${knownProps()}` });
+      continue;
+    }
+    if (instances.has(declared.name) || reserved.has(declared.name) || propTypeFor(declared.name)) {
+      errors.push({ line: declared.line, message: `prop name "${declared.name}" is taken: use another name, e.g. \`kb\`` });
+      continue;
+    }
+    const massKg = declared.massKg ?? type.mass.defaultKg;
+    if (massKg < type.mass.minKg || massKg > type.mass.maxKg) {
+      errors.push({ line: declared.line, message: `${type.id} weighs ${type.mass.minKg}–${type.mass.maxKg} kg, not ${massKg} kg` });
+      continue;
+    }
+    instances.set(declared.name, type);
+    propInstances.push({ name: declared.name, prop: type.id, massKg });
+  }
+  return { instances, propInstances };
+}
+
+function knownProps(): string {
+  return PROPS.map((prop) => prop.id).join(", ") || "none";
+}
+
+function undeclaredProp(name: string, instances: Instances): string {
+  const declared = [...instances.keys()];
+  return `"${name}" is not a declared prop${declared.length ? `; declared: ${declared.join(", ")}` : "; declare it first: `prop <name> = <type>`"}`;
+}
+
+function resolveCarries(written: AstCarry[], instances: Instances, errors: ParseError[]): Carry[] {
+  const carries: Carry[] = [];
+  for (const c of written) {
+    const type = instances.get(c.prop);
+    if (!type) {
+      errors.push({ line: c.line, message: undeclaredProp(c.prop, instances) });
+      continue;
+    }
+    const hands = expandEffector(c.effector);
+    if (hands.length === 0 || hands.some((hand) => !hand.startsWith("hand_"))) {
+      errors.push({ line: c.line, message: `carry needs hands: \`hand_left\`, \`hand_right\` or \`hands\`, not "${c.effector}"` });
+      continue;
+    }
+    const hold = type.holds[c.hold];
+    if (!hold) {
+      errors.push({ line: c.line, message: `${type.id} has no hold "${c.hold}"; expected one of ${Object.keys(type.holds).join(", ")}` });
+      continue;
+    }
+    if (!hold.hands.includes(hands.length)) {
+      errors.push({ line: c.line, message: `hold "${c.hold}" of ${type.id} takes ${hold.hands.join(" or ")} hand(s), not ${hands.length}` });
+      continue;
+    }
+    if (carries.some((carry) => carry.prop === c.prop)) {
+      errors.push({ line: c.line, message: `\`${c.prop}\` is carried twice in one step` });
+      continue;
+    }
+    const busy = carries.find((carry) => carry.hands.some((hand) => hands.includes(hand)));
+    if (busy) {
+      errors.push({ line: c.line, message: `a hand cannot hold \`${c.prop}\` and \`${busy.prop}\` at once` });
+      continue;
+    }
+    carries.push({ prop: c.prop, hands, hold: c.hold });
+  }
+  return carries;
+}
+
+/** Releasing a prop that is not in the hands is an authoring error the parser can see. */
+function trackHeld(step: AstStep, phase: Phase, held: Set<string>, errors: ParseError[]): void {
+  for (const carry of phase.carries ?? []) held.add(carry.prop);
+  for (const prop of phase.releases ?? []) {
+    if (!held.has(prop)) {
+      const line = step.releases.find((release) => release.name === prop)?.line ?? step.line;
+      errors.push({ line, message: `\`release: ${prop}\`: the prop is not in the hands here (nothing carries it yet)` });
+    }
+    held.delete(prop);
+  }
 }
 
 /** Reach accepts the floor, body landmarks, and declared prop anchors. */

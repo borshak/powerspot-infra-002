@@ -1,0 +1,58 @@
+fizol exercise "Kettlebell long cycle press"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # One bell in the right hand (the left-hand side is the mirror; describing both sides at once is
+  # a seam, `sides: both`). Long cycle: every repetition starts and ends with the bell swung back
+  # between the legs, and is cleaned to the rack again. The swings, the clean and the drop are
+  # `balance: dynamic`: the solver leans the body against the bell and checks the zero moment point.
+  pose start = standing:
+    hips: abduct 10
+    ankles: evert 10
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+
+  step "Clean: hips drive, the bell rises" 0.5s flow:
+    pelvis: hinge 5
+    knees: flex 5
+    ankles: dorsiflex 0
+    shoulder_right: flex 10
+    shoulder_right: adduct 10
+    elbow_right: flex 90
+    ground-lock: feet
+    balance: dynamic
+
+  step "Clean: catch in the rack" 0.4s flow:
+    pelvis: hinge 0
+    knees: flex 0
+    shoulder_right: flex 20
+    shoulder_right: adduct 15
+    elbow_right: flex 140
+    carry: hand_right kb rack
+    ground-lock: feet
+    balance: dynamic
+
+  step "Press overhead" 1s drive:
+    lockout: arm_right
+    ground-lock: feet
+
+  step "Lower to the rack" 0.8s settle:
+    ground-lock: feet
+
+  step "Drop between the legs" 0.6s flow:
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 5

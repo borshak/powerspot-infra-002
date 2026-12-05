@@ -8,6 +8,7 @@ import numpy as np
 
 from .diagnostics import Diagnostics
 from .kinematics import Pose
+from .props import Carry
 from .rig import AXES, Rig
 
 DEFAULT_BALANCE = "check"
@@ -26,6 +27,9 @@ class Key:
     easing: str = "linear"
     turn: float = 0.0
     travel: tuple[float, float] = (0.0, 0.0)
+    carries: dict[str, Carry] = field(default_factory=dict)  # props in the hands at this key; others are on the floor
+    lockouts: list[str] = field(default_factory=list)  # limbs held straight up (`arm_right`)
+    prop_reaches: list[str] = field(default_factory=list)  # held props that reach the floor
 
 
 def apply_targets(pose: Pose, targets: list[dict]) -> None:
@@ -57,7 +61,8 @@ def keys_from_ir(ir: dict, rig: Rig, diag: Diagnostics) -> list[Key]:
     for prop in ir.get("props") or []:
         diag.error("start", "unsupported.prop", f"prop `{prop}` is not supported by the solver yet")
 
-    keys = [Key("start", {b: e.copy() for b, e in pose.items()}, contacts, expand(rig, contacts))]
+    carries = _carries(ir.get("startCarries") or [], {}, "start", diag)
+    keys = [Key("start", {b: e.copy() for b, e in pose.items()}, contacts, expand(rig, contacts), carries=dict(carries))]
     turn = 0.0
     travel = (0.0, 0.0)
     for phase in ir["phases"]:
@@ -73,8 +78,18 @@ def keys_from_ir(ir: dict, rig: Rig, diag: Diagnostics) -> list[Key]:
             diag.error(name, "unsupported.grip", f"grip `{grip['effector']}` → `{grip['anchor']}` is not supported by the solver yet")
         if phase_contacts:
             contacts = phase_contacts
-        reaches = []
+        carries = _carries(phase.get("carries") or [], carries, name, diag)
+        for prop in phase.get("releases") or []:
+            carries.pop(prop, None)
+        props = {p["name"] for p in ir.get("propInstances") or []}
+        reaches, prop_reaches = [], []
         for reach in phase.get("reaches") or []:
+            if reach["effector"] in props:
+                if reach["effector"] not in carries:
+                    diag.error(name, "prop.free", f"`reach: {reach['effector']} floor`: no hand holds `{reach['effector']}` in this step; add `carry:`")
+                    continue
+                prop_reaches.append(reach["effector"])
+                continue
             if reach["target"] != "floor":
                 diag.error(name, "unsupported.reach", f"reach to `{reach['target']}`: only `floor` is supported by the solver yet")
                 continue
@@ -96,6 +111,23 @@ def keys_from_ir(ir: dict, rig: Rig, diag: Diagnostics) -> list[Key]:
                 easing=phase["easing"],
                 turn=turn,
                 travel=travel,
+                carries=dict(carries),
+                lockouts=list(phase.get("lockouts") or []),
+                prop_reaches=prop_reaches,
             )
         )
     return keys
+
+
+def _carries(written: list[dict], carries: dict[str, Carry], where: str, diag: Diagnostics) -> dict[str, Carry]:
+    """Carries are state: a step names the props it takes or re-grips, the others keep theirs."""
+    out = dict(carries)
+    for c in written:
+        if len(c["hands"]) != 1:
+            diag.error(where, "unsupported.carry", f"`{c['prop']}` in both hands: two-hand holds are not placed by this solver version")
+            continue
+        for prop, other in list(out.items()):
+            if prop != c["prop"] and set(other.hands) & set(c["hands"]):
+                diag.error(where, "prop.hand-busy", f"{c['hands'][0]} takes `{c['prop']}` but still holds `{prop}`: release it first")
+        out[c["prop"]] = Carry(tuple(c["hands"]), c["hold"])
+    return out

@@ -11,7 +11,7 @@ contacts and the balance pass (ADR-0009 D4): the hinge moves the pelvis back, no
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -43,6 +43,7 @@ class Fk:
     rig: Rig
     R: dict[str, np.ndarray]
     p: dict[str, np.ndarray]
+    flat: frozenset[str] = field(default_factory=frozenset)  # surfaces with `spread` that bear on the floor
 
     def point(self, bone: str, rest: np.ndarray) -> np.ndarray:
         """World position of a point given in the rest pose and carried by `bone`."""
@@ -55,9 +56,28 @@ class Fk:
         s = self.rig.surfaces[name]
         return self.points(s.bone, s.points)
 
-    def com(self) -> np.ndarray:
-        total = sum(seg.mass for seg in self.rig.segments)
+    def footprint(self, name: str) -> np.ndarray:
+        """The surface as it bears on the floor: with `spread`, also the points that far ahead of it
+        along the floor (the toes lie flat while the foot rises onto its ball)."""
+        s = self.rig.surfaces[name]
+        pts = self.surface(name)
+        if not s.spread:
+            return pts
+        ahead = self.R[s.bone] @ np.array([0.0, 0.0, 1.0])
+        ahead[1] = 0.0
+        n = float(np.linalg.norm(ahead))
+        if n < 1e-9:
+            return pts
+        return np.vstack([pts, pts + ahead / n * s.spread])
+
+    def com(self, loads: list[tuple[float, np.ndarray]] = ()) -> np.ndarray:
+        """Centre of mass of the body and of `loads`: held props as (fraction of body mass, point)."""
+        body = sum(seg.mass for seg in self.rig.segments)
         acc = sum(seg.mass * self.point(seg.bone, seg.com) for seg in self.rig.segments)
+        total = body
+        for fraction, point in loads:
+            acc = acc + fraction * body * point
+            total += fraction * body
         return acc / total
 
     def head_centre(self) -> tuple[np.ndarray, float]:
@@ -65,7 +85,16 @@ class Fk:
         return self.point(bone, point), radius
 
     def tip(self, bone: str) -> np.ndarray:
-        return self.point(bone, self.rig.tips[bone])
+        """The end of a limb. A foot standing on its ball (`toes` in `flat`) has no toe joint in the rig:
+        its toes lie flat on the floor ahead of the ball instead of going through it."""
+        rigid = self.point(bone, self.rig.tips[bone])
+        for name in self.flat:
+            surface = self.rig.surfaces[name]
+            if surface.bone == bone:
+                pts = self.footprint(name)
+                ahead = pts[len(surface.points):]
+                return ahead.mean(axis=0) if len(ahead) else rigid
+        return rigid
 
     def body_points(self) -> tuple[list[str], np.ndarray]:
         """Every point that must stay above the floor, with names: joints, limb tips, the head."""

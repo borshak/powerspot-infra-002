@@ -1,0 +1,58 @@
+fizol exercise "Kettlebell snatch"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # One bell in the right hand (the left-hand side is the mirror). From the backswing the hips drive the
+  # bell forward and up in one move; the hand punches through and the arm locks overhead; the bell
+  # drops in front and swings back between the legs. Ballistic steps are `balance: dynamic`.
+  pose start = standing:
+    hips: abduct 10
+    ankles: evert 10
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+
+  step "Hips drive: the bell flies forward and up" 0.45s flow:
+    pelvis: hinge 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulder_right: flex 80
+    shoulder_right: adduct 5
+    elbow_right: flex 40
+    ground-lock: feet
+    balance: dynamic
+
+  step "Punch through: arm locked overhead" 0.35s flow:
+    lockout: arm_right
+    carry: hand_right kb rack
+    ground-lock: feet
+    balance: dynamic
+
+  step "Fixation" 0.5s linear:
+    lockout: arm_right
+    ground-lock: feet
+
+  step "Drop: the bell falls in front" 0.4s flow:
+    shoulder_right: flex 90
+    shoulder_right: adduct 5
+    elbow_right: flex 0
+    carry: hand_right kb hang
+    ground-lock: feet
+    balance: dynamic
+
+  step "Drop between the legs" 0.6s flow:
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 5

@@ -1,0 +1,60 @@
+fizol exercise "Kettlebell: take, clean, press, put down"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # Golden fixture of Fizol 0.2 props: the bell starts on the floor, is taken (`reach: kb floor`),
+  # cleaned to the rack (hold change, `balance: dynamic`), pressed (`lockout`) and put back down
+  # (`release`) where it was taken.
+  pose start = standing:
+    hips: abduct 10
+    ankles: evert 10
+
+  step "Hinge down, take the bell" 1s flow:
+    pelvis: hinge 120
+    knees: flex 80
+    ankles: dorsiflex 35
+    shoulder_right: flex 50
+    shoulder_right: adduct 15
+    carry: hand_right kb hang
+    reach: kb floor
+    ground-lock: feet
+
+  step "Clean to the rack" 0.8s drive:
+    pelvis: hinge 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulder_right: flex 20
+    shoulder_right: adduct 15
+    elbow_right: flex 140
+    wrist_right: flex 0
+    carry: hand_right kb rack
+    ground-lock: feet
+    balance: dynamic
+
+  step "Press" 1s drive:
+    lockout: arm_right
+    ground-lock: feet
+
+  step "Back to the rack" 0.8s settle:
+    ground-lock: feet
+
+  step "Down, the bell to the floor" 1.2s flow:
+    pelvis: hinge 120
+    knees: flex 80
+    ankles: dorsiflex 35
+    shoulder_right: flex 50
+    elbow_right: flex 0
+    carry: hand_right kb hang
+    reach: kb floor
+    ground-lock: feet
+
+  step "Let go, stand up" 1s flow:
+    pelvis: hinge 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulder_right: flex 0
+    shoulder_right: adduct 0
+    release: kb
+    ground-lock: feet
+
+  repeat 1

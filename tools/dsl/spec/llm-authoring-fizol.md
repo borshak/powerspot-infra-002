@@ -17,8 +17,11 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
   project inside the support (the contacts on the floor). A falling pose is an **error**.
 - `balance: auto` (per step) lets the solver lean the trunk and adjust the ankles with the least
   change until the pose stands. Use it for squats and lunges when you are not sure of the exact lean.
-- `balance: off` only for throws, falls and jumps. `balance: dynamic` is accepted (checked statically
-  for now).
+- `balance: off` only for throws, falls and jumps.
+- `balance: dynamic` for swings, cleans, snatches, drops: the solver leans the whole body at the
+  ankles against the bell (body and bell over the middle of the feet) and checks the **zero moment
+  point** over the whole step. A step that is too fast for its change of pose is an error
+  (`balance.zmp`). Slow, controlled steps (a press, a get-up) stay on `check`.
 - **`pelvis: hinge` keeps the pelvis back**: the solver moves the hips back over the feet and keeps
   the trunk at the angle you wrote. Use `hinge` for every hip-dominant forward bend (deadlift, half
   fold, forward fold, row); do not try to place the hips yourself.
@@ -27,8 +30,12 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 
 ## 3. Contacts and closed chains
 
-- Ground-lock contacts in Fizol: `feet`, `hands`, `forearms`, `back`, **`knees`, `shins`** and their
-  one-side forms (`knee_left`, `left knee`…).
+- Ground-lock contacts in Fizol: `feet`, `hands`, `forearms`, `back`, **`knees`, `shins`, `toes`,
+  `heels`, `legs`** (calves and heels lying down), **`buttocks`** and their one-side forms
+  (`knee_left`, `left knee`, `foot_right`, `leg_left`…). On `toes` (or `heels`) alone the body tilts
+  about that line until it balances over it.
+- Asymmetric floor work (a get-up) mixes sides freely: `ground-lock: elbow_left, buttocks, foot_right,
+  leg_left`. The solver keeps the contacts that two keys share where they are.
 - When contacts are on several limbs (hands and knees, hands and feet), the solver keeps them **planted**
   and adjusts the joints you did **not** write in that step: hips, shoulders, elbows, wrists. So in
   closed chains write only the joints that define the movement. Cat-cow writes the spine, chest and
@@ -44,6 +51,37 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Scapulae | `scapulae: elevate|depress|protract|retract <deg>` — moves the shoulder, the arm keeps hanging |
 | Ankle, frontal plane | `ankles: invert|evert <deg>` — keeps the feet flat while the legs sway sideways |
 | Wider ranges | ankle dorsiflexion 35°, plantarflexion 70°, wrist extension 85° |
+| Start poses on the floor | `supine` (back, buttocks, legs), `seated` (buttocks, legs) |
+
+## 4a. Props in the hands
+
+```fizol
+  prop kb = kettlebell 16kg          # a named instance; the registry gives the default mass and range
+
+  pose start = standing:
+    carry: hand_right kb hang        # in the hand from the start (otherwise it starts on the floor)
+
+  step "Rack" 0.4s settle:
+    carry: hand_right kb rack        # re-grip: the bell rolls over the back of the hand
+    ...
+  step "Press" 1s drive:
+    lockout: arm_right               # the arm straight up in the world; do not write its angles
+  step "Put it down" 1s flow:
+    reach: kb floor                  # the arm lowers the bell until it stands on the floor
+  step "Let go" 0.5s settle:
+    release: kb                      # it stays where it stands
+```
+
+- Holds of `kettlebell@1`: `hang` (hangs under the hand: backswing, swing, the start of a clean or a
+  snatch, taking it from the floor), `rack` (on the back of the forearm: rack, overhead lockout,
+  get-up). One hand per prop.
+- `carry` is state: it stays until another `carry` or `release`. A bell is taken from the floor and
+  put down only where it stands on the floor: write `reach: kb floor` in that step (or the step
+  before `release`), otherwise `prop.float`.
+- `lockout` is per step: write it in every step where the arm stays up. The arm's angles outside
+  lockout are the last ones you wrote — restate them when the arm comes down.
+- The bell's mass moves the centre of mass: a bell held forward needs the body to lean back
+  (`balance: dynamic` does it), a bell overhead needs the arm vertical (`lockout`).
 
 ## 5. The loop
 
@@ -60,7 +98,10 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | `floor.penetration` | named body points are below the floor | reduce the bend that drives them down |
 | `contact.gap` | a declared contact does not reach the floor | change the angles or drop that contact |
 | `contact.slide` | planted contacts would move | write fewer joints; let the solver settle them |
-| `reach.miss` | the hand cannot reach the floor in range | bend the trunk more or drop the reach |
+| `reach.miss` | the hand (or the held prop) cannot reach the floor in range | bend the trunk more or drop the reach |
+| `prop.float` | a prop is taken or put down above the floor | `reach: <prop> floor` in that step |
+| `lockout.miss` | a locked-out arm cannot get vertical | change the trunk; the shoulder has run out of range |
+| `balance.zmp` | moving, the figure would tip (zero moment point outside the support) | lengthen the step, centre the poses, widen the stance; `balance: off` only for a jump or a throw |
 | `unsupported.*` | a feature the solver does not do yet | rephrase without it |
 
 4. Look at the sheet (`<slug>.sheet.png`): every key pose, the centre of mass (red) and the support

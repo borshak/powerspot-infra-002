@@ -1,14 +1,18 @@
 """Renderers and the CLI over our own motions: every one builds without errors; SVG stays small."""
 
+import json
 from pathlib import Path
 
 from fizol_solver.cli import main
 
 from conftest import MOTIONS
 
+SVG_BUDGET = 15 * 1024  # bytes: any illustration may take this much
+SVG_PER_SECOND = 1.7 * 1024  # bytes per second of animation: a long motion (a get-up) may take more
+
 
 def test_our_motions_build_without_errors(tmp_path):
-    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "stick-2d,svg-anim,sheet"])
+    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "stick-2d,svg-anim,sheet", "--frames"])
     assert code == 0
     slugs = sorted(p.stem for p in MOTIONS.glob("*.fizol"))
     assert slugs
@@ -17,7 +21,10 @@ def test_our_motions_build_without_errors(tmp_path):
         assert png.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
         text = svg.read_text()
         assert text.startswith("<svg") and "<script" not in text
-        assert svg.stat().st_size <= 15 * 1024, f"{slug}.svg is {svg.stat().st_size} bytes"
+        frames = json.loads((tmp_path / f"{slug}.frames.json").read_text())
+        seconds = len(frames["frames"]) / frames["fps"]
+        budget = max(SVG_BUDGET, SVG_PER_SECOND * seconds)
+        assert svg.stat().st_size <= budget, f"{slug}.svg is {svg.stat().st_size} bytes for {seconds:.1f} s (budget {budget:.0f})"
         assert (tmp_path / f"{slug}.sheet.png").exists()
 
 

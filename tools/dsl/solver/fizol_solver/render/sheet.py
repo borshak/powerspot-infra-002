@@ -54,6 +54,8 @@ def render_sheet(keys: list[dict], cam: Camera, path: Path, title: str = "") -> 
         for s in ss:
             colour = FAR_COLOUR if s.far else EMERALD + (255,)
             pts = [px(p) for p in s.points]
+            if s.closed:
+                pts = pts + pts[:1]
             if s.fill:
                 d.polygon(pts, fill=colour)
             else:

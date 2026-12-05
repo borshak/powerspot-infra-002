@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: props from the registry (`prop kb = kettlebell 16kg`), `carry:`, `release:`, `lockout:`.
 // Modified for Fizol (PowerSpot), 2026-12-05: `balance:` step directive; `left/right knee|shin` ground-lock forms.
 // Modified for Fizol (PowerSpot), 2026-12-05: header accepts `fizol` as well as `posecode`.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
@@ -51,6 +52,28 @@ export interface AstPin {
   line: number;
 }
 
+/** Fizol: `carry: <hands> <prop> <hold>` — the prop is in these hands, held this way. */
+export interface AstCarry {
+  effector: string;
+  prop: string;
+  hold: string;
+  line: number;
+}
+
+/** Fizol: a named instance of a registry prop, `prop kb = kettlebell 16kg`. */
+export interface AstPropInstance {
+  name: string;
+  type: string;
+  massKg: number | null;
+  line: number;
+}
+
+/** Fizol: a one-word step directive with its line (`release: kb`, `lockout: arm_right`). */
+export interface AstName {
+  name: string;
+  line: number;
+}
+
 export interface AstStep {
   name: string;
   durationSec: number;
@@ -69,6 +92,12 @@ export interface AstStep {
   cue?: string;
   /** Fizol: `balance: off|check|auto|dynamic`. */
   balance?: string;
+  /** Fizol: props held at the end of this step (carried forward until released). */
+  carries: AstCarry[];
+  /** Fizol: props put down in this step. */
+  releases: AstName[];
+  /** Fizol: limbs held straight up in the world this step. */
+  lockouts: AstName[];
   line: number;
 }
 
@@ -82,6 +111,10 @@ export interface AstDoc {
   /** Sparse joint targets layered over the selected built-in start pose. */
   startPoseOverrides: AstJointTarget[];
   props: string[];
+  /** Fizol: named instances of registry props. */
+  propInstances: AstPropInstance[];
+  /** Fizol: props already held in the start pose (`carry:` in the `pose start` block). */
+  startCarries: AstCarry[];
   /** Optional mocap clip name (`clip "<name>"`), resolved to an asset by hosts. */
   clip?: string;
   repeat: number;
@@ -150,6 +183,8 @@ export function parseToAst(source: string): ParseAstResult {
     rig: "humanoid",
     startPoseOverrides: [],
     props: [],
+    propInstances: [],
+    startCarries: [],
     repeat: 1,
     steps: [],
   };
@@ -267,6 +302,12 @@ export function parseToAst(source: string): ParseAstResult {
         break;
       }
       case "prop": {
+        // Fizol: `prop <name> = <type> [<mass> kg]` — a named instance of a registry prop.
+        if (t[2]?.type === "eq") {
+          const err = parsePropInstance(ln, doc);
+          if (err) errors.push(err);
+          break;
+        }
         // `prop <type>`: a built-in scene object, repeatable.
         const p = word(t[1]);
         if (t.length !== 2 || !p) {
@@ -365,6 +406,9 @@ export function parseToAst(source: string): ParseAstResult {
           reaches: [],
           pins: [],
           grips: [],
+          carries: [],
+          releases: [],
+          lockouts: [],
           line: ln.line,
         };
         doc.steps.push(current);
@@ -387,10 +431,40 @@ export function parseToAst(source: string): ParseAstResult {
 }
 
 function parseStartPoseOverride(ln: Line, doc: AstDoc): ParseError | null {
+  // Fizol: what the hands hold at the start is state, not motion, so it may sit in the start pose.
+  if (word(ln.tokens[0]) === "carry") {
+    const parsed = parseCarry(ln);
+    if (parsed.error) return parsed.error;
+    doc.startCarries.push(parsed.carry!);
+    return null;
+  }
   const parsed = parseJointTarget(ln);
   if (parsed.error) return parsed.error;
   doc.startPoseOverrides.push(parsed.target!);
   return null;
+}
+
+/** `prop <name> = <type> [<mass> kg]`; the mass may be written `16kg` or `16 kg`. */
+function parsePropInstance(ln: Line, doc: AstDoc): ParseError | null {
+  const t = ln.tokens;
+  const name = word(t[1]);
+  const type = word(t[3]);
+  const hasMass = t.length === 6 && t[4]?.type === "num" && word(t[5]) === "kg";
+  if (!name || !type || (t.length !== 4 && !hasMass)) {
+    return { line: ln.line, message: "expected `prop <name> = <type>` or `prop <name> = <type> <mass>kg`" };
+  }
+  doc.propInstances.push({ name, type, massKg: hasMass ? Number(t[4]!.value) : null, line: ln.line });
+  return null;
+}
+
+/** `carry: <hands> <prop> <hold>`, e.g. `carry: hand_right kb rack`. */
+function parseCarry(ln: Line): { carry: AstCarry | null; error: ParseError | null } {
+  const t = ln.tokens;
+  const [effector, prop, hold] = [word(t[2]), word(t[3]), word(t[4])];
+  if (t.length !== 5 || t[1]?.type !== "colon" || !effector || !prop || !hold) {
+    return { carry: null, error: { line: ln.line, message: "expected `carry: <hands> <prop> <hold>`, e.g. `carry: hand_right kb rack`" } };
+  }
+  return { carry: { effector, prop, hold, line: ln.line }, error: null };
 }
 
 function parseDuration(value: string): number {
@@ -500,6 +574,27 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
       };
     }
     current.balance = mode;
+    return null;
+  }
+
+  if (head === "carry") {
+    // Fizol: the prop is in these hands at the end of the step, held this way; carried forward.
+    if (!current) return { line: ln.line, message: "`carry` outside of a step" };
+    const parsed = parseCarry(ln);
+    if (parsed.error) return parsed.error;
+    current.carries.push(parsed.carry!);
+    return null;
+  }
+
+  if (head === "release" || head === "lockout") {
+    // Fizol: `release: <prop>` puts the prop down where it is; `lockout: <limb>` holds the limb
+    // straight up in the world (the solver sets its joints).
+    if (!current) return { line: ln.line, message: `\`${head}\` outside of a step` };
+    const name = word(t[2]);
+    if (t.length !== 3 || t[1]?.type !== "colon" || !name) {
+      return { line: ln.line, message: head === "release" ? "expected `release: <prop>`" : "expected `lockout: <limb>`, e.g. `lockout: arm_right`" };
+    }
+    (head === "release" ? current.releases : current.lockouts).push({ name, line: ln.line });
     return null;
   }
 

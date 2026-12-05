@@ -1,0 +1,86 @@
+fizol exercise "Kettlebell long cycle jerk"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # One bell in the right hand (the left-hand side is the mirror; describing both sides at once is
+  # a seam, `sides: both`). Long cycle: every repetition starts and ends with the bell swung back
+  # between the legs, and is cleaned to the rack again. The swings, the clean and the drop are
+  # `balance: dynamic`: the solver leans the body against the bell and checks the zero moment point.
+  # The drive is from flat feet: rising onto the toes moves the centre of mass forward and back too
+  # fast for the zero moment point to stay on the toes in a 0.3 s step.
+  pose start = standing:
+    hips: abduct 10
+    ankles: evert 10
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+
+  step "Clean: hips drive, the bell rises" 0.5s flow:
+    pelvis: hinge 5
+    knees: flex 5
+    ankles: dorsiflex 0
+    shoulder_right: flex 10
+    shoulder_right: adduct 10
+    elbow_right: flex 90
+    ground-lock: feet
+    balance: dynamic
+
+  step "Clean: catch in the rack" 0.4s flow:
+    pelvis: hinge 0
+    knees: flex 0
+    shoulder_right: flex 20
+    shoulder_right: adduct 15
+    elbow_right: flex 140
+    carry: hand_right kb rack
+    ground-lock: feet
+    balance: dynamic
+
+  step "Dip" 0.35s flow:
+    knees: flex 20
+    ankles: dorsiflex 15
+    ground-lock: feet
+    balance: dynamic
+
+  step "Drive: the legs straighten and throw the bell up" 0.3s flow:
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulder_right: flex 60
+    elbow_right: flex 100
+    ground-lock: feet
+    balance: dynamic
+
+  step "Undersquat: catch with a straight arm" 0.4s flow:
+    knees: flex 30
+    ankles: dorsiflex 15
+    lockout: arm_right
+    ground-lock: feet
+    balance: dynamic
+
+  step "Fixation: stand up, arm locked" 0.6s flow:
+    knees: flex 0
+    ankles: dorsiflex 0
+    lockout: arm_right
+    ground-lock: feet
+    balance: dynamic
+
+  step "Lower to the rack" 0.6s settle:
+    shoulder_right: flex 20
+    elbow_right: flex 140
+    ground-lock: feet
+
+  step "Drop between the legs" 0.6s flow:
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulder_right: flex 5
+    shoulder_right: adduct 15
+    elbow_right: flex 0
+    carry: hand_right kb hang
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 5

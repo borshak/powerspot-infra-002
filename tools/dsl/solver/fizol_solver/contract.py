@@ -14,7 +14,7 @@ from jsonschema import Draft202012Validator
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 
-FRAMES_VERSION = "0.1.0"  # frames.schema.json: the solver → renderers contract
+FRAMES_VERSION = "0.2.0"  # frames.schema.json: the solver → renderers contract
 
 CONTRACTS = ("ir", "frames", "report")
 

@@ -7,8 +7,10 @@ from pathlib import Path
 
 from .contract import problems
 from .diagnostics import Diagnostics
+from .dynamics import check_dynamic
 from .ir import parse_file
 from .keys import keys_from_ir
+from .props import instances_from_ir
 from .rig import DEFAULT_HEIGHT_M, DEFAULT_RIG, Rig, load_rig
 from .solve import SolvedKey, solve_key
 from .timeline import build_frames, key_records
@@ -48,11 +50,14 @@ def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) 
         return Result("?", load_rig(DEFAULT_RIG, height), diag, [], None, [])
     rig = load_rig(ir.get("rigId") or ir.get("rig") or DEFAULT_RIG, height)
     keys = keys_from_ir(ir, rig, diag)
+    instances = instances_from_ir(ir)
     solved: list[SolvedKey] = []
     for key in keys:  # in order: planted contacts stay where the previous pose put them
-        solved.append(solve_key(rig, key, diag, solved[-1] if solved else None))
-    frames = build_frames(rig, solved, fps, diag)
-    return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved))
+        solved.append(solve_key(rig, key, diag, solved[-1] if solved else None, instances))
+    frames = build_frames(rig, solved, fps, diag, instances)
+    dynamic = [i for i, sk in enumerate(solved) if sk.key.balance == "dynamic"]  # frames["keys"] follow `solved`
+    check_dynamic(frames, dynamic, diag)  # L2
+    return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved, frames))
 
 
 def solve_document(path: Path, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:

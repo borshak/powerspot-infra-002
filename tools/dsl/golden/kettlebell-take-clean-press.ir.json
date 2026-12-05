@@ -1,0 +1,492 @@
+{
+  "ir": {
+    "version": "0.2.0",
+    "kind": "exercise",
+    "name": "Kettlebell: take, clean, press, put down",
+    "rig": "humanoid",
+    "rigId": "humanoid@1",
+    "startPose": "standing",
+    "startContacts": [
+      "feet"
+    ],
+    "startPoseOverrides": [
+      {
+        "boneId": "hip_left",
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 10
+        },
+        "axes": [
+          "z"
+        ]
+      },
+      {
+        "boneId": "hip_right",
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": -10
+        },
+        "axes": [
+          "z"
+        ]
+      },
+      {
+        "boneId": "ankle_left",
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": 10
+        },
+        "axes": [
+          "z"
+        ]
+      },
+      {
+        "boneId": "ankle_right",
+        "euler": {
+          "x": 0,
+          "y": 0,
+          "z": -10
+        },
+        "axes": [
+          "z"
+        ]
+      }
+    ],
+    "props": [],
+    "propInstances": [
+      {
+        "name": "kb",
+        "prop": "kettlebell@1",
+        "massKg": 16
+      }
+    ],
+    "repeat": 1,
+    "phases": [
+      {
+        "name": "Hinge down, take the bell",
+        "durationSec": 1,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 120,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": -35,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": -35,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": -50,
+              "y": 0,
+              "z": 15
+            },
+            "axes": [
+              "x",
+              "z"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [
+          {
+            "effector": "kb",
+            "target": "floor"
+          }
+        ],
+        "pins": [],
+        "grips": [],
+        "carries": [
+          {
+            "prop": "kb",
+            "hands": [
+              "hand_right"
+            ],
+            "hold": "hang"
+          }
+        ]
+      },
+      {
+        "name": "Clean to the rack",
+        "durationSec": 0.8,
+        "easing": "drive",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": -20,
+              "y": 0,
+              "z": 15
+            },
+            "axes": [
+              "x",
+              "z"
+            ]
+          },
+          {
+            "boneId": "elbow_right",
+            "euler": {
+              "x": -140,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "wrist_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": [],
+        "balance": "dynamic",
+        "carries": [
+          {
+            "prop": "kb",
+            "hands": [
+              "hand_right"
+            ],
+            "hold": "rack"
+          }
+        ]
+      },
+      {
+        "name": "Press",
+        "durationSec": 1,
+        "easing": "drive",
+        "targets": [],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": [],
+        "lockouts": [
+          "arm_right"
+        ]
+      },
+      {
+        "name": "Back to the rack",
+        "durationSec": 0.8,
+        "easing": "settle",
+        "targets": [],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      },
+      {
+        "name": "Down, the bell to the floor",
+        "durationSec": 1.2,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 120,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": -35,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": -35,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": -50,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "elbow_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [
+          {
+            "effector": "kb",
+            "target": "floor"
+          }
+        ],
+        "pins": [],
+        "grips": [],
+        "carries": [
+          {
+            "prop": "kb",
+            "hands": [
+              "hand_right"
+            ],
+            "hold": "hang"
+          }
+        ]
+      },
+      {
+        "name": "Let go, stand up",
+        "durationSec": 1,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x",
+              "z"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": [],
+        "releases": [
+          "kb"
+        ]
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": []
+}

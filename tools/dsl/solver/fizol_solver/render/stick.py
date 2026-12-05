@@ -22,11 +22,13 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
     if f.ground_visible():
         near.line([(24 * S, f.dy * S), ((W - 24) * S, f.dy * S)], fill=GROUND_COLOUR, width=2 * S)
 
-    def poly(draw, pts, width, fill=False):
+    def poly(draw, pts, width, fill=False, closed=False):
         pts = [(x * S, y * S) for x, y in (f.px(p) for p in pts)]
         if fill:
             draw.polygon(pts, fill=EMERALD + (255,))
             return
+        if closed:
+            pts = pts + pts[:1]
         draw.line(pts, fill=EMERALD + (255,), width=int(f.w(width) * S), joint="curve")
         r = f.w(width) * S / 2
         for x, y in pts:
@@ -35,7 +37,7 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
     ss, centre, radius = strokes(frame, cam)
     for s in ss:
         if s.far:
-            poly(far, s.points, s.width, s.fill)
+            poly(far, s.points, s.width, s.fill, s.closed)
     if any(s.far for s in ss):
         # far limbs: drawn opaque on their own layer, then faded as a whole (no overlap artefacts)
         alpha = far_layer.getchannel("A").point(lambda a: a * FAR_ALPHA // 255)
@@ -45,7 +47,7 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
         near = ImageDraw.Draw(img)
     for s in ss:
         if not s.far:
-            poly(near, s.points, s.width, s.fill)
+            poly(near, s.points, s.width, s.fill, s.closed)
     cx, cy = f.px(centre)
     r = radius * f.scale * S
     near.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=EMERALD + (255,))

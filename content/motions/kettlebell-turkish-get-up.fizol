@@ -1,0 +1,233 @@
+fizol exercise "Kettlebell Turkish get-up"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # On the back, the bell on the floor by the right shoulder. Up to standing with the bell overhead,
+  # then back down the same way, and the bell back on the floor. The right foot stays planted from
+  # the press to the stand; the locked-out right arm points straight up all the way (`lockout`). The
+  # bell is taken and put down standing on the floor (`reach: kb floor`). Slow and controlled: every
+  # key pose is checked statically. The left-hand side is the mirror (seam: `sides: both`).
+  pose start = supine:
+    shoulders: abduct 30
+
+  step "Take the bell by the shoulder" 1.2s flow:
+    shoulder_right: abduct 30
+    elbow_right: flex 110
+    carry: hand_right kb rack
+    reach: kb floor
+    ground-lock: back, buttocks, legs
+
+  step "Bell to the chest" 1.0s flow:
+    shoulder_right: abduct 20
+    shoulder_right: flex 30
+    elbow_right: flex 130
+    ground-lock: back, buttocks, legs
+
+  step "Press it up, right knee bent" 1.2s drive:
+    pelvis: hinge 0
+    spine: twist-left 0
+    hips: flex 0
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    hip_right: flex 55
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: extend 0
+    shoulder_left: abduct 45
+    elbow_left: flex 0
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: back, buttocks, leg_left, foot_right
+
+  step "Roll to the left elbow" 1.2s flow:
+    spine: twist-left 43
+    hip_left: flex 32
+    hip_right: flex 88
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: abduct 0
+    shoulder_left: extend 60
+    elbow_left: flex 103
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: elbow_left, buttocks, foot_right, leg_left
+
+  step "Post on the left hand" 1.0s flow:
+    spine: twist-left 42
+    hip_left: flex 60
+    hip_right: flex 116
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: abduct 24
+    shoulder_left: extend 60
+    elbow_left: flex 0
+    wrist_left: extend 58
+    lockout: arm_right
+    ground-lock: hand_left, buttocks, foot_right, leg_left
+
+  step "High bridge: hips up" 1.0s drive:
+    spine: twist-left 29
+    hip_left: flex 9
+    hip_right: flex 43
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    knee_right: flex 102
+    ankle_right: dorsiflex 0
+    shoulder_left: abduct 5
+    shoulder_left: extend 60
+    elbow_left: flex 0
+    wrist_left: extend 74
+    lockout: arm_right
+    ground-lock: hand_left, foot_right, heel_left
+
+  step "Sweep the left knee under" 1.2s flow:
+    spine: twist-left 43
+    hip_left: flex 6
+    knee_left: flex 137
+    ankle_left: plantarflex 65
+    hip_right: flex 69
+    knee_right: flex 118
+    ankle_right: dorsiflex 5
+    shoulder_left: abduct 22
+    shoulder_left: extend 51
+    elbow_left: flex 0
+    wrist_left: extend 63
+    lockout: arm_right
+    ground-lock: hand_left, knee_left, shin_left, foot_right
+
+  step "Trunk up: half-kneeling" 1.2s flow:
+    spine: twist-left 0
+    hip_left: extend 12
+    knee_left: flex 90
+    ankle_left: plantarflex 65
+    hip_right: flex 74
+    knee_right: flex 89
+    ankle_right: dorsiflex 0
+    shoulder_left: extend 0
+    shoulder_left: abduct 30
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: knee_left, shin_left, foot_right
+
+  step "Stand up" 1.4s flow:
+    hips: flex 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulder_left: abduct 30
+    lockout: arm_right
+    ground-lock: feet
+
+  step "Down to half-kneeling" 1.4s settle:
+    spine: twist-left 0
+    hip_left: extend 12
+    knee_left: flex 90
+    ankle_left: plantarflex 65
+    hip_right: flex 74
+    knee_right: flex 89
+    ankle_right: dorsiflex 0
+    shoulder_left: extend 0
+    shoulder_left: abduct 30
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: knee_left, shin_left, foot_right
+
+  step "Left hand to the floor" 1.2s flow:
+    spine: twist-left 43
+    hip_left: flex 6
+    knee_left: flex 137
+    ankle_left: plantarflex 65
+    hip_right: flex 69
+    knee_right: flex 118
+    ankle_right: dorsiflex 5
+    shoulder_left: abduct 22
+    shoulder_left: extend 51
+    elbow_left: flex 0
+    wrist_left: extend 63
+    lockout: arm_right
+    ground-lock: hand_left, knee_left, shin_left, foot_right
+
+  step "Left leg back through: bridge" 1.2s flow:
+    spine: twist-left 29
+    hip_left: flex 9
+    hip_right: flex 43
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    knee_right: flex 102
+    ankle_right: dorsiflex 0
+    shoulder_left: abduct 5
+    shoulder_left: extend 60
+    elbow_left: flex 0
+    wrist_left: extend 74
+    lockout: arm_right
+    ground-lock: hand_left, foot_right, heel_left
+
+  step "Sit down on the hip" 1.0s settle:
+    spine: twist-left 42
+    hip_left: flex 60
+    hip_right: flex 116
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: abduct 24
+    shoulder_left: extend 60
+    elbow_left: flex 0
+    wrist_left: extend 58
+    lockout: arm_right
+    ground-lock: hand_left, buttocks, foot_right, leg_left
+
+  step "Down to the elbow" 1.0s flow:
+    spine: twist-left 43
+    hip_left: flex 32
+    hip_right: flex 88
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: abduct 0
+    shoulder_left: extend 60
+    elbow_left: flex 103
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: elbow_left, buttocks, foot_right, leg_left
+
+  step "Back on the floor, arm still up" 1.2s settle:
+    pelvis: hinge 0
+    spine: twist-left 0
+    hips: flex 0
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    hip_right: flex 55
+    knee_right: flex 120
+    ankle_right: plantarflex 20
+    shoulder_left: extend 0
+    shoulder_left: abduct 45
+    elbow_left: flex 0
+    wrist_left: extend 0
+    lockout: arm_right
+    ground-lock: back, buttocks, leg_left, foot_right
+
+  step "Bell to the chest" 1.0s flow:
+    shoulder_right: abduct 20
+    shoulder_right: flex 30
+    elbow_right: flex 130
+    hip_right: flex 0
+    knee_right: flex 0
+    ankle_right: plantarflex 0
+    shoulder_left: abduct 30
+    ground-lock: back, buttocks, legs
+
+  step "Put it down by the shoulder" 1.2s flow:
+    shoulder_right: abduct 30
+    shoulder_right: flex 0
+    elbow_right: flex 110
+    reach: kb floor
+    ground-lock: back, buttocks, legs
+
+  step "Let go" 0.8s settle:
+    shoulder_right: abduct 30
+    elbow_right: flex 0
+    release: kb
+    ground-lock: back, buttocks, legs
+
+  repeat 1
