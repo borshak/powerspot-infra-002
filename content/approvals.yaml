@@ -215,30 +215,54 @@ approvals:
   hash: 75246b8a1321a02daee87cbfae12cb62cae5cc4995ddaa93739e8edf65cab484
   by: borshak
   at: '2026-11-29T19:09:43Z'
+- id: 01a247dd-241c-742c-89bb-1796201769e5
+  slug: kettlebell
+  locale: en-US
+  hash: 6a49b77646a332c035e96a7157c5ea6f2b3c267cd62b22d6b1f1ef980c54df77
+  by: borshak
+  at: '2026-12-05T20:30:42Z'
+- id: 01a247dd-241c-742c-89bb-1796201769e5
+  slug: kettlebell
+  locale: es-ES
+  hash: 66df47c090c16ca9126d9ca3bdc4ce371d1ada76d5aadef4fc12e6843abfde07
+  by: borshak
+  at: '2026-12-05T20:30:42Z'
+- id: 01a247dd-241c-742c-89bb-1796201769e5
+  slug: kettlebell
+  locale: ru-RU
+  hash: 94a99c0c5aa8a92d5bd4ae7f1f0711adf3c67f37290e3eefb4472d3e4384f519
+  by: borshak
+  at: '2026-12-05T20:30:42Z'
+- id: 01a247dd-241c-742c-89bb-1796201769e5
+  slug: kettlebell
+  locale: uk-UA
+  hash: f43d4b59ed8511160589f6e27baef79025453b7c637c443e5d5f304ec7cc606c
+  by: borshak
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0d41-7375-b222-afeb965f9721
   slug: kettlebell-basics
   locale: en-US
-  hash: bf6673b4f91ea3870c1cd03c45addec3e31f784497bb760881fdcecdfbef28ab
+  hash: 6d4ebd08909377a855ad3d1f40e2c5ae903f3f5b7cd9a388cf2d1af7585abd05
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0d41-7375-b222-afeb965f9721
   slug: kettlebell-basics
   locale: es-ES
-  hash: dbec19e040ad3ba5a327c846a058edcb3433744dc58d13122a7ef72f42ae2f5d
+  hash: 0366635ccc5cf24986867729f0d93b2e39a1ef369b2819910c13076cdd20e907
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0d41-7375-b222-afeb965f9721
   slug: kettlebell-basics
   locale: ru-RU
-  hash: 1f4aab0ac1306ff12e595a92e381238fd6f29287f44f5271e4c231eea9d6f6f0
+  hash: 81b0d1b1233b461198ac4d5baa5ce982a757a351b3421bc3635fe366cbf61a4d
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0d41-7375-b222-afeb965f9721
   slug: kettlebell-basics
   locale: uk-UA
-  hash: a2db3e3824d1e0bdfba7316bf335f30d61ebb17d847a8921c744ee8d5cecb832
+  hash: 2aa945d07b1786bf28a78bf92d140a19e28db870d562308f83366cdebb8f0b52
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0db9-70b3-ae7e-bf0012afd02a
   slug: kettlebell-foundations
   locale: en-US
@@ -266,147 +290,147 @@ approvals:
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: en-US
-  hash: 1ce5c486bf69b2b30c1e4dad443d6ac2f8a1b6fd14391e0290a30cb577e88a08
+  hash: 4a8bd62ef471249e1e81d1de7f736da9d8720ae85990d3a4f92691512afa78ab
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: es-ES
-  hash: b6bcfb72e955619bc6d9f282435f5b5c5a40d42d233606769815b40b44844ef4
+  hash: ec69c7ce136da72b64642414e58d0964e335af340d1ad7fc190f82050dc2c3be
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: ru-RU
-  hash: 0183f94a575b524c240a6ca81b6f59aa7a8377bfab7124558223afd608ceed85
+  hash: 593a580672e521922fee332edc8bcf91fbed4bc2052c7145d7031faa0fb5bbd4
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: uk-UA
-  hash: 40b004bc0602dadcb576065f1c50aefcfbaf7075cdd2e5bf6b58df20f484439e
+  hash: f0d4a5a036fa688777712302d96c0875db534f41a0602501f4ea696a0c6c80a7
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: en-US
-  hash: 9e9120ce29024ed600f3d32158c4ae5bc9a18daffbb46b95962df2b9fd5e44ad
+  hash: 3bfac6906755765b9c1b255eb7537cbbb91c387ad82a2325e8aad2008a032ed6
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: es-ES
-  hash: 9fcb7d8bde01fe72d8ad090b642162d676a269d26956827abe17355f138c821f
+  hash: c8a8293947b719eb431df6a92f0cc9c8d5a90fe6389f034f66c158dd20e4e437
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: ru-RU
-  hash: a12b821ce1fbdd60fee992f7f39ecdfa237074fedc0bfc5c1a8180981174a5a4
+  hash: 0687fa0d807260de717efb954c892d217f4eba87e20ef090ac12b38f5c03c8b2
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: uk-UA
-  hash: d5554b09083bac37838178787c3361132a5699a7286d2dac236c8290f5b7912d
+  hash: d0a41758b397cc64fd1f1cae1c704e8b13de9bea34d223b746724a8d71861ed7
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: en-US
-  hash: 8194a2aa3b1b40074a3a44a4879903ed14b9c712d22f5c64e07b6780c679c4d6
+  hash: 6042620bc3760dbd1e45aaf27d3a6a299d70336beff7907d2385ac3f9a49dd38
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: es-ES
-  hash: d1ae68ba10281e37862e7aed404190d1c4a7cb7ff75bddc0ad6124a6c1f64b7c
+  hash: 16a36117e80f25f8d9eb479a72d5e77a24fe3ec8631817381bb26bf73e6ca6d3
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: ru-RU
-  hash: 4f0326f876ef3c9614921121415dea77a7fd336a0031392f8b4961eec7c4f47d
+  hash: c234ec26168b01d3be0c5d700d2487aeecb6b5fd9b240570230bfa193a325e79
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: uk-UA
-  hash: 2bc197e9862d0c2d82bf1ea4a2f11f7f4743d7a8237fb58b0b01ad17ec46dc72
+  hash: 06bd1f41dcf7cb00513bd979053e0c5ebd0bc8090266327a6e01868df7c95d95
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: en-US
-  hash: dd738f608d1aea8ffd9d9b34a0502225100d2bdc9524a66224f35f3bceb59e25
+  hash: d7d0b20a5fe52cc5b8b1ecd9e9a4851cac098f944b086d2b5b63b1b234fdd4eb
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: es-ES
-  hash: aa5c33d663b08260d8ea6a798a90ff0f332b5f3401daccae41454bbf0945823d
+  hash: b71489619b47025d18345da87375cebe22034285548df9bbf7902c95bc85f91a
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: ru-RU
-  hash: 8db1df03be44bd92838aedd37e52628c3d1d8bcb6375c229f1e5ee25357dac79
+  hash: 29631b436ad43abe494a8ce60cbe8fd46c715463ac26a5574b23f664dc9b8948
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: uk-UA
-  hash: e0c8c87645ebcf490f6b9bbaf9631f1d6179fed3ffc16e6466e94c8b598cf742
+  hash: d0451be19029097a28b58fe034e78966fa2973d69c47232a7d73bc2ffed7706f
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: en-US
-  hash: af474bf915a8946a43fa7f411e33b788395840258ea6cbc2d7ac6494ebc2f8ee
+  hash: c466f89a39914b9d4307feb9d6b98be3722604ecb213bd01580f0da2bab75813
   by: borshak
-  at: '2026-12-05T20:18:25Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: es-ES
-  hash: 117c1dcbc8f6f92cf06962528e08c98da18ec7ff002361d35531d939ea6aedbf
+  hash: d8c6cdac733678a40e65bbdf0c3b1cf254b584ec32338384c1377e8d21b1618c
   by: borshak
-  at: '2026-12-05T20:18:25Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: ru-RU
-  hash: c69f7f134a95baf9b5ddaa2b32a495c6cdecd5a419c8fbc5b28b4905df73e011
+  hash: 8346d1b1c637f826423386b82a8c9dc9803706cff2b5035d7c00b964aa137598
   by: borshak
-  at: '2026-12-05T20:18:25Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: uk-UA
-  hash: 5c9254e2ffbf6c0e5c6c23ea4d6108be7f8b916bc4f48e8590d8635f3fd66737
+  hash: 9c8b490efbd2a9eca7f6391e34b47f3c9d7cbdc9c1583ae6bebe90f57a93f1fb
   by: borshak
-  at: '2026-12-05T20:18:25Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: en-US
-  hash: d08e957f30982bca7af9a418b77803c8ee75c96c1d1791d6dd5b749dbc5ff61d
+  hash: 8f55cff0578b3ef9ebeab6afb4f27bd301f70ccdb32784e3fabb4be37b61a1d8
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: es-ES
-  hash: e00307a15deb309b541ac9a28e2e867d862e7240c78fd322475f98d5757adf57
+  hash: 53fe3432c9737081b15661d9eea6fc3e01e3d91ac669043a29b32cba18691300
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: ru-RU
-  hash: 092f905182f623cc8fbb92aade1ca00af7a37e105de9edaf13c1c21aaf182bfe
+  hash: 27c9ca4ae01b67feca6dd2e51060d309f87d12871a9018b0b824abf39485d147
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: uk-UA
-  hash: ca71787ba6391268e7cf7a56e9948010e83b2d028e0a8af4fb2fa6af0405d6ac
+  hash: 53ed09fd554a7efe2856742f88cd8c288708894ca599580745be89d737747185
   by: borshak
-  at: '2026-12-05T19:13:23Z'
+  at: '2026-12-05T20:30:42Z'
 - id: 01a24756-0a69-76eb-a448-6fbe095c128f
   slug: kettlebells
   locale: en-US
