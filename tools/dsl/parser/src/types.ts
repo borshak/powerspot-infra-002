@@ -1,5 +1,6 @@
 // Modified for Fizol (PowerSpot), 2026-12-05: `balance` on phases; rigId, startPoseBase, startContacts in the IR.
 // Modified for Fizol (PowerSpot), 2026-12-05: IR type renamed to `FizolIR`; Fizol version added.
+// Modified for Fizol (PowerSpot), 2026-12-05: the IR carries the Fizol version; its contract is ../../schema/ir.schema.json.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
  * Shared types for the Posecode protocol.
@@ -13,7 +14,11 @@
 /** Version of the parsed Posecode language/IR contract. */
 export const POSECODE_VERSION = "0.4";
 
-/** Version of the Fizol language. Fizol 0.1 is a syntactic superset of Posecode 0.4 (ADR-0009 D2). */
+/**
+ * Version of the Fizol language and of its IR (`FizolIR.version`). Fizol 0.1 is a syntactic superset of
+ * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
+ * follows the minor part of this constant.
+ */
 export const FIZOL_VERSION = "0.1.0";
 
 export type Axis = "x" | "y" | "z";

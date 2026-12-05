@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://powerspot.invalid/tools/dsl/schema/frames.schema.json",
+  "title": "Fizol frames",
+  "description": "What the solver stage hands to the renderers: one looped animation as world positions per frame (ADR-0009 D5). `fizol-build --frames` writes it as `<slug>.frames.json`. World space: metres, Y up, the figure faces +Z, its right is -X; the floor is y = 0. Bone and tip names come from the rig registry named in `rig`. If the client ever needs motions (ADR-0009 D6), these frames are what travels.",
+  "type": "object",
+  "required": ["version", "rig", "height", "fps", "frames", "keys"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "description": "Version of this contract (FRAMES_VERSION in the solver).",
+      "type": "string",
+      "pattern": "^0\\.1\\.\\d+$"
+    },
+    "rig": { "description": "Rig registry id, e.g. `humanoid@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
+    "height": { "description": "Figure height, metres.", "type": "number", "exclusiveMinimum": 0 },
+    "fps": { "type": "number", "exclusiveMinimum": 0 },
+    "frames": {
+      "description": "The loop: the frame after the last one is the first one.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/frame" }
+    },
+    "keys": {
+      "description": "Where each key pose (the end of a step) lands in `frames`.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "frame", "margin"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "frame": { "type": "integer", "minimum": 0 },
+          "margin": { "$ref": "#/$defs/margin" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "floorPoint": {
+      "description": "A point on the floor: [x, z], metres.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    },
+    "margin": {
+      "description": "Signed distance, metres, from the centre of mass (projected to the floor) to the edge of the support: positive inside, negative outside. Null without support.",
+      "type": ["number", "null"]
+    },
+    "points": { "type": "object", "additionalProperties": { "$ref": "#/$defs/vec3" } },
+    "hand": {
+      "type": "object",
+      "required": ["poly", "thumb"],
+      "additionalProperties": false,
+      "properties": {
+        "poly": {
+          "description": "The palm with the fingers as a closed outline.",
+          "type": "array",
+          "minItems": 3,
+          "items": { "$ref": "#/$defs/vec3" }
+        },
+        "thumb": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/vec3" } }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "required": ["label", "joints", "tips", "head", "com", "support", "margin", "contacts", "palms"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "description": "The step this frame belongs to.", "type": "string" },
+        "joints": { "description": "Bone heads (the joint centres), by bone name. Finger bones are left out.", "$ref": "#/$defs/points" },
+        "tips": { "description": "Ends of the limbs (toes, fingertips), by the bone they extend.", "$ref": "#/$defs/points" },
+        "head": {
+          "type": "object",
+          "required": ["centre", "radius"],
+          "additionalProperties": false,
+          "properties": { "centre": { "$ref": "#/$defs/vec3" }, "radius": { "type": "number", "exclusiveMinimum": 0 } }
+        },
+        "palms": {
+          "type": "object",
+          "required": ["left", "right"],
+          "additionalProperties": false,
+          "properties": { "left": { "$ref": "#/$defs/hand" }, "right": { "$ref": "#/$defs/hand" } }
+        },
+        "com": { "description": "Centre of mass of the whole figure.", "$ref": "#/$defs/vec3" },
+        "support": {
+          "description": "The support polygon: convex hull of the loaded contact points, as floor points [x, z] in order. Empty without support.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/floorPoint" }
+        },
+        "margin": { "$ref": "#/$defs/margin" },
+        "contacts": {
+          "description": "Surfaces carrying load: declared contacts and limbs that reached the floor.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" }
+        }
+      }
+    }
+  }
+}

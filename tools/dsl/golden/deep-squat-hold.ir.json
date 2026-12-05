@@ -1,0 +1,235 @@
+{
+  "ir": {
+    "version": "0.1.0",
+    "kind": "exercise",
+    "name": "Deep squat hold",
+    "rig": "humanoid",
+    "rigId": "humanoid@1",
+    "startPose": "standing",
+    "startContacts": [
+      "feet"
+    ],
+    "props": [],
+    "repeat": 2,
+    "phases": [
+      {
+        "name": "Lower",
+        "durationSec": 1.6,
+        "easing": "settle",
+        "targets": [
+          {
+            "boneId": "hip_left",
+            "euler": {
+              "x": -115,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "hip_right",
+            "euler": {
+              "x": -115,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 135,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 135,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": -30,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": -30,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_left",
+            "euler": {
+              "x": -80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": -80,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": [],
+        "balance": "auto"
+      },
+      {
+        "name": "Hold, heels down",
+        "durationSec": 2,
+        "easing": "linear",
+        "targets": [],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": [],
+        "balance": "auto"
+      },
+      {
+        "name": "Rise",
+        "durationSec": 1.4,
+        "easing": "drive",
+        "targets": [
+          {
+            "boneId": "hip_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "hip_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "ankle_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": []
+}

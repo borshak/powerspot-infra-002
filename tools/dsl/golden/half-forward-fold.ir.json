@@ -1,0 +1,189 @@
+{
+  "ir": {
+    "version": "0.1.0",
+    "kind": "stretch",
+    "name": "Half forward fold",
+    "rig": "humanoid",
+    "rigId": "humanoid@1",
+    "startPose": "standing",
+    "startContacts": [
+      "feet"
+    ],
+    "props": [],
+    "repeat": 3,
+    "phases": [
+      {
+        "name": "Hinge to a flat back",
+        "durationSec": 1.2,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 85,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 5,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 5,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_left",
+            "euler": {
+              "x": -85,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": -85,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "neck",
+            "euler": {
+              "x": -20,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      },
+      {
+        "name": "Hold",
+        "durationSec": 1.4,
+        "easing": "linear",
+        "targets": [],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      },
+      {
+        "name": "Rise",
+        "durationSec": 1.2,
+        "easing": "settle",
+        "targets": [
+          {
+            "boneId": "pelvis",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "knee_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_left",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "shoulder_right",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "neck",
+            "euler": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "feet"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": []
+}

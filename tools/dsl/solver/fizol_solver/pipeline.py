@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from .contract import problems
 from .diagnostics import Diagnostics
 from .ir import parse_file
 from .keys import keys_from_ir
@@ -27,8 +28,17 @@ class Result:
         return not self.diagnostics.errors
 
 
+IR_PROBLEMS_SHOWN = 5
+
+
 def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:
+    """`parsed` is the parser's output (`{ir, warnings, errors}`, schema/ir.schema.json)."""
     diag = Diagnostics()
+    mismatches = problems("ir", parsed)
+    if mismatches:  # the parser broke its contract: nothing downstream can be trusted
+        for line in mismatches[:IR_PROBLEMS_SHOWN]:
+            diag.error("ir", "ir.schema", line)
+        return Result("?", load_rig(DEFAULT_RIG, height), diag, [], None, [])
     for error in parsed.get("errors") or []:
         diag.error(f"line {error['line']}", "parse", error["message"])
     for warning in parsed.get("warnings") or []:

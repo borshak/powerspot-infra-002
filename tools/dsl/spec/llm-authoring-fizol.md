@@ -48,7 +48,8 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 ## 5. The loop
 
 1. Write the document.
-2. Run `fizol-build <file> --out <dir> --styles sheet --json`.
+2. Run `fizol-build <file> --out <dir> --styles sheet --json`. The report is described by
+   [`schema/report.schema.json`](../schema/report.schema.json): read `code` and `data`, not the message.
 3. Fix every error, then the warnings:
 
 | Code | Meaning | Usual fix |

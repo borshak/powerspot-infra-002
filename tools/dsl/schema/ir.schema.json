@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://powerspot.invalid/tools/dsl/schema/ir.schema.json",
+  "title": "Fizol parse result",
+  "description": "What the parser stage hands to the solver: `fizol ir <file>` prints it, `parse()` returns it (ADR-0009 D5). Angles are degrees, local to each bone's rest orientation (rig convention, see the rig registry). Vocabulary (bones, contacts, poses, props) comes from the registries, so names are checked by pattern here and by the registries in the parser. `ir` is null exactly when `errors` is not empty.",
+  "type": "object",
+  "required": ["ir", "warnings", "errors"],
+  "additionalProperties": false,
+  "properties": {
+    "ir": { "oneOf": [{ "$ref": "#/$defs/ir" }, { "type": "null" }] },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/warning" } },
+    "errors": { "type": "array", "items": { "$ref": "#/$defs/parseError" } }
+  },
+  "oneOf": [
+    { "properties": { "ir": { "type": "object" }, "errors": { "type": "array", "maxItems": 0 } } },
+    { "properties": { "ir": { "type": "null" }, "errors": { "type": "array", "minItems": 1 } } }
+  ],
+  "$defs": {
+    "name": {
+      "description": "A registry word: lower case, digits and dashes; a side suffix (`_left`, `_right`) where the registry has one.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(_[a-z0-9-]+)*$"
+    },
+    "ir": {
+      "type": "object",
+      "required": ["version", "kind", "name", "rig", "props", "repeat", "phases"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "description": "Fizol language version the IR was produced for (FIZOL_VERSION). The minor part changes with this schema.",
+          "type": "string",
+          "pattern": "^0\\.1\\.\\d+$"
+        },
+        "kind": { "$ref": "#/$defs/name" },
+        "name": { "type": "string", "minLength": 1 },
+        "rig": { "$ref": "#/$defs/name" },
+        "rigId": {
+          "description": "The registry id the rig name resolves to, e.g. `humanoid@1`.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*@\\d+$"
+        },
+        "avatar": { "$ref": "#/$defs/name" },
+        "startPose": { "$ref": "#/$defs/name" },
+        "startPoseBase": {
+          "description": "The start pose's own joint channels from the rig's pose library.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/jointTarget" }
+        },
+        "startContacts": {
+          "description": "The start pose's default floor contacts (ground-lock names).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "startPoseOverrides": {
+          "description": "Sparse, ROM-clamped channels layered over the start pose.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/jointTarget" }
+        },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/name" } },
+        "clip": { "type": "string", "minLength": 1 },
+        "repeat": { "type": "integer", "minimum": 1 },
+        "phases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } }
+      }
+    },
+    "phase": {
+      "description": "One step of the movement; its end is a key pose the solver checks.",
+      "type": "object",
+      "required": ["name", "durationSec", "easing", "targets", "groundLock", "reaches", "pins", "grips"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
+        "easing": { "enum": ["flow", "settle", "drive", "snap", "linear"] },
+        "targets": { "type": "array", "items": { "$ref": "#/$defs/jointTarget" } },
+        "groundLock": {
+          "description": "Floor contacts held this step: grouped (`feet`), per side (`foot_right`) or axial (`back`).",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "reaches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["effector", "target"],
+            "additionalProperties": false,
+            "properties": { "effector": { "$ref": "#/$defs/name" }, "target": { "$ref": "#/$defs/name" } }
+          }
+        },
+        "pins": { "type": "array", "items": { "$ref": "#/$defs/anchorContact" } },
+        "grips": { "type": "array", "items": { "$ref": "#/$defs/anchorContact" } },
+        "turnDeg": { "description": "Root facing at the end of the step, degrees about world Y, absolute.", "type": "number" },
+        "travel": {
+          "description": "Root ground position at the end of the step, metres from the start spot, absolute.",
+          "type": "object",
+          "required": ["x", "z"],
+          "additionalProperties": false,
+          "properties": { "x": { "type": "number" }, "z": { "type": "number" } }
+        },
+        "cue": { "description": "Display-only coaching text.", "type": "string" },
+        "balance": {
+          "description": "Balance handling for this step (ADR-0009 D4); omitted means `check`.",
+          "enum": ["off", "check", "auto", "dynamic"]
+        }
+      }
+    },
+    "jointTarget": {
+      "type": "object",
+      "required": ["boneId", "euler"],
+      "additionalProperties": false,
+      "properties": {
+        "boneId": { "$ref": "#/$defs/name" },
+        "euler": {
+          "type": "object",
+          "required": ["x", "y", "z"],
+          "additionalProperties": false,
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+        },
+        "axes": {
+          "description": "Channels this target writes; the others keep their carried value. Absent: all three.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["x", "y", "z"] }
+        }
+      }
+    },
+    "anchorContact": {
+      "type": "object",
+      "required": ["effector", "anchor"],
+      "additionalProperties": false,
+      "properties": { "effector": { "$ref": "#/$defs/name" }, "anchor": { "$ref": "#/$defs/name" } }
+    },
+    "warning": {
+      "description": "An angle outside the joint's range of motion, clamped.",
+      "type": "object",
+      "required": ["line", "phase", "joint", "action", "requested", "clamped", "limit"],
+      "additionalProperties": false,
+      "properties": {
+        "line": { "type": "integer", "minimum": 1 },
+        "phase": { "type": "string" },
+        "joint": { "type": "string" },
+        "action": { "type": "string" },
+        "requested": { "type": "number" },
+        "clamped": { "type": "number" },
+        "limit": {
+          "type": "object",
+          "required": ["min", "max"],
+          "additionalProperties": false,
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+        }
+      }
+    },
+    "parseError": {
+      "type": "object",
+      "required": ["line", "message"],
+      "additionalProperties": false,
+      "properties": { "line": { "type": "integer", "minimum": 0 }, "message": { "type": "string", "minLength": 1 } }
+    }
+  }
+}

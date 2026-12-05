@@ -16,6 +16,7 @@ from pathlib import Path
 
 import yaml
 
+from .contract import check
 from .pipeline import Result, solve_document
 from .render.common import Camera, camera_from
 from .render.sheet import render_sheet
@@ -75,8 +76,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", type=Path, help="render config: defaults and per-slug camera")
     ap.add_argument("--styles", default="stick-2d,svg-anim,sheet", help="renderers, or `media`: the format each motion ships as (render config `media`)")
     ap.add_argument("--fps", type=float, default=10.0)
-    ap.add_argument("--json", action="store_true", help="print diagnostics as JSON")
-    ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json")
+    ap.add_argument("--json", action="store_true", help="print the report as JSON (schema/report.schema.json)")
+    ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json (schema/frames.schema.json)")
     args = ap.parse_args(argv)
 
     config = yaml.safe_load(args.config.read_text()) if args.config else {}
@@ -100,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                 out = _media(result, cam, args.out, slug, motion_config) if style == "media" else RENDERERS[style](result, cam, args.out, slug)
                 written.append({"style": style, "file": str(out), "bytes": out.stat().st_size})
             if args.frames:
+                check("frames", result.frames)  # the contract with any renderer, ours or external
                 (args.out / f"{slug}.frames.json").write_text(json.dumps(result.frames))
         failed += not result.ok
         report.append({"slug": slug, "ok": result.ok, "diagnostics": result.diagnostics.as_json(), "files": written})
