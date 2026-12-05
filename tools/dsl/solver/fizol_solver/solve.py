@@ -401,7 +401,7 @@ def _planted(fk: Fk, surfaces: list[str]) -> np.ndarray:
     return xz - xz.mean(axis=0)
 
 
-WEIGHT_LEGS = [("hip", 0), ("hip", 2), ("knee", 0), ("ankle", 0), ("ankle", 2)]
+WEIGHT_LEGS = [("hip", 0), ("hip", 1), ("hip", 2), ("knee", 0), ("ankle", 0), ("ankle", 2)]
 WEIGHT_ANKLE = [("ankle", 0), ("ankle", 2)]
 WEIGHT_STIFF = 4.0  # the legs move as little as they can: the weight shifts, the figure does not fold
 WEIGHT_TOL = 0.02  # m: the centre of mass this far from the middle of the `weight:` contacts is a diagnostic

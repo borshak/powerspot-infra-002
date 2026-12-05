@@ -137,8 +137,8 @@ items:
   01a247fa-36c6-73c3-9f27-75ca76fb6096:
     kind: exercises
     slug: kickboxing-front-kick
-    revision: 3
-    hash: f65aaf9248bcb67e064e1f54765319a344dbea3a2a6c834875923ea10660ef4c
+    revision: 4
+    hash: f04f1ef03925e6c433a3260d8cde016df62595e835207e95789ce195825753a0
   01a247fa-3742-7755-a43d-3e44c01ed721:
     kind: exercises
     slug: muay-thai-knee-strike
@@ -172,8 +172,8 @@ items:
   01a24822-4957-7751-b060-144d811a29b8:
     kind: exercises
     slug: kickboxing-roundhouse-kick
-    revision: 1
-    hash: c52bd711921acbd540b28e7f2464eabc0fc77d9ae5e9665f8e714a3dedbf89fc
+    revision: 2
+    hash: 50cd7dbfe21b3fe87c46e2e4c5b5300e51bcb2b6b7ee2f5d813b6f985a6eb573
   01a24849-213b-764a-8c54-b480312d3dd2:
     kind: disciplines
     slug: general-fitness
@@ -247,8 +247,8 @@ items:
   01a24857-ecd1-745e-8e62-95debdfc22f2:
     kind: sessions
     slug: yoga-basics
-    revision: 2
-    hash: bdc56912d27b60334dfc77e7aefe28a24c7502cd4664340ece11194ee2817cd9
+    revision: 3
+    hash: d7f433670b6935991b19d5ef039a5bb4a7c27322012a9513f8c5ae151c4c541f
   01a24857-ed46-7037-80c9-2337276e812d:
     kind: courses
     slug: yoga-foundations
@@ -274,3 +274,8 @@ items:
     slug: general-fitness-glute-bridge
     revision: 1
     hash: 3247af9b3129519234627a5a7b8ef0ff7a6069379b3ea057dc4ad29a9bd1f397
+  01a2487f-8943-704a-aff3-59fe3b4cd3b9:
+    kind: exercises
+    slug: yoga-warrior-2
+    revision: 1
+    hash: bd884c68465850dbbd34d0130981b396b287752be1c534adc9b2ccf30c13ba45

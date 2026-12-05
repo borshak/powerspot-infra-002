@@ -49,3 +49,6 @@ motions:
     fps: 5
   general-fitness-forearm-plank:
     fps: 5
+  yoga-warrior-2:
+    camera: front
+    fps: 5

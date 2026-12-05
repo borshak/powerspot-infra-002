@@ -70,6 +70,10 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
   (`ground-lock: foot_left`, `weight: foot_left`), land it with `ground-lock: foot_left, toes_right`
   and `weight: foot_left, toes_right` (halfway between them); come back the same way. Example:
   `content/motions/general-fitness-reverse-lunge.fizol`.
+- **A wide stance** (warrior II): enter it with a side step; `weight:` on both feet turns the hips so
+  the feet lie flat. A knee that bends out over a turned-out foot needs the pelvis half-open towards
+  it (`pelvis: twist-left 40`) and the chest turned back (`spine: twist-right 30`): the hip alone
+  turns out only 45°. Example: `content/motions/yoga-warrior-2.fizol`.
 - **A pivot is `turn`**: on the support foot the body turns on the ball of that foot (`turn: 60`
   for a rear-leg roundhouse); `turn: 0` turns back.
 - **Order of a kick**: weight onto the lead leg (both feet, ~0.8 s) → the kick on one foot → the leg

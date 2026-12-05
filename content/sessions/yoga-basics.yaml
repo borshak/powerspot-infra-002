@@ -8,10 +8,10 @@ title:
   en-US: Yoga basics
   es-ES: 'Yoga: lo básico'
 summary:
-  uk-UA: Розминка, гора, стілець, дерево, собака мордою вниз, кобра, нахил сидячи й поза дитини.
-  ru-RU: Разминка, гора, стул, дерево, собака мордой вниз, кобра, наклон сидя и поза ребёнка.
-  en-US: A warm-up, mountain, chair, tree, downward dog, cobra, a seated forward bend and child's pose.
-  es-ES: Calentamiento, montaña, silla, árbol, perro boca abajo, cobra, flexión sentada y postura del niño.
+  uk-UA: Розминка, гора, стілець, дерево, воїн II, собака мордою вниз, кобра, нахил сидячи й поза дитини.
+  ru-RU: Разминка, гора, стул, дерево, воин II, собака мордой вниз, кобра, наклон сидя и поза ребёнка.
+  en-US: A warm-up, mountain, chair, tree, warrior II, downward dog, cobra, a seated forward bend and child's pose.
+  es-ES: Calentamiento, montaña, silla, árbol, guerrero II, perro boca abajo, cobra, flexión sentada y postura del niño.
 blocks:
 - phase: warmup
   exercise: neck-rolls
@@ -25,6 +25,8 @@ blocks:
   exercise: yoga-chair
 - phase: main
   exercise: yoga-tree
+- phase: main
+  exercise: yoga-warrior-2
 - phase: main
   exercise: yoga-downward-dog
 - phase: main

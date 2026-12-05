@@ -1,0 +1,84 @@
+id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
+slug: yoga-warrior-2
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Воїн II (вірабхадрасана II)
+  ru-RU: Воин II (вирабхадрасана II)
+  en-US: Warrior II (Virabhadrasana II)
+  es-ES: Guerrero II (Virabhadrasana II)
+summary:
+  uk-UA: Широка стійка, переднє коліно зігнуте над стопою, руки в сторони.
+  ru-RU: Широкая стойка, переднее колено согнуто над стопой, руки в стороны.
+  en-US: A wide stance, the front knee bent over the foot, arms out to the sides.
+  es-ES: Postura amplia, rodilla delantera flexionada sobre el pie, brazos a los lados.
+description:
+  uk-UA: |-
+    1. Зробіть широкий крок лівою ногою вбік, ліву стопу розверніть назовні.
+
+    2. На видиху зігніть ліве коліно над стопою, праву ногу тримайте прямою. Руки в сторони на рівні плечей, погляд над лівою рукою.
+
+    3. Утримуйте кілька спокійних вдихів і видихів.
+
+    4. Випряміть ногу, опустіть руки й поверніть стопу назад.
+
+    Потім на інший бік. Коліно не заходить усередину й не виходить за носок.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Сделайте широкий шаг левой ногой в сторону, левую стопу разверните наружу.
+
+    2. На выдохе согните левое колено над стопой, правую ногу держите прямой. Руки в стороны на уровне плеч, взгляд над левой рукой.
+
+    3. Удерживайте несколько спокойных вдохов и выдохов.
+
+    4. Выпрямите ногу, опустите руки и верните стопу обратно.
+
+    Затем на другую сторону. Колено не заваливается внутрь и не уходит за носок.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Take a wide step to the left with the left foot and turn it out.
+
+    2. On the exhale, bend the left knee over the foot and keep the right leg straight. Arms out at shoulder height, gaze over the left hand.
+
+    3. Hold for a few calm breaths.
+
+    4. Straighten the leg, lower the arms and step the foot back in.
+
+    Then the other side. The knee neither drops inwards nor goes past the toes.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Da un paso amplio a la izquierda y gira el pie izquierdo hacia fuera.
+
+    2. Al exhalar, flexiona la rodilla izquierda sobre el pie con la pierna derecha recta. Brazos a la altura de los hombros, mirada sobre la mano izquierda.
+
+    3. Mantén unas cuantas respiraciones tranquilas.
+
+    4. Estira la pierna, baja los brazos y recoge el pie.
+
+    Después al otro lado. La rodilla no cae hacia dentro ni pasa de la punta.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sides: each
+  sets: 1
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 10
+media:
+- file: yoga-warrior-2.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура кроком ставить ноги широко, згинає ліве коліно й розводить руки в сторони
+    ru-RU: Фигура шагом ставит ноги широко, сгибает левое колено и разводит руки в стороны
+    en-US: The figure steps wide, bends the left knee and opens the arms to the sides
+    es-ES: La figura abre las piernas con un paso, flexiona la rodilla izquierda y abre los brazos
+defaultPhase: main
