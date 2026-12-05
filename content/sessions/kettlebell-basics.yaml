@@ -8,10 +8,10 @@ title:
   en-US: Kettlebell basics
   es-ES: 'Pesa rusa: lo básico'
 summary:
-  uk-UA: Розминка і п'ять класичних вправ з гирею.
-  ru-RU: Разминка и пять классических упражнений с гирей.
-  en-US: A warm-up and five classic kettlebell lifts.
-  es-ES: Calentamiento y cinco ejercicios clásicos con pesa rusa.
+  uk-UA: Розминка і шість класичних вправ з гирею.
+  ru-RU: Разминка и шесть классических упражнений с гирей.
+  en-US: A warm-up and six classic kettlebell lifts.
+  es-ES: Calentamiento y seis ejercicios clásicos con pesa rusa.
 blocks:
 - phase: warmup
   exercise: neck-rolls
@@ -19,6 +19,8 @@ blocks:
   exercise: shoulder-circles
 - phase: warmup
   exercise: hip-circles
+- phase: main
+  exercise: kettlebell-swing
 - phase: main
   exercise: kettlebell-turkish-get-up
 - phase: main

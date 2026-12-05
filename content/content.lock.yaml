@@ -97,8 +97,8 @@ items:
   01a24756-0d41-7375-b222-afeb965f9721:
     kind: sessions
     slug: kettlebell-basics
-    revision: 1
-    hash: 44e225e16780cc14076c90f7c960412e6d83cb6d6cabd39c427423711de97c1e
+    revision: 2
+    hash: a63be683baa05b8e87741fe7ea12c7ed319cd515f5a2069b5921ee894462bd88
   01a24756-0db9-70b3-ae7e-bf0012afd02a:
     kind: courses
     slug: kettlebell-foundations
