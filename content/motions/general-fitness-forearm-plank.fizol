@@ -1,0 +1,33 @@
+fizol exercise "Forearm plank"
+  version 0.3
+  rig humanoid
+
+  # From all fours onto the forearms, then the legs go back onto the toes: a straight line from the
+  # heels to the head. The hold is the exercise; the dosage sets its length.
+
+  pose start = all-fours
+
+  step "Onto the forearms" 1.2s flow:
+    shoulders: flex 90
+    elbows: flex 90
+    wrists: extend 0
+    ground-lock: forearms, knees, shins
+
+  step "Legs back: a straight line" 1.2s flow:
+    hips: flex 0
+    knees: flex 0
+    ankles: plantarflex 0
+    ankles: dorsiflex 10
+    ground-lock: forearms, toes
+
+  step "Hold" 4s linear:
+    ground-lock: forearms, toes
+
+  step "Knees down" 1.2s settle:
+    hips: flex 90
+    knees: flex 90
+    ankles: dorsiflex 0
+    ankles: plantarflex 65
+    ground-lock: forearms, knees, shins
+
+  repeat 1

@@ -1,0 +1,75 @@
+id: 01a24849-22cb-76db-a88a-40300026d589
+slug: general-fitness-knee-push-up
+status: active
+discipline: general-fitness
+difficulty: 2
+title:
+  uk-UA: Віджимання з колін
+  ru-RU: Отжимания с колен
+  en-US: Knee push-up
+  es-ES: Flexiones con rodillas apoyadas
+summary:
+  uk-UA: Упор на долонях і колінах, тіло пряме від колін до голови; груди до підлоги й назад.
+  ru-RU: Упор на ладонях и коленях, тело прямое от колен до головы; грудь к полу и обратно.
+  en-US: Hands and knees on the floor, a straight line from the knees to the head; chest down and back up.
+  es-ES: Manos y rodillas en el suelo, cuerpo recto de rodillas a cabeza; pecho al suelo y arriba.
+description:
+  uk-UA: |-
+    1. Долоні під плечима, коліна на підлозі, гомілки підняті. Тіло — пряма лінія від колін до голови.
+
+    2. Зігніть лікті й опустіть груди до підлоги; лікті під кутом до тулуба, не в сторони.
+
+    3. Випряміть руки, тримаючи лінію тіла.
+
+    Таз не провисає й не стирчить угору. Коли 20 повторень легко — переходьте на віджимання з носків.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Ладони под плечами, колени на полу, голени подняты. Тело — прямая линия от колен до головы.
+
+    2. Согните локти и опустите грудь к полу; локти под углом к корпусу, не в стороны.
+
+    3. Выпрямите руки, сохраняя линию тела.
+
+    Таз не провисает и не торчит вверх. Когда 20 повторений легко — переходите на отжимания с носков.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Hands under the shoulders, knees on the floor, shins up. The body is a straight line from the knees to the head.
+
+    2. Bend the elbows and lower the chest towards the floor, elbows angled back, not flared out.
+
+    3. Straighten the arms, keeping the line.
+
+    The hips neither sag nor stick up. When 20 reps are easy, move on to full push-ups on the toes.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. Manos bajo los hombros, rodillas en el suelo, tibias arriba. El cuerpo, recto de las rodillas a la cabeza.
+
+    2. Flexiona los codos y baja el pecho hacia el suelo, codos hacia atrás, no abiertos.
+
+    3. Extiende los brazos manteniendo la línea.
+
+    La cadera ni se hunde ni sube. Cuando 20 repeticiones sean fáciles, pasa a flexiones completas.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 8
+  sets: 3
+  tempoSeconds: 3
+  restSeconds: 60
+  progression:
+    step: 2
+    min: 5
+    max: 20
+media:
+- file: general-fitness-knee-push-up.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура в упорі на долонях і колінах опускає груди до підлоги й піднімається
+    ru-RU: Фигура в упоре на ладонях и коленях опускает грудь к полу и поднимается
+    en-US: On hands and knees the figure lowers the chest to the floor and pushes back up
+    es-ES: Apoyada en manos y rodillas, la figura baja el pecho al suelo y vuelve a subir
+defaultPhase: main

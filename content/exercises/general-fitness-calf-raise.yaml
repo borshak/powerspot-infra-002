@@ -1,0 +1,75 @@
+id: 01a24849-234e-7730-92d7-60302c5d9504
+slug: general-fitness-calf-raise
+status: active
+discipline: general-fitness
+difficulty: 1
+title:
+  uk-UA: Підйоми на носки
+  ru-RU: Подъёмы на носки
+  en-US: Calf raise
+  es-ES: Elevación de talones
+summary:
+  uk-UA: Повільно на носки й так само повільно вниз.
+  ru-RU: Медленно на носки и так же медленно вниз.
+  en-US: Slowly up onto the toes and just as slowly down.
+  es-ES: Sube despacio a las puntas y baja igual de despacio.
+description:
+  uk-UA: |-
+    1. Станьте прямо, стопи на ширині таза.
+
+    2. Підніміться на подушечки стоп якомога вище й затримайтеся на мить.
+
+    3. Повільно опустіть п'яти.
+
+    Для рівноваги можна триматися за стіну.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Встаньте прямо, стопы на ширине таза.
+
+    2. Поднимитесь на подушечки стоп как можно выше и задержитесь на мгновение.
+
+    3. Медленно опустите пятки.
+
+    Для равновесия можно держаться за стену.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Stand tall, feet hip-width apart.
+
+    2. Rise onto the balls of the feet as high as you can and pause.
+
+    3. Lower the heels slowly.
+
+    Hold a wall for balance if you need to.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. De pie, pies a la anchura de la cadera.
+
+    2. Sube sobre la planta del antepié tan alto como puedas y detente un instante.
+
+    3. Baja los talones despacio.
+
+    Puedes apoyarte en una pared para equilibrarte.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 15
+  sets: 2
+  tempoSeconds: 3
+  restSeconds: 30
+  progression:
+    step: 5
+    min: 10
+    max: 30
+media:
+- file: general-fitness-calf-raise.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура піднімається на носки й опускається
+    ru-RU: Фигура поднимается на носки и опускается
+    en-US: The figure rises onto the toes and lowers
+    es-ES: La figura sube a las puntas y baja
+defaultPhase: main

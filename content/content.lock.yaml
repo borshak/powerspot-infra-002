@@ -174,3 +174,43 @@ items:
     slug: kickboxing-roundhouse-kick
     revision: 1
     hash: c52bd711921acbd540b28e7f2464eabc0fc77d9ae5e9665f8e714a3dedbf89fc
+  01a24849-213b-764a-8c54-b480312d3dd2:
+    kind: disciplines
+    slug: general-fitness
+    revision: 1
+    hash: 81559d1abc25d679f6f67e632fe922f9ec4baac7462adadd5fca1f92f3454753
+  01a24849-21bd-77c2-99f8-62e4cd0c4f0d:
+    kind: exercises
+    slug: general-fitness-high-knee-march
+    revision: 1
+    hash: f3629c3ab905ee6f1f9c8db1ad99ae0d9765ec5649a8e0723744f306870e4bb5
+  01a24849-2245-74ff-84c3-bb32aa0a9da2:
+    kind: exercises
+    slug: general-fitness-squat
+    revision: 1
+    hash: 6a7200bebff082427d0234e05be851640dd3626463f753ccdb988fd738dea2bd
+  01a24849-22cb-76db-a88a-40300026d589:
+    kind: exercises
+    slug: general-fitness-knee-push-up
+    revision: 1
+    hash: f6374d0299693dad0c984c5be15b89b0baf1e88c431fdc66782af5da7094147d
+  01a24849-234e-7730-92d7-60302c5d9504:
+    kind: exercises
+    slug: general-fitness-calf-raise
+    revision: 1
+    hash: 22f8401fcec278164eb8799a67d205ba08178d778965bf8c79cf2be8916d3033
+  01a24849-23d4-7312-84f0-eb39f20f0a3a:
+    kind: exercises
+    slug: general-fitness-forearm-plank
+    revision: 1
+    hash: 45964ec3333e790d8c0387cc9c8c31ef694f5257ee02d8d7ddae74915e874ecf
+  01a24849-2451-7572-b795-6cdf705af816:
+    kind: sessions
+    slug: general-fitness-basics
+    revision: 1
+    hash: fdca16905f64a332a526240ceeb0e7b5877467db115fb8baea1a43a59aa20584
+  01a24849-24d4-70e4-9f4b-eb31f8763528:
+    kind: courses
+    slug: general-fitness-foundations
+    revision: 1
+    hash: baa4f4ce37c4156065ccfd460518bafbe6f2db69e77f9de96986c5329ffcc2d6

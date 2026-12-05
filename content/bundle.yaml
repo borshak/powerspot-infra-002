@@ -9,3 +9,10 @@ locales:
 - en-US
 - es-ES
 dependsOn: []
+order:
+  disciplines:
+  - general-fitness
+  sessions:
+  - general-fitness-basics
+  courses:
+  - general-fitness-foundations
