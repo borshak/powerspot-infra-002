@@ -52,6 +52,23 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Ankle, frontal plane | `ankles: invert|evert <deg>` — keeps the feet flat while the legs sway sideways |
 | Wider ranges | ankle dorsiflexion 35°, plantarflexion 70°, wrist extension 85° |
 | Start poses on the floor | `supine` (back, buttocks, legs), `seated` (buttocks, legs) |
+| Start contacts (0.2.1) | `ground-lock:` inside `pose start = ...:` — the start pose's own contacts; without it, the rig pose's |
+
+## 4b. Standing on one leg (kicks, knees)
+
+- **Move the weight first.** The support foot is ~9 cm to the side of the centre of mass. Before the
+  other foot leaves the floor, sway the pelvis over the support foot in a step on both feet:
+  `hip_left: adduct 6`, `ankle_left: evert 6`, `hip_right: abduct 6`, `ankle_right: invert 6`, both
+  feet flat, `balance: dynamic`, about 0.6 s. Then lift the leg with `ground-lock: foot_left`.
+- **Put the foot down before the weight comes back**: a "foot down" step on both feet with the sway
+  kept, then a step that takes the sway away. On one foot the body cannot decelerate sideways.
+- **Square stance for single-leg work.** From a long fighting stance the rear leg cannot reach back
+  far enough once the weight is over the front foot (hip extension stops at 20°); turning the pelvis
+  and pivoting the support foot is a seam of the rig.
+- **A flat rear foot in a split stance**: the shank angle sets the ankle. Front leg `hip flex 25`,
+  `knee flex 25`, ankle 0; rear leg `hip extend 15`, `knee flex 5`, `ankle dorsiflex 20`. With a
+  mismatch the solver tilts the body to lay both soles flat, and the balance check fails.
+- `balance: auto` on several contacts may rearrange the legs: prefer consistent angles and `check`.
 
 ## 4a. Props in the hands
 

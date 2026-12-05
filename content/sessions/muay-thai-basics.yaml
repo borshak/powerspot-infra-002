@@ -1,0 +1,31 @@
+id: 01a247fa-38b3-733a-92f4-a893cc5c70a2
+slug: muay-thai-basics
+status: active
+kind: full
+title:
+  uk-UA: 'Тайський бокс: лікті й коліна'
+  ru-RU: 'Тайский бокс: локти и колени'
+  en-US: 'Muay Thai: elbows and knees'
+  es-ES: 'Muay thai: codos y rodillas'
+summary:
+  uk-UA: Розминка, двійка, удари ліктем і коліном, прямий удар ногою.
+  ru-RU: Разминка, двойка, удары локтем и коленом, прямой удар ногой.
+  en-US: A warm-up, the one-two, elbows, knees and a front kick.
+  es-ES: Calentamiento, uno-dos, codos, rodillas y patada frontal.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: hip-circles
+- phase: main
+  exercise: boxing-jab-cross
+- phase: main
+  exercise: muay-thai-horizontal-elbow
+- phase: main
+  exercise: muay-thai-knee-strike
+- phase: main
+  exercise: kickboxing-front-kick
+- phase: cooldown
+  exercise: forward-fold

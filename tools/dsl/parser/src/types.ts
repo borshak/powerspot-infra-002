@@ -20,7 +20,7 @@ export const POSECODE_VERSION = "0.4";
  * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
  * follows the minor part of this constant.
  */
-export const FIZOL_VERSION = "0.2.0";
+export const FIZOL_VERSION = "0.2.1";
 
 export type Axis = "x" | "y" | "z";
 
@@ -150,7 +150,7 @@ export interface FizolIR {
   startPose?: string;
   /** Fizol: the start pose's own joint channels from the rig's pose library, resolved like phase targets. */
   startPoseBase?: JointTarget[];
-  /** Fizol: the start pose's default floor contacts (ground-lock names) from the rig's pose library. */
+  /** Fizol: the start pose's floor contacts (ground-lock names): its own `ground-lock`, else the rig pose library's. */
   startContacts?: string[];
   /** Sparse, ROM-clamped joint channels layered over the built-in start pose. */
   startPoseOverrides?: JointTarget[];

@@ -1,0 +1,74 @@
+id: 01a247fa-3556-721d-9922-0b635921887b
+slug: boxing-jab-cross
+status: active
+discipline: martial-arts
+difficulty: 1
+title:
+  uk-UA: Джеб і прямий (двійка)
+  ru-RU: Джеб и прямой (двойка)
+  en-US: Jab and cross (one-two)
+  es-ES: Jab y directo (uno-dos)
+summary:
+  uk-UA: Швидкий прямий передньою рукою, потім прямий задньою з поворотом корпусу.
+  ru-RU: Быстрый прямой передней рукой, затем прямой задней с поворотом корпуса.
+  en-US: A quick straight punch with the lead hand, then the rear hand with a turn of the trunk.
+  es-ES: Un golpe recto rápido con la mano adelantada y luego con la atrasada girando el tronco.
+description:
+  uk-UA: |-
+    1. Бойова стійка: ліва нога попереду, стопи на ширині плечей по діагоналі, коліна м'які, кулаки біля підборіддя, лікті притиснуті.
+
+    2. Джеб: викиньте ліву руку прямо вперед, кулак повертається долонею вниз, плече прикриває підборіддя. Одразу поверніть руку до обличчя.
+
+    3. Прямий: права рука йде вперед, корпус повертається вліво, права п'ята може піднятися. Поверніть руку в захист.
+
+    Видих на кожному ударі. Шульга — усе дзеркально: права нога попереду.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Боевая стойка: левая нога впереди, стопы на ширине плеч по диагонали, колени мягкие, кулаки у подбородка, локти прижаты.
+
+    2. Джеб: выбросьте левую руку прямо вперёд, кулак поворачивается ладонью вниз, плечо прикрывает подбородок. Сразу верните руку к лицу.
+
+    3. Прямой: правая рука идёт вперёд, корпус поворачивается влево, правая пятка может приподняться. Верните руку в защиту.
+
+    Выдох на каждом ударе. Левша — всё зеркально: правая нога впереди.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Fighting stance: left foot forward, feet shoulder-width apart on a diagonal, knees soft, fists at the chin, elbows in.
+
+    2. Jab: shoot the left hand straight out, palm turning down, the shoulder covering the chin. Bring it straight back to the face.
+
+    3. Cross: the right hand goes out as the trunk turns left; the right heel may lift. Bring the hand back to guard.
+
+    Breathe out on every punch. Left-handed: everything mirrored, right foot forward.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. Guardia: pie izquierdo delante, pies a la anchura de los hombros en diagonal, rodillas flexionadas, puños en la barbilla, codos pegados.
+
+    2. Jab: lanza la mano izquierda recta, el puño gira con la palma hacia abajo y el hombro protege la barbilla. Devuélvela enseguida a la cara.
+
+    3. Directo: la mano derecha sale mientras el tronco gira a la izquierda; el talón derecho puede levantarse. Vuelve a la guardia.
+
+    Exhala en cada golpe. Si eres zurdo, todo en espejo: pie derecho delante.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 60
+  sets: 3
+  restSeconds: 30
+  progression:
+    step: 15
+    min: 30
+    max: 180
+media:
+- file: boxing-jab-cross.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура в бойовій стійці по черзі б'є прямими лівою і правою рукою
+    ru-RU: Фигура в боевой стойке по очереди бьёт прямыми левой и правой рукой
+    en-US: In a fighting stance the figure throws a left and then a right straight punch
+    es-ES: En guardia, la figura lanza un recto de izquierda y luego uno de derecha
+defaultPhase: main

@@ -1,0 +1,67 @@
+fizol exercise "Front kick"
+  rig humanoid
+
+  # From a square stance (feet hip-width): the weight first moves over the left foot (the pelvis
+  # sways sideways, both feet stay flat), only then the right leg leaves the floor, and it is put
+  # down before the weight comes back. A kick from the fighting stance needs the pelvis to turn and
+  # the support foot to pivot: a seam of the rig.
+
+  pose start = standing:
+    knees: flex 15
+    ankles: dorsiflex 15
+    pelvis: hinge 5
+    shoulders: flex 35
+    shoulders: adduct 10
+    elbows: flex 125
+
+  step "Weight onto the left leg" 0.6s flow:
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  step "Chamber: knee up" 0.4s flow:
+    hip_right: abduct 0
+    ankle_right: invert 0
+    hip_right: flex 85
+    knee_right: flex 100
+    ankle_right: dorsiflex 0
+    ankle_right: plantarflex 20
+    ground-lock: foot_left
+    balance: dynamic
+
+  step "Kick: push the foot forward" 0.25s snap:
+    knee_right: flex 10
+    ankle_right: plantarflex 0
+    ankle_right: dorsiflex 15
+    ground-lock: foot_left
+    balance: dynamic
+
+  step "Recoil" 0.35s flow:
+    knee_right: flex 100
+    ankle_right: dorsiflex 0
+    ankle_right: plantarflex 20
+    ground-lock: foot_left
+    balance: dynamic
+
+  step "Foot down" 0.4s settle:
+    hip_right: flex 0
+    knee_right: flex 15
+    ankle_right: plantarflex 0
+    ankle_right: dorsiflex 15
+    hip_right: abduct 6
+    ankle_right: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  step "Weight back to centre" 0.6s flow:
+    hip_left: adduct 0
+    ankle_left: evert 0
+    hip_right: abduct 0
+    ankle_right: invert 0
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 5

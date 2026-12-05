@@ -114,3 +114,58 @@ items:
     slug: kettlebell
     revision: 1
     hash: 8725549b94194691af627eb8750eac46190c8cf7e1ce5decd881393c110f2488
+  01a247fa-34d9-7295-b423-aa52b2608b16:
+    kind: disciplines
+    slug: martial-arts
+    revision: 1
+    hash: 8982378ae7f6f4a6d0a14d98fea065997942a6fa4ea47d50d7b4da4546fe2447
+  01a247fa-3556-721d-9922-0b635921887b:
+    kind: exercises
+    slug: boxing-jab-cross
+    revision: 2
+    hash: ce593fda502e84445d713f32fc835e03bec81d6406b8595bc46722de9614ade1
+  01a247fa-35d1-71a3-86df-3b2bf8baa129:
+    kind: exercises
+    slug: boxing-lead-hook
+    revision: 2
+    hash: 792b9ce5945858dba97a2d66bbc70a8355466d56247c47cf27fc8df90c956468
+  01a247fa-364a-735f-bb7c-0a36bc00abae:
+    kind: exercises
+    slug: boxing-rear-uppercut
+    revision: 2
+    hash: f5d013752e47de433199257d10677083c5019cc0532875297187eca58b822813
+  01a247fa-36c6-73c3-9f27-75ca76fb6096:
+    kind: exercises
+    slug: kickboxing-front-kick
+    revision: 2
+    hash: 26a68f2eb35a38da83dbdfa3fea57502f51c66a6caf34e881f8d109e3a04e1ff
+  01a247fa-3742-7755-a43d-3e44c01ed721:
+    kind: exercises
+    slug: muay-thai-knee-strike
+    revision: 2
+    hash: d24762c9e62089c3cda9eb7a21abc85928d655eb6cb0f12a78468d98532ecf77
+  01a247fa-37c0-7662-b8db-d84ea00508a7:
+    kind: exercises
+    slug: muay-thai-horizontal-elbow
+    revision: 2
+    hash: 3d1579c04bc9eda2a1cdeaac98c676a44d017ade417d7f3a991e79c3c301551c
+  01a247fa-383a-7062-a35b-91bc74826727:
+    kind: sessions
+    slug: kickboxing-basics
+    revision: 1
+    hash: 07d49a63e0a759f7117aa5a829bbdfe21673aab9c3ea069dd0134bad103477a1
+  01a247fa-38b3-733a-92f4-a893cc5c70a2:
+    kind: sessions
+    slug: muay-thai-basics
+    revision: 1
+    hash: 6efb836108b5e91a10b87668e86a4afa43ec6eb8f8b6712d95092b8bbf7893d6
+  01a247fa-392d-74b9-967e-caeea49ce3be:
+    kind: courses
+    slug: kickboxing-foundations
+    revision: 1
+    hash: f7aba505432d8eeaa5794380c07a1e50dbf7f192f68663299362c54e2edcceff
+  01a247fa-39a7-7072-b185-2a1f49cecd63:
+    kind: courses
+    slug: muay-thai-foundations
+    revision: 1
+    hash: eabf9198da0c69d45a73d373527ba42ba9b86f539cf0373a98f9de95a0916e4f

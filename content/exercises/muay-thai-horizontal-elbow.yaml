@@ -1,0 +1,91 @@
+id: 01a247fa-37c0-7662-b8db-d84ea00508a7
+slug: muay-thai-horizontal-elbow
+status: active
+discipline: martial-arts
+difficulty: 2
+title:
+  uk-UA: Горизонтальний удар ліктем
+  ru-RU: Горизонтальный удар локтем
+  en-US: Horizontal elbow
+  es-ES: Codazo horizontal
+summary:
+  uk-UA: Короткий удар правим ліктем по дузі перед обличчям за рахунок повороту корпусу.
+  ru-RU: Короткий удар правым локтем по дуге перед лицом за счёт поворота корпуса.
+  en-US: A short strike with the right elbow in an arc in front of the face, driven by the turn of the trunk.
+  es-ES: Un golpe corto con el codo derecho en arco por delante de la cara, impulsado por el giro del tronco.
+description:
+  uk-UA: |-
+    1. Бойова стійка: ліва нога попереду, стопи на ширині плечей по діагоналі, коліна м'які, кулаки біля підборіддя, лікті притиснуті.
+
+    2. Підніміть правий лікоть до рівня плеча, рука сильно зігнута, кулак біля вуха.
+
+    3. Поверніть корпус уліво: лікоть іде дугою перед обличчям, передпліччя паралельне підлозі. Ліва рука захищає обличчя.
+
+    4. Поверніть руку в захист.
+
+    Лікоть б'є з дуже близької відстані: удар короткий, без замаху.
+
+    Потім у лівобічній стійці — іншою рукою.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Боевая стойка: левая нога впереди, стопы на ширине плеч по диагонали, колени мягкие, кулаки у подбородка, локти прижаты.
+
+    2. Поднимите правый локоть до уровня плеча, рука сильно согнута, кулак у уха.
+
+    3. Поверните корпус влево: локоть идёт по дуге перед лицом, предплечье параллельно полу. Левая рука защищает лицо.
+
+    4. Верните руку в защиту.
+
+    Локоть бьёт с очень близкой дистанции: удар короткий, без замаха.
+
+    Затем в левосторонней стойке — другой рукой.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Fighting stance: left foot forward, feet shoulder-width apart on a diagonal, knees soft, fists at the chin, elbows in.
+
+    2. Raise the right elbow to shoulder height, arm tightly bent, fist by the ear.
+
+    3. Turn the trunk left: the elbow travels in an arc in front of the face, forearm level with the floor. The left hand guards the face.
+
+    4. Bring the hand back to guard.
+
+    The elbow works at very close range: keep it short, no wind-up.
+
+    Then in the southpaw stance with the other hand.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. Guardia: pie izquierdo delante, pies a la anchura de los hombros en diagonal, rodillas flexionadas, puños en la barbilla, codos pegados.
+
+    2. Sube el codo derecho a la altura del hombro, el brazo muy flexionado, el puño junto a la oreja.
+
+    3. Gira el tronco a la izquierda: el codo describe un arco por delante de la cara, el antebrazo paralelo al suelo. La mano izquierda protege la cara.
+
+    4. Vuelve a la guardia.
+
+    El codo trabaja muy cerca: golpe corto, sin tomar impulso.
+
+    Después en guardia zurda, con la otra mano.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 30
+  sides: each
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 10
+    min: 20
+    max: 90
+media:
+- file: muay-thai-horizontal-elbow.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура в бойовій стійці б'є правим ліктем по дузі перед обличчям
+    ru-RU: Фигура в боевой стойке бьёт правым локтем по дуге перед лицом
+    en-US: In a fighting stance the figure strikes with the right elbow in an arc in front of the face
+    es-ES: En guardia, la figura golpea con el codo derecho en arco por delante de la cara
+defaultPhase: main

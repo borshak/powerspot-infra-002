@@ -21,3 +21,12 @@ motions:
   kettlebell-turkish-get-up:
     camera: oblique
     fps: 5
+  # punches and elbows turn the trunk: three-quarter view shows it, a profile hides it
+  boxing-jab-cross:
+    camera: oblique
+  boxing-lead-hook:
+    camera: oblique
+  boxing-rear-uppercut:
+    camera: oblique
+  muay-thai-horizontal-elbow:
+    camera: oblique

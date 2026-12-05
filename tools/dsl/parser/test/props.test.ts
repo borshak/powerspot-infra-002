@@ -17,7 +17,7 @@ describe("props from the registry", () => {
       doc("  prop kb = kettlebell 24kg\n  prop light = kettlebell@1\n", '  step "Stand" 1s flow:\n    ground-lock: feet\n'),
     );
     expect(errors).toEqual([]);
-    expect(ir!.version).toBe("0.2.0");
+    expect(ir!.version).toBe("0.2.1");
     expect(ir!.propInstances).toEqual([
       { name: "kb", prop: "kettlebell@1", massKg: 24 },
       { name: "light", prop: "kettlebell@1", massKg: 16 },

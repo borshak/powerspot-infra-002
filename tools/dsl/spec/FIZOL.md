@@ -90,4 +90,5 @@
 | 0.1.0 | 2026-12-05 | Форк Posecode 0.4 / парсера 0.6.0; заголовок `fizol`, файлы `.fizol`; реестр рига `humanoid@1`; `balance`; лопатки; `invert`/`evert`; опоры `knees`/`shins`; позы `kneeling`/`all-fours`; `fizol ir` |
 | 0.1.0 | 2026-12-05 | IR несёт версию Fizol (`version`), а не Posecode; контракт IR — `schema/ir.schema.json`. Язык не менялся |
 | 0.2.0 | 2026-12-05 | Этап 1, гири: реестр предметов, `prop <имя> = <тип> <масса>kg`, `carry`, `release`, `lockout`, `reach: <предмет> floor`; масса тела в риге; опоры `toes` (с `spread`), `heels`, `legs`, `buttocks`, позы `supine` и `seated`; `balance: dynamic` — ZMP (L2) и наклон против гири; кадры 0.2 несут предметы (`props`) |
+| 0.2.1 | 2026-12-05 | `ground-lock` в стартовой позе: свои опоры старта (боевая стойка, носок задней ноги); без него — опоры позы рига. IR не менялся (`startContacts`) |
 | 0.2.0 | 2026-12-05 | Хват двумя руками (`carry: hands kb hang`, `held: "hands"` в кадрах); объёмы ног в риге и проверки `prop.body`, `prop.overlap`; `prop.hands-apart`. Синтаксис не менялся |

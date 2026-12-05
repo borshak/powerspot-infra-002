@@ -115,6 +115,8 @@ export interface AstDoc {
   propInstances: AstPropInstance[];
   /** Fizol: props already held in the start pose (`carry:` in the `pose start` block). */
   startCarries: AstCarry[];
+  /** Fizol: the start pose's floor contacts (`ground-lock:` in the `pose start` block); absent = the pose's own. */
+  startGroundLock?: string[];
   /** Optional mocap clip name (`clip "<name>"`), resolved to an asset by hosts. */
   clip?: string;
   repeat: number;
@@ -430,8 +432,52 @@ export function parseToAst(source: string): ParseAstResult {
   return { ast: doc, errors };
 }
 
+/** `ground-lock: <effectors>`: in a step, and (Fizol) in the start pose for its own contacts. */
+function parseGroundLock(ln: Line): { effectors?: string[]; error?: ParseError } {
+  const t = ln.tokens;
+  if (t[1]?.type !== "colon") {
+    return { error: { line: ln.line, message: "expected `ground-lock: <contacts>`" } };
+  }
+  if (t.slice(2).some((tok) => tok.type !== "word" && tok.type !== "comma")) {
+    return { error: { line: ln.line, message: "expected `ground-lock: <effectors>`" } };
+  }
+  const words = t.slice(2).filter((tok) => tok.type === "word").map((tok) => tok.value);
+  const effectors: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const value = words[i]!;
+    if (value === "and") continue;
+    const next = words[i + 1];
+    if (value === "left" || value === "right") {
+      const base = next === "hand" ? "hand" : next === "foot" ? "foot" :
+        next === "forearm" || next === "elbow" ? "elbow" :
+        next === "knee" ? "knee" : next === "shin" ? "shin" : null;
+      if (base) {
+        effectors.push(`${base}_${value}`);
+        i++;
+        continue;
+      }
+      return { error: { line: ln.line, message: `unknown ground-lock effector: "${value}${next ? ` ${next}` : ""}"` } };
+    }
+    if (!GROUND_LOCK_EFFECTORS.has(value)) {
+      return { error: { line: ln.line, message: `unknown ground-lock effector: "${value}"` } };
+    }
+    effectors.push(value);
+  }
+  if (effectors.length === 0) {
+    return { error: { line: ln.line, message: "`ground-lock` requires at least one contact" } };
+  }
+  return { effectors };
+}
+
 function parseStartPoseOverride(ln: Line, doc: AstDoc): ParseError | null {
   // Fizol: what the hands hold at the start is state, not motion, so it may sit in the start pose.
+  // Fizol: so are the start pose's contacts (a fighting stance stands on the ball of the rear foot).
+  if (word(ln.tokens[0]) === "ground-lock") {
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return parsed.error;
+    doc.startGroundLock = parsed.effectors!;
+    return null;
+  }
   if (word(ln.tokens[0]) === "carry") {
     const parsed = parseCarry(ln);
     if (parsed.error) return parsed.error;
@@ -486,38 +532,9 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
 
   if (head === "ground-lock") {
     if (!current) return { line: ln.line, message: "`ground-lock` outside of a step" };
-    if (t[1]?.type !== "colon") {
-      return { line: ln.line, message: "expected `ground-lock: <contacts>`" };
-    }
-    if (t.slice(2).some((tok) => tok.type !== "word" && tok.type !== "comma")) {
-      return { line: ln.line, message: "expected `ground-lock: <effectors>`" };
-    }
-    const words = t.slice(2).filter((tok) => tok.type === "word").map((tok) => tok.value);
-    const effectors: string[] = [];
-    for (let i = 0; i < words.length; i++) {
-      const value = words[i]!;
-      if (value === "and") continue;
-      const next = words[i + 1];
-      if (value === "left" || value === "right") {
-        const base = next === "hand" ? "hand" : next === "foot" ? "foot" :
-          next === "forearm" || next === "elbow" ? "elbow" :
-          next === "knee" ? "knee" : next === "shin" ? "shin" : null;
-        if (base) {
-          effectors.push(`${base}_${value}`);
-          i++;
-          continue;
-        }
-        return { line: ln.line, message: `unknown ground-lock effector: "${value}${next ? ` ${next}` : ""}"` };
-      }
-      if (!GROUND_LOCK_EFFECTORS.has(value)) {
-        return { line: ln.line, message: `unknown ground-lock effector: "${value}"` };
-      }
-      effectors.push(value);
-    }
-    if (effectors.length === 0) {
-      return { line: ln.line, message: "`ground-lock` requires at least one contact" };
-    }
-    current.groundLock = effectors;
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return parsed.error;
+    current.groundLock = parsed.effectors!;
     current.groundLockLine = ln.line;
     return null;
   }

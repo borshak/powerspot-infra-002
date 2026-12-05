@@ -138,7 +138,11 @@ export function resolve(ast: AstDoc): ResolveResult {
     ...(ast.avatar ? { avatar: ast.avatar } : {}),
     ...(ast.startPose ? { startPose: ast.startPose } : {}),
     ...(basePhase.targets.length > 0 ? { startPoseBase: basePhase.targets } : {}),
-    ...(basePose ? { startContacts: [...basePose.contacts] } : {}),
+    ...(ast.startGroundLock
+      ? { startContacts: [...ast.startGroundLock] }
+      : basePose
+        ? { startContacts: [...basePose.contacts] }
+        : {}),
     ...(startOverridePhase.targets.length > 0
       ? { startPoseOverrides: startOverridePhase.targets }
       : {}),

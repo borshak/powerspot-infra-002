@@ -1,0 +1,75 @@
+id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
+slug: boxing-lead-hook
+status: active
+discipline: martial-arts
+difficulty: 2
+title:
+  uk-UA: Бічний передньою рукою (хук)
+  ru-RU: Боковой передней рукой (хук)
+  en-US: Lead hook
+  es-ES: Gancho con la mano adelantada
+summary:
+  uk-UA: 'Короткий бічний удар лівою: лікоть зігнутий під прямим кутом, б''є поворот корпусу.'
+  ru-RU: 'Короткий боковой удар левой: локоть согнут под прямым углом, бьёт поворот корпуса.'
+  en-US: 'A short side punch with the left: elbow bent at a right angle, the turn of the trunk does the work.'
+  es-ES: 'Un golpe lateral corto con la izquierda: codo en ángulo recto, el giro del tronco hace el trabajo.'
+description:
+  uk-UA: |-
+    1. Бойова стійка: ліва нога попереду, стопи на ширині плечей по діагоналі, коліна м'які, кулаки біля підборіддя, лікті притиснуті.
+
+    2. Поверніть корпус і передню стопу вправо. Лівий лікоть піднімається до рівня плеча, рука зігнута під прямим кутом, кулак іде дугою на рівні підборіддя.
+
+    3. Права рука лишається біля обличчя. Поверніть ліву руку в захист.
+
+    Потім у лівобічній стійці — іншою рукою.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Боевая стойка: левая нога впереди, стопы на ширине плеч по диагонали, колени мягкие, кулаки у подбородка, локти прижаты.
+
+    2. Поверните корпус и переднюю стопу вправо. Левый локоть поднимается до уровня плеча, рука согнута под прямым углом, кулак идёт по дуге на уровне подбородка.
+
+    3. Правая рука остаётся у лица. Верните левую руку в защиту.
+
+    Затем в левосторонней стойке — другой рукой.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Fighting stance: left foot forward, feet shoulder-width apart on a diagonal, knees soft, fists at the chin, elbows in.
+
+    2. Turn the trunk and the lead foot to the right. The left elbow rises to shoulder height, the arm bent at a right angle, the fist travelling in an arc at chin height.
+
+    3. The right hand stays at the face. Bring the left back to guard.
+
+    Then in the southpaw stance with the other hand.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. Guardia: pie izquierdo delante, pies a la anchura de los hombros en diagonal, rodillas flexionadas, puños en la barbilla, codos pegados.
+
+    2. Gira el tronco y el pie adelantado a la derecha. El codo izquierdo sube a la altura del hombro, el brazo en ángulo recto y el puño describe un arco a la altura de la barbilla.
+
+    3. La mano derecha se queda en la cara. Devuelve la izquierda a la guardia.
+
+    Después en guardia zurda, con la otra mano.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 30
+  sides: each
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 10
+    min: 20
+    max: 90
+media:
+- file: boxing-lead-hook.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура в бойовій стійці б'є бічним лівою рукою з поворотом корпусу
+    ru-RU: Фигура в боевой стойке бьёт боковой левой рукой с поворотом корпуса
+    en-US: In a fighting stance the figure throws a left hook, turning the trunk
+    es-ES: En guardia, la figura lanza un gancho de izquierda girando el tronco
+defaultPhase: main

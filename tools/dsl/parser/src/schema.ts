@@ -108,6 +108,7 @@ const docSchema = z.object({
     z.object({ name: z.string().min(1), type: z.string().min(1), massKg: z.number().nullable(), line: z.number() }),
   ),
   startCarries: z.array(carrySchema),
+  startGroundLock: z.array(z.string().min(1)).min(1).optional(),
   repeat: z.number().int().positive(),
   steps: z.array(stepSchema).min(1, "a document requires at least one step"),
 });
