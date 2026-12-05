@@ -3,6 +3,8 @@ slug: kettlebell-swing
 status: active
 discipline: kettlebells
 difficulty: 2
+equipment:
+- kettlebell
 title:
   uk-UA: Мах гирею двома руками
   ru-RU: Мах гирей двумя руками

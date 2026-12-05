@@ -164,3 +164,29 @@ def test_contract_example_bundle_satisfies_the_schema():
     schema = json.loads((REPO / "contracts/content/content.schema.json").read_text(encoding="utf-8"))
     example = json.loads((REPO / "contracts/content/examples/minimal-bundle.json").read_text(encoding="utf-8"))
     assert [e.message for e in Draft202012Validator(schema).iter_errors(example)] == []
+
+
+def test_equipment_is_referenced_by_slug_and_published_only_when_there_is_some(content_dir, tmp_path):
+    ex = next(p for p in (content_dir / "exercises").glob("*.yaml") if "equipment:" in p.read_text(encoding="utf-8"))
+    edit(ex, "equipment:\n- ", "equipment:\n- no-such-")
+    assert any("unknown equipment" in str(p) for p in pipeline.validate(load(content_dir)))
+    edit(ex, "equipment:\n- no-such-", "equipment:\n- ")
+
+    pipeline.lock(load(content_dir))
+    assert pipeline.build(load(content_dir), tmp_path / "with", drafts=True, version="2026-01-01.1") == []
+    bundle = json.loads((tmp_path / "with/bundle.json").read_text(encoding="utf-8"))
+    ids = {e["id"] for e in bundle["equipment"]}
+    assert ids and all(set(e.get("equipment", [])) <= ids for e in bundle["exercises"])
+
+    # a publisher without equipment: the optional array is absent, the bundle still satisfies the schema
+    shutil.rmtree(content_dir / "equipment")
+    for p in (content_dir / "exercises").glob("*.yaml"):
+        text = p.read_text(encoding="utf-8")
+        if "equipment:" in text:
+            lines = text.split("\n")
+            i = lines.index("equipment:")
+            del lines[i : i + 2]
+            p.write_text("\n".join(lines), encoding="utf-8")
+    pipeline.lock(load(content_dir))
+    assert pipeline.build(load(content_dir), tmp_path / "without", drafts=True, version="2026-01-01.1") == []
+    assert "equipment" not in json.loads((tmp_path / "without/bundle.json").read_text(encoding="utf-8"))

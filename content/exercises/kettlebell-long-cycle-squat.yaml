@@ -3,6 +3,8 @@ slug: kettlebell-long-cycle-squat
 status: active
 discipline: kettlebells
 difficulty: 3
+equipment:
+- kettlebell
 title:
   uk-UA: Присід з гирею, довгий цикл
   ru-RU: Присед с гирей, длинный цикл

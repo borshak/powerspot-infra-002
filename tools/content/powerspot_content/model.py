@@ -4,6 +4,7 @@ Layout of a content directory (any publisher, not only ours):
 
     bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?
     disciplines/*.yaml     one item per file
+    equipment/*.yaml       what exercises need besides the body (optional)
     exercises/*.yaml
     sessions/*.yaml
     courses/*.yaml
@@ -25,7 +26,7 @@ import yaml
 from .hashing import is_localized, map_localized, sha256
 
 UUID7_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-KINDS = ("disciplines", "exercises", "sessions", "courses")
+KINDS = ("disciplines", "equipment", "exercises", "sessions", "courses")
 MEDIA_TYPES = {
     ".gif": "image/gif",
     ".png": "image/png",
@@ -54,6 +55,10 @@ def svg_problems(data: bytes) -> list[str]:
     if not data.lstrip().startswith(b"<svg"):
         return ["not an SVG document (must start with <svg)"]
     return [f"SVG contains {what}" for rx, what in SVG_FORBIDDEN if rx.search(data)]
+
+
+def singular(kind: str) -> str:
+    return kind if kind == "equipment" else kind[:-1]
 
 
 class ContentError(Exception):
@@ -188,7 +193,7 @@ def load(root: Path) -> Content:
             return value
         if isinstance(value, str) and value in slug_to_id[kind]:
             return slug_to_id[kind][value]
-        problems.append(Problem("error", where, f"unknown {kind[:-1]} {value!r}"))
+        problems.append(Problem("error", where, f"unknown {singular(kind)} {value!r}"))
         return value
 
     media: dict[str, Media] = {}
@@ -227,6 +232,8 @@ def load(root: Path) -> Content:
                 for k in ("easierVariant", "harderVariant"):
                     if k in item:
                         item[k] = ref("exercises", item[k], f"{where}: {k}")
+                if "equipment" in item:
+                    item["equipment"] = [ref("equipment", v, f"{where}: equipment") for v in item["equipment"]]
                 if "leadsInto" in item:
                     item["leadsInto"] = [ref("exercises", v, f"{where}: leadsInto") for v in item["leadsInto"]]
                 if "media" in item:

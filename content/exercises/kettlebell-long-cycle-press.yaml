@@ -3,6 +3,8 @@ slug: kettlebell-long-cycle-press
 status: active
 discipline: kettlebells
 difficulty: 3
+equipment:
+- kettlebell
 title:
   uk-UA: Жим гирі, довгий цикл
   ru-RU: Жим гири, длинный цикл

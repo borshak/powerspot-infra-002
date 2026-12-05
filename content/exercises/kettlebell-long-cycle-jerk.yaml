@@ -3,6 +3,8 @@ slug: kettlebell-long-cycle-jerk
 status: active
 discipline: kettlebells
 difficulty: 4
+equipment:
+- kettlebell
 title:
   uk-UA: Поштовх гирі, довгий цикл
   ru-RU: Толчок гири, длинный цикл

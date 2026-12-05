@@ -78,7 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             import json
 
             built = json.loads((args.out / "bundle.json").read_text(encoding="utf-8"))
-            counts = {k: len(built[k]) for k in KINDS}
+            counts = {k: len(built.get(k, [])) for k in KINDS}
             print(f"built {args.out / 'bundle.json'}" + (" (drafts included)" if args.drafts else ""))
             print(", ".join(f"{v} {k}" for k, v in counts.items()))
             if sum(counts.values()) == 0:

@@ -3,6 +3,8 @@ slug: kettlebell-turkish-get-up
 status: active
 discipline: kettlebells
 difficulty: 4
+equipment:
+- kettlebell
 title:
   uk-UA: Турецький підйом
   ru-RU: Турецкий подъём

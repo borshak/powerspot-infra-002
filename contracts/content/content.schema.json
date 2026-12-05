@@ -32,6 +32,13 @@
         "$ref": "#/$defs/Discipline"
       }
     },
+    "equipment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Equipment"
+      },
+      "description": "What exercises need besides the body (a kettlebell, a mat). Optional: a bundle without it needs nothing. Since schema 1.1.0."
+    },
     "exercises": {
       "type": "array",
       "items": {
@@ -220,6 +227,34 @@
         },
         "description": {
           "$ref": "#/$defs/MarkdownText"
+        }
+      }
+    },
+    "Equipment": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ItemBase"
+        }
+      ],
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "unevaluatedProperties": false,
+      "description": "A piece of equipment a person may or may not have. Clients offer a session on their own only when the person has all it needs (docs/specs/scheduling.md).",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/EquipmentId"
+        },
+        "slug": {
+          "$ref": "#/$defs/Slug"
+        },
+        "title": {
+          "$ref": "#/$defs/ShortText"
+        },
+        "summary": {
+          "$ref": "#/$defs/ShortText"
         }
       }
     },
@@ -422,6 +457,14 @@
             "$ref": "#/$defs/ExerciseId"
           },
           "uniqueItems": true
+        },
+        "equipment": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EquipmentId"
+          },
+          "uniqueItems": true,
+          "description": "Everything the exercise needs; absent or empty = the body alone"
         },
         "tags": {
           "type": "array",
@@ -687,6 +730,9 @@
           "$ref": "#/$defs/Extensions"
         }
       }
+    },
+    "EquipmentId": {
+      "$ref": "#/$defs/Id"
     }
   }
 }

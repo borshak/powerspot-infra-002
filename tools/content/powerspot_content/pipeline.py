@@ -16,11 +16,11 @@ from jsonschema import Draft202012Validator
 
 from .hashing import item_hash, locale_hash, localized_texts, map_localized
 from .markdown_subset import disallowed
-from .model import KINDS, Content, Problem, load, read_yaml
+from .model import KINDS, Content, Problem, load, read_yaml, singular
 
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
 DEFAULT_SCHEMA = Path(__file__).resolve().parents[3] / "contracts" / "content" / "content.schema.json"
-REQUIRED_TEXT = {"disciplines": ["title"], "exercises": ["title", "summary"], "sessions": ["title"], "courses": ["title"]}
+REQUIRED_TEXT = {"disciplines": ["title"], "equipment": ["title"], "exercises": ["title", "summary"], "sessions": ["title"], "courses": ["title"]}
 DESCRIPTION_FIELDS = ("description",)
 
 
@@ -55,11 +55,11 @@ def lock(content: Content) -> list[str]:
         prev = current.get(item["id"])
         if prev is None:
             out[item["id"]] = {"kind": kind, "slug": item["slug"], "revision": 1, "hash": h}
-            changes.append(f"new {kind[:-1]} {item['slug']} r1")
+            changes.append(f"new {singular(kind)} {item['slug']} r1")
         elif prev.get("hash") != h:
             rev = int(prev.get("revision", 0)) + 1
             out[item["id"]] = {"kind": kind, "slug": item["slug"], "revision": rev, "hash": h}
-            changes.append(f"changed {kind[:-1]} {item['slug']} r{rev}")
+            changes.append(f"changed {singular(kind)} {item['slug']} r{rev}")
         else:
             out[item["id"]] = {**prev, "slug": item["slug"], "kind": kind}
     for gone in set(current) - set(out):
@@ -223,7 +223,7 @@ def assemble(content: Content, drafts: bool, version: str, generated_at: str) ->
         need(e.get("discipline"), e["slug"])
         for k in ("easierVariant", "harderVariant"):
             need(e.get(k), e["slug"])
-        for t in e.get("leadsInto", []):
+        for t in e.get("leadsInto", []) + e.get("equipment", []):
             need(t, e["slug"])
     for s in out["sessions"]:
         for b in s.get("blocks", []):
@@ -249,7 +249,7 @@ def assemble(content: Content, drafts: bool, version: str, generated_at: str) ->
     bundle = {
         "bundle": manifest,
         "locales": content.locales,
-        **out,
+        **{k: v for k, v in out.items() if v or k != "equipment"},  # optional: absent = nothing needed
         "media": [content.media[k].asset() for k in sorted(used_media)],
     }
     return bundle, problems
@@ -290,6 +290,7 @@ def build(content: Content, out_dir: Path, drafts: bool, version: str, schema_pa
 
 TEMPLATES: dict[str, dict] = {
     "disciplines": {"title": None},
+    "equipment": {"title": None},
     "exercises": {"discipline": "", "difficulty": 1, "title": None, "summary": None, "description": None, "dosage": {"measure": "reps", "amount": 10}},
     "sessions": {"kind": "full", "title": None, "summary": None, "blocks": []},
     "courses": {"title": None, "summary": None, "sessions": []},

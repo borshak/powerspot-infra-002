@@ -3,6 +3,8 @@ slug: kettlebell-snatch
 status: active
 discipline: kettlebells
 difficulty: 4
+equipment:
+- kettlebell
 title:
   uk-UA: Ривок гирі
   ru-RU: Рывок гири
