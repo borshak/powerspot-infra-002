@@ -2,75 +2,75 @@ approvals:
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: en-US
-  hash: b2bea061934c79e9b54ca7cc0c6bf5a08b4a6115170b312b6428d197247f27e7
+  hash: c3684f34304acf51f994c6dddb86dd7523db125c8458869b742d25d16b013863
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: es-ES
-  hash: b26cee4895053c497f8046fd5b7bb916bf86f7fcaf4bf91304e6f3890c99c41f
+  hash: 816c36d1e6c024023ec979158099ad659de02cee90d119ade47335b65deab7e5
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: ru-RU
-  hash: 7304466d74a9410246243785d205fdfb82a0c171f617144220f86e5e8dcceeec
+  hash: 1f0b893d03a72ce0c60fa43f5d847c8fdef08779101a0b44040d5dcab1a7cc85
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: uk-UA
-  hash: b5fd8fc64ba7307888c014a5fdd2ad6bf60d564fc8e81d6ca875442c594f8b64
+  hash: 3054f1e0d0c2b3088fcd36c21139b94adabc35d9de24192d6a313f9dd2069069
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: en-US
-  hash: 5eba7455e3fbe72f7e566dd0f244167e685b6ef60533727eae28ada25df02554
+  hash: 3c05bdd72fa5bfb216562caacb84e175b432bb1b6f0cb75d37239c1cbac7e6c4
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: es-ES
-  hash: 22974e0f9f5758708db561388d467c36d79be63ee6c007774aad3afd8b31fd20
+  hash: 44cc68f111201e91aac5f5c83419dff415d602e338e2ad9bffa56c68338b751c
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: ru-RU
-  hash: fdc421fdc95cb53442fb6fb6fe88e9286f57b4660bb226c732a4f20a52124e35
+  hash: 4a907cab8ecb94393d39ce5b56b2a98c8333d827e9aa81f40af3464c68a4f8c4
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: uk-UA
-  hash: 38b47b5654abf54460bae33d2f1f5997a9061d9a6e2aaffbc89b3ed443a8d667
+  hash: 0d9c031e3234d8ca6c0a721fd3fe0fc82a501eee2e97840928135e8b89763aea
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: en-US
-  hash: 50ad644485d4fb507faeda4c7a3ab8e1c0f67c19a0f9054038b3148448e8c2a5
+  hash: 0ad1fb415993f8a507233cfb77066ada4e375efcad58c683450de91ee84122f0
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: es-ES
-  hash: a264d06df221be4abff498466cffdff9a11be76e3c1965706885f1cdb7b465de
+  hash: d6a5040ade5eb0d3bf817bb927e7b9ed1d60538b91f5ba6a70b962f4bc100e3b
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: ru-RU
-  hash: e409757d79899cd3b4de75fada4148db96af1afbda839dfbd5e959cf878e3477
+  hash: ef903825f5dc3269f0251c0d5b47657000e9a2ade3538ad4713f44534623082c
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: uk-UA
-  hash: 8916145eb80f35e4e1911436f84a4df0c763ab11f189d784a5dbf3161a33fafc
+  hash: ee3a2e153477854dad37f7a2495f5015b0d4f2304961c74772db02b3886d78b3
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7da0a4758f
   slug: desk-break
   locale: en-US
@@ -98,27 +98,27 @@ approvals:
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: en-US
-  hash: 10d87d37516c821540d48547d86df54e001f33d12dd7380c1f21cfee404abd3e
+  hash: b126cd168d656094709148cf5f17f94a1f846e65d480b9fcf8ca386e3cdda2f8
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: es-ES
-  hash: c9df2baf5b6a13392385ba267f44166692297d74c9c323222bbe2babfdd609ad
+  hash: 9e1877daff5b9a884cb06ed68643df07e5ba6e6d0fca042b8e05046be0700d29
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: ru-RU
-  hash: dcfc302686460ad355b37d77a72a54a9c35ffc073a1997ebdc0d42230514266c
+  hash: 8672c516a72428411c0701b76717704120e83eeef9eae92a54e14384b2e4103c
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: uk-UA
-  hash: e155704207f3664362058eb3d5aa226556488513993af3d799de85f4d4889bca
+  hash: f7aa4c794df58f33678d45b09255476695349c5c366a63a841d5f617109cfe1a
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7f1d558c56
   slug: foundations
   locale: en-US
@@ -146,51 +146,51 @@ approvals:
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: en-US
-  hash: bd54d4916c303ec90a8b8f55ef8ea90f7e98eb2d8d92307cde7adafdf9a7681a
+  hash: 0b17fd4ed693a47110756f50d86ff13a3b6d76e3dfc30bec477ab9a721e7bd7e
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: es-ES
-  hash: ee714976fa15ede38b40b67764a869600ed904687218fdd95065aae4f014e500
+  hash: 0b3e627072239e53087edfcfb6babc5f7b22a5a3a86458ec31f372fa943053ab
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: ru-RU
-  hash: 5dae5198108d9b1d591ff24d3ec96ac8f1cb33acde25eb1bbee798b7cd41dbca
+  hash: 82373278d23c71f70993c6b9cdf26ed6a5d0794bb46671e0f92765ea60fbaf6b
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: uk-UA
-  hash: 63b1977b64e7f7648921ecd13e65b9413ecb942e89c9079051f129b9d6b6d599
+  hash: 65300e14fe3856bdffd80a77511989c069db57d72c861383691839f6749bb65f
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: en-US
-  hash: ba7943ccd17e5a32ec64d28862bc78e090992990902be679fc3fc5e3a417a980
+  hash: bc3b411f6000db9613b78e04b68c1ee3cc76386b8e6635a852d195fb5caf41dc
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: es-ES
-  hash: 12b23f818fe9952f959424e03a732c7b41ddafa778b85ff9346ad6c82f566080
+  hash: 907d859cf7d89f4a5f2999ab7221d7edf1dccd0d69b20ed3ebd3cbc370b7adfa
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: ru-RU
-  hash: f4128cfe42c7c535a382e9c866f24ff3a1adfb636b7023bd5aae00e07277612e
+  hash: 549aefce583a0367d18112b165fcba1fbbddf8ab9b84d0e8e97d5a44a9d38fd2
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: uk-UA
-  hash: 4c48c4f1a4f9b007f4ee4c16803e9bcb8c4d3176ec255d06f36a9198e36fb027
+  hash: 9870e2dbedae42f8edf9419a6c9e397aae0eb1bac3c43bced38a87df061167f7
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7e80105923
   slug: hips-break
   locale: en-US
@@ -242,51 +242,51 @@ approvals:
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: en-US
-  hash: 46428e796289ed0cc49885cf14fdcce2afc348260c6816e5de8a8b43ac66cca2
+  hash: 89fbe72cd85a63135a04669c0e6e4e55b04fb336d7c32e5d84765b518ea85516
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: es-ES
-  hash: 9307507849d1da4a804ee2a5bfa2b96a74b2db9bac12b93edde2ef7ca4a7ce36
+  hash: 4d8a7ec635cd3877d23a5a537b20e724a1373f9e16ace935f829a0d7f94b89a3
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: ru-RU
-  hash: 506e8bb0d9f9051f6cae3ab38261a0b3e7c2ff64b68f8e1a40db88df996ba246
+  hash: 45dbae5627392233291708ca143f6049436a584dd85d27c97efa6867329f87b6
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: uk-UA
-  hash: 857974340857718d9e599888eb18531d29d57b481e3d6390500a3fc3f4a04634
+  hash: 4096868b1eaf536787d26667e3adce01a8376c0c865b0634b31845c10ca7412f
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: en-US
-  hash: 83a27ac9246962a624b17aca3028f9da815e85c295ca120b10dcce3ddd5ac4e7
+  hash: 82e0f85e1012818b49d8e8fe6ebea36c826bd66c56946269a6ba0de7fe04bb13
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: es-ES
-  hash: 22a7f9ff81799900a2952992e3d2b33708e01dc0d4e66e7362ec2a18ecf10ec0
+  hash: 137c6c2b10e9955fa335449b8bd7aa1c320c134e955dfba37b91a8459c53ea7e
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:25Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: ru-RU
-  hash: 48cafa629c4e2e1ff776b18866d3eeeed888ff344ddeab1a6cb83b0bbfb726aa
+  hash: 2e5ad846ceba2113af1e17d0e3541857dd3a702961bdcd7987fb7e491ffebc52
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: uk-UA
-  hash: 6ef6755a0256c1511f1ce9a080a9b54e5a80e3a134810a46c19450a3fd9c5454
+  hash: 185bd1c05b4fdcb60492c4008073fab6881dffb25ee2fd04695bc532729b94aa
   by: borshak
-  at: '2026-11-29T19:09:43Z'
+  at: '2026-12-05T13:58:24Z'
 - id: 01a227b5-dc86-75ea-92fa-909304798efd
   slug: stretching
   locale: en-US
