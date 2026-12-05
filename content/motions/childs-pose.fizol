@@ -1,0 +1,29 @@
+fizol stretch "Child's pose"
+  rig humanoid
+  pose start = kneeling
+
+  step "Fold forward" 2s flow:
+    knees: flex 140
+    hips: flex 130
+    spine: flex 25
+    chest: flex 10
+    neck: flex 0
+    shoulders: flex 160
+    ground-lock: knees, shins
+    reach: hands floor
+
+  step "Rest" 2s linear:
+    ground-lock: knees, shins
+    reach: hands floor
+
+  step "Rise to kneeling" 1.6s settle:
+    knees: flex 90
+    hips: flex 0
+    spine: flex 0
+    chest: flex 0
+    neck: flex 0
+    shoulders: flex 0
+    elbows: flex 0
+    ground-lock: knees, shins
+
+  repeat 2

@@ -113,7 +113,7 @@ def test_markdown_outside_the_subset_is_rejected(content_dir):
 def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
     gif = b"GIF89a" + struct.pack("<HH", 320, 240) + b"\x00" * 20
     (content_dir / "media/neck.gif").write_bytes(gif)
-    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.png", "file: neck.gif")
+    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.svg", "file: neck.gif")
     pipeline.lock(load(content_dir))
     out = tmp_path / "out"
     assert pipeline.build(load(content_dir), out, drafts=True, version="2026-11-29.1") == []
@@ -124,6 +124,21 @@ def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
     assert asset["key"].startswith("sha256/") and asset["key"].endswith(".gif")
     assert (asset["width"], asset["height"], asset["contentType"]) == (320, 240, "image/gif")
     assert (out / "media" / asset["key"]).read_bytes() == gif
+
+
+def test_svg_media_is_typed_sized_and_checked_for_active_content(content_dir, tmp_path):
+    pipeline.lock(load(content_dir))
+    out = tmp_path / "out"
+    assert pipeline.build(load(content_dir), out, drafts=True, version="2026-12-05.1") == []
+    bundle = json.loads((out / "bundle.json").read_text(encoding="utf-8"))
+    svg = [a for a in bundle["media"] if a["key"].endswith(".svg")]
+    assert svg and all(a["contentType"] == "image/svg+xml" and (a["width"], a["height"]) == (320, 240) for a in svg)
+
+    (content_dir / "media/neck-rolls.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" onload="x()"><script>x</script></svg>')
+    pipeline.lock(load(content_dir))
+    msgs = [str(p) for p in pipeline.validate(load(content_dir))]
+    assert any("neck-rolls.svg" in m and "<script>" in m for m in msgs)
+    assert any("neck-rolls.svg" in m and "event handler" in m for m in msgs)
 
 
 def test_new_creates_an_item_with_uuid7_and_all_locales(content_dir):

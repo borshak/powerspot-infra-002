@@ -1,0 +1,22 @@
+fizol stretch "Half forward fold"
+  rig humanoid
+  pose start = standing
+
+  step "Hinge to a flat back" 1.2s flow:
+    pelvis: hinge 85
+    knees: flex 5
+    shoulders: flex 85
+    neck: extend 20
+    ground-lock: feet
+
+  step "Hold" 1.4s linear:
+    ground-lock: feet
+
+  step "Rise" 1.2s settle:
+    pelvis: hinge 0
+    knees: flex 0
+    shoulders: flex 0
+    neck: extend 0
+    ground-lock: feet
+
+  repeat 3

@@ -14,7 +14,7 @@ summary:
   en-US: Sit back on your heels, reach forward, breathe.
   es-ES: Siéntate sobre los talones, estira los brazos hacia delante y respira.
 media:
-- file: childs-pose.png
+- file: childs-pose.svg
   kind: animation
   alt:
     uk-UA: Фігура сідає на п’яти й витягується вперед, спокійно дихаючи

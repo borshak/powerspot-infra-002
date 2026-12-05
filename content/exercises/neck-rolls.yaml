@@ -39,7 +39,7 @@ description:
     - Gira la cabeza en círculo **sin echarla** bruscamente hacia atrás.
     - Respira de forma regular.
 media:
-- file: neck-rolls.png
+- file: neck-rolls.svg
   kind: animation
   alt:
     uk-UA: Схематична фігура повільно обертає головою

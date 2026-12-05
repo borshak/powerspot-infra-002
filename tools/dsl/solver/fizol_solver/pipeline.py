@@ -1,0 +1,49 @@
+"""The solver stage end to end: `.fizol` → IR → key poses → solved keys → frames."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from .diagnostics import Diagnostics
+from .ir import parse_file
+from .keys import keys_from_ir
+from .rig import DEFAULT_HEIGHT_M, DEFAULT_RIG, Rig, load_rig
+from .solve import SolvedKey, solve_key
+from .timeline import build_frames, key_records
+
+
+@dataclass
+class Result:
+    name: str
+    rig: Rig
+    diagnostics: Diagnostics
+    solved: list[SolvedKey]
+    frames: dict | None
+    keys: list[dict]
+
+    @property
+    def ok(self) -> bool:
+        return not self.diagnostics.errors
+
+
+def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:
+    diag = Diagnostics()
+    for error in parsed.get("errors") or []:
+        diag.error(f"line {error['line']}", "parse", error["message"])
+    for warning in parsed.get("warnings") or []:
+        diag.warning(f"line {warning['line']}", "rom.clamp", f"{warning['joint']} {warning['action']} {warning['requested']}° clamped to {warning['clamped']}°")
+    ir = parsed.get("ir")
+    if ir is None:
+        return Result("?", load_rig(DEFAULT_RIG, height), diag, [], None, [])
+    rig = load_rig(ir.get("rigId") or ir.get("rig") or DEFAULT_RIG, height)
+    keys = keys_from_ir(ir, rig, diag)
+    solved: list[SolvedKey] = []
+    for key in keys:  # in order: planted contacts stay where the previous pose put them
+        solved.append(solve_key(rig, key, diag, solved[-1] if solved else None))
+    frames = build_frames(rig, solved, fps, diag)
+    return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved))
+
+
+def solve_document(path: Path, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) -> Result:
+    return solve_ir(parse_file(Path(path)), height, fps)

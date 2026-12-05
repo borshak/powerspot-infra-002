@@ -1,0 +1,8 @@
+# Render configuration for the Fizol examples.
+defaults:
+  camera: side
+  facing: right
+motions:
+  wrist-rolls:
+    camera: oblique
+    focus: hands

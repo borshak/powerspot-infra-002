@@ -1,0 +1,25 @@
+fizol exercise "Neck rolls"
+  rig humanoid
+  pose start = standing
+
+  step "Ear to the right shoulder" 0.8s flow:
+    neck: adduct 30
+    neck: flex 0
+    ground-lock: feet
+
+  step "Chin to the chest" 0.8s flow:
+    neck: adduct 0
+    neck: flex 35
+    ground-lock: feet
+
+  step "Ear to the left shoulder" 0.8s flow:
+    neck: abduct 30
+    neck: flex 0
+    ground-lock: feet
+
+  step "Back to the centre" 0.8s settle:
+    neck: abduct 0
+    neck: flex 0
+    ground-lock: feet
+
+  repeat 5
