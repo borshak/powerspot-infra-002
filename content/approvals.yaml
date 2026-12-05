@@ -242,27 +242,27 @@ approvals:
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: en-US
-  hash: fc4c06bbc4b183202665aac51966811162e09db27fccfff7e81a245b4cde039b
+  hash: 69529fa0bb2ee2f001f09d671c96f96abd881d53c98af0f767995859aeb08e70
   by: borshak
-  at: '2026-12-05T23:07:37Z'
+  at: '2026-12-05T23:13:40Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: es-ES
-  hash: ab96c171ac9a2f3e9ff8115868b7b1b5de3549c6666a209ae2e763ea6a9b24a7
+  hash: 62bf865e6e2c60425dc440a43a0addcc579ac48c98222f01527e757c7142a65b
   by: borshak
-  at: '2026-12-05T23:07:37Z'
+  at: '2026-12-05T23:13:40Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: ru-RU
-  hash: 35bef51e5ee109cdc44f31b3ee88291893b66f59d1788ffa9d46d6dda08abf90
+  hash: a7dd9273f1aa16957d6b6252167c0826e4157d695e775c9819a36a4b424bfd7a
   by: borshak
-  at: '2026-12-05T23:07:37Z'
+  at: '2026-12-05T23:13:40Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: uk-UA
-  hash: a3e2116582d74acb4116be0ff1c5a6562c71897ff3d15014e0866197b11d2585
+  hash: 85ffec9f02def65998d0badcf2c2cb5a8946ff602b78c377f129a385228d8d0a
   by: borshak
-  at: '2026-12-05T23:07:37Z'
+  at: '2026-12-05T23:13:40Z'
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: en-US
@@ -335,6 +335,30 @@ approvals:
   hash: 41de3d5836eafc1f6ca4a1345419b091fe50b745e7e7cef8a2935935a332eae1
   by: borshak
   at: '2026-12-05T22:31:04Z'
+- id: 01a24878-be82-700f-8e29-317030b07196
+  slug: general-fitness-glute-bridge
+  locale: en-US
+  hash: be884fd04ab919fff0517bdde1676bb574f4d00d1ac2a64ba64fdc1821c84b07
+  by: borshak
+  at: '2026-12-05T23:13:40Z'
+- id: 01a24878-be82-700f-8e29-317030b07196
+  slug: general-fitness-glute-bridge
+  locale: es-ES
+  hash: 0ef085d9b0792e0086db79f521ce056d574a2b26e91f3015e3ffa7a92a478d59
+  by: borshak
+  at: '2026-12-05T23:13:40Z'
+- id: 01a24878-be82-700f-8e29-317030b07196
+  slug: general-fitness-glute-bridge
+  locale: ru-RU
+  hash: 14f00950e7998ca4a88392082031a40db7949a67d449ef9dad30579166298b1c
+  by: borshak
+  at: '2026-12-05T23:13:40Z'
+- id: 01a24878-be82-700f-8e29-317030b07196
+  slug: general-fitness-glute-bridge
+  locale: uk-UA
+  hash: 8d47b0d744f555c90f647612c268bf473537e19f12fe7ec4831a27ecfa17cc6e
+  by: borshak
+  at: '2026-12-05T23:13:40Z'
 - id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
   slug: general-fitness-high-knee-march
   locale: en-US
