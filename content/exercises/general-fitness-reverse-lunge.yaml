@@ -1,0 +1,84 @@
+id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
+slug: general-fitness-reverse-lunge
+status: active
+discipline: general-fitness
+difficulty: 2
+title:
+  uk-UA: Випади назад
+  ru-RU: Выпады назад
+  en-US: Reverse lunge
+  es-ES: Zancada atrás
+summary:
+  uk-UA: 'Крок назад і вниз: обидва коліна під прямим кутом, корпус прямий.'
+  ru-RU: 'Шаг назад и вниз: оба колена под прямым углом, корпус прямой.'
+  en-US: 'Step back and down: both knees at right angles, trunk upright.'
+  es-ES: 'Paso atrás y abajo: ambas rodillas en ángulo recto, tronco erguido.'
+description:
+  uk-UA: |-
+    1. Станьте прямо, вага на лівій нозі.
+
+    2. Відведіть праву ногу назад і поставте на носок.
+
+    3. Опустіться: заднє коліно до підлоги, переднє стегно паралельно підлозі, коліно над стопою.
+
+    4. Відштовхніться передньою п'ятою й поверніть ногу до лівої.
+
+    Потім з іншої ноги. Корпус прямий, не падайте вперед.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Встаньте прямо, вес на левой ноге.
+
+    2. Отведите правую ногу назад и поставьте на носок.
+
+    3. Опуститесь: заднее колено к полу, переднее бедро параллельно полу, колено над стопой.
+
+    4. Оттолкнитесь передней пяткой и верните ногу к левой.
+
+    Затем с другой ноги. Корпус прямой, не заваливайтесь вперёд.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Stand tall with the weight on the left leg.
+
+    2. Step the right leg back onto the ball of the foot.
+
+    3. Lower: back knee towards the floor, front thigh level with it, front knee over the foot.
+
+    4. Push through the front heel and bring the leg back beside the left one.
+
+    Then with the other leg. Keep the trunk upright.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. De pie, con el peso en la pierna izquierda.
+
+    2. Lleva la pierna derecha atrás y apóyala en la punta.
+
+    3. Baja: rodilla de atrás hacia el suelo, muslo delantero paralelo al suelo, rodilla sobre el pie.
+
+    4. Empuja con el talón delantero y vuelve la pierna junto a la izquierda.
+
+    Después con la otra pierna. Tronco erguido.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 8
+  sides: each
+  sets: 2
+  tempoSeconds: 4
+  restSeconds: 45
+  progression:
+    step: 2
+    min: 5
+    max: 15
+media:
+- file: general-fitness-reverse-lunge.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура робить крок правою ногою назад і опускається у випад
+    ru-RU: Фигура делает шаг правой ногой назад и опускается в выпад
+    en-US: The figure steps back with the right leg and lowers into a lunge
+    es-ES: La figura da un paso atrás con la pierna derecha y baja en zancada
+defaultPhase: main

@@ -1,0 +1,50 @@
+fizol exercise "Reverse lunge"
+  version 0.3
+  rig humanoid
+
+  # A step back: the weight sways over the left foot, the right leg travels back in the air and
+  # lands on its toes (`weight:` on both contacts puts the body halfway between them), then the same
+  # way back. The rear knee goes towards the floor, the front thigh comes level with it.
+  pose start = standing:
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+
+  step "Right leg back, on the left foot" 1s flow:
+    hip_right: abduct 0
+    ankle_right: invert 0
+    hip_right: extend 20
+    knee_right: flex 40
+    ankle_right: plantarflex 30
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Down: the back knee towards the floor" 1.4s settle:
+    knee_right: flex 90
+    hip_left: flex 80
+    knee_left: flex 85
+    ground-lock: foot_left, toes_right
+    weight: foot_left, toes_right
+    balance: dynamic
+
+  step "Up onto the left foot, leg forward" 1.4s drive:
+    hip_left: flex 0
+    knee_left: flex 0
+    hip_right: extend 20
+    knee_right: flex 40
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Foot down beside" 1s settle:
+    hip_right: extend 0
+    knee_right: flex 0
+    ankle_right: plantarflex 0
+    hip_right: abduct 6
+    ankle_right: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 3

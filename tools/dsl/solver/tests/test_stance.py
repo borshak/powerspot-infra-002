@@ -1,6 +1,8 @@
 """Fizol 0.3: the pelvis turns over the legs, a turn pivots on the ball of the foot, `weight:` moves the
 centre of mass over a support (a fighting stance, a kick)."""
 
+from pathlib import Path
+
 import numpy as np
 
 from fizol_solver import solve_document
@@ -90,3 +92,17 @@ def test_a_lean_keeps_a_split_stance(tmp_path):
 def test_weight_must_be_on_a_contact_of_the_step(doc):
     r = solve_document(doc('  step "W" 1s flow:\n    ground-lock: foot_left\n    weight: foot_right\n    balance: off\n'))
     assert "weight.contact" in [d.code for d in r.diagnostics.errors]
+
+
+def test_weight_on_two_contacts_goes_between_them(tmp_path):
+    lunge = (Path(__file__).resolve().parents[4] / "content/motions/general-fitness-reverse-lunge.fizol").read_text()
+    path = tmp_path / "lunge.fizol"
+    path.write_text(lunge)
+    r = solve_document(path)
+    assert r.ok, r.diagnostics.render()
+    down = next(sk for sk in r.solved if sk.key.weight == ["sole_left", "toes_right"])
+    fk = down.placement.fk
+    front = fk.surface("sole_left")[:, [0, 2]].mean(axis=0)
+    back = fk.surface("toes_right")[:, [0, 2]].mean(axis=0)
+    # halfway between the front foot and the ball of the back foot, not pulled to the sole's points
+    assert np.linalg.norm(down.balance.com[[0, 2]] - (front + back) / 2) < 0.03

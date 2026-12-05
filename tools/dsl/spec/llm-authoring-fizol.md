@@ -65,6 +65,10 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 - **Move the weight with `weight:`**, do not hunt for leg angles: `weight: foot_left` with
   `ground-lock: foot_left, toes_right` takes the pelvis over the lead foot and lifts the rear heel.
   Keep `weight: foot_left` on every step on that foot: on one foot the body leans over it at the ankle.
+- **A step** (a lunge): sway onto the standing foot, move the other leg through the air on that foot
+  (`ground-lock: foot_left`, `weight: foot_left`), land it with `ground-lock: foot_left, toes_right`
+  and `weight: foot_left, toes_right` (halfway between them); come back the same way. Example:
+  `content/motions/general-fitness-reverse-lunge.fizol`.
 - **A pivot is `turn`**: on the support foot the body turns on the ball of that foot (`turn: 60`
   for a rear-leg roundhouse); `turn: 0` turns back.
 - **Order of a kick**: weight onto the lead leg (both feet, ~0.8 s) → the kick on one foot → the leg

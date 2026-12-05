@@ -407,6 +407,12 @@ WEIGHT_STIFF = 4.0  # the legs move as little as they can: the weight shifts, th
 WEIGHT_TOL = 0.02  # m: the centre of mass this far from the middle of the `weight:` contacts is a diagnostic
 
 
+def _weight_centre(fk: Fk, weight: list[str]) -> np.ndarray:
+    """Floor point the weight goes over: the middle of the named contacts, each counted once (a sole
+    and the ball of the other foot: halfway between them, not pulled to the one with more points)."""
+    return np.mean([fk.surface(s)[:, [0, 2]].mean(axis=0) for s in weight], axis=0)
+
+
 def weight_channels(key: Key) -> list[tuple[str, int]]:
     """The leg channels `weight:` may move at this key, of those the step did not write. Standing on
     the weight's contacts alone (one foot), the body leans over them at the ankle, as a person
@@ -433,7 +439,7 @@ def _weight_over(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, prev
         keep = [(rig.surfaces[x].bone, q) for x in key.surfaces for q in rig.surfaces[x].points if any(rig.surfaces[x].bone == bb and np.allclose(q, bq) for bb, bq in before)]
 
     def kept(fk: Fk) -> np.ndarray:
-        over = np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)
+        over = _weight_centre(fk, key.weight)
         return np.array([fk.point(bone, q)[[0, 2]] for bone, q in keep]) - over
 
     target_before = kept(previous.placement.fk) if keep else None
@@ -444,7 +450,7 @@ def _weight_over(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, prev
 
     def residual(p: Pose) -> np.ndarray:
         fk = placed(p).fk
-        over = np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)
+        over = _weight_centre(fk, key.weight)
         com = fk.com(())[[0, 2]]
         _, body = fk.body_points()
         parts = [100.0 * (com - over), 200.0 * _contact_heights(fk, key.surfaces), 200.0 * np.minimum(0.0, body[:, 1])]
@@ -454,7 +460,7 @@ def _weight_over(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, prev
 
     moved = optimise(rig, pose, variables, residual)
     fk = placed(moved).fk
-    miss = float(np.linalg.norm(fk.com(())[[0, 2]] - np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)))
+    miss = float(np.linalg.norm(fk.com(())[[0, 2]] - _weight_centre(fk, key.weight)))
     if miss > WEIGHT_TOL:
         diag.warning(key.name, "weight.miss", f"the centre of mass stays {miss * 100:.1f} cm from the middle of {', '.join(key.weight)}: the legs cannot carry it further", miss_m=miss)
     return moved
