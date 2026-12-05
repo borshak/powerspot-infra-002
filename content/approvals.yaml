@@ -242,27 +242,27 @@ approvals:
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: en-US
-  hash: 00e2975871aac221845bfc1e317c0b3241982d0a836886b4d85bb889a1a66b3d
+  hash: fc4c06bbc4b183202665aac51966811162e09db27fccfff7e81a245b4cde039b
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T23:07:37Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: es-ES
-  hash: 1d517f60587fbe7ce91c6798532faad37c53d9225ced8522fff2cbc612992bc8
+  hash: ab96c171ac9a2f3e9ff8115868b7b1b5de3549c6666a209ae2e763ea6a9b24a7
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T23:07:37Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: ru-RU
-  hash: 9cc12a1d63f2dfd4c8d0a28c63576d7e13afb29d8da6d0591d4001c817b96989
+  hash: 35bef51e5ee109cdc44f31b3ee88291893b66f59d1788ffa9d46d6dda08abf90
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T23:07:37Z'
 - id: 01a24849-2451-7572-b795-6cdf705af816
   slug: general-fitness-basics
   locale: uk-UA
-  hash: f7c7e4cd72603471cc0450d41dd672b2fb16f3b3ee23b1170400274d6ccaab9f
+  hash: a3e2116582d74acb4116be0ff1c5a6562c71897ff3d15014e0866197b11d2585
   by: borshak
-  at: '2026-12-05T22:31:04Z'
+  at: '2026-12-05T23:07:37Z'
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: en-US
@@ -407,6 +407,30 @@ approvals:
   hash: 31d2b7502d5bd4de01e23857fe851debe30d6cd145f64abc4a8ae19ddbdba3a8
   by: borshak
   at: '2026-12-05T22:55:40Z'
+- id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
+  slug: general-fitness-reverse-lunge
+  locale: en-US
+  hash: 672cbc5a425194a36e874b3edf081c03f14104128067433bf20089c762f58f17
+  by: borshak
+  at: '2026-12-05T23:07:37Z'
+- id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
+  slug: general-fitness-reverse-lunge
+  locale: es-ES
+  hash: 234b90f0c2c4a4c653cd0c44a87de614d41d69f3ed3d7c60e7bcccb37a5d19d7
+  by: borshak
+  at: '2026-12-05T23:07:37Z'
+- id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
+  slug: general-fitness-reverse-lunge
+  locale: ru-RU
+  hash: 0af1eb454a03b305f8c58f77e658f8f0ca8e60e6f5433089371b153c3477ab19
+  by: borshak
+  at: '2026-12-05T23:07:37Z'
+- id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
+  slug: general-fitness-reverse-lunge
+  locale: uk-UA
+  hash: 9ab4af6ecc692ca6e06511444332a5384cc03eeee66adff8f3ad354cef907245
+  by: borshak
+  at: '2026-12-05T23:07:37Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: en-US
