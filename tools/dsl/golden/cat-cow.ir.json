@@ -1,0 +1,229 @@
+{
+  "ir": {
+    "version": "0.1.0",
+    "kind": "stretch",
+    "name": "Cat-cow",
+    "rig": "humanoid",
+    "rigId": "humanoid@1",
+    "startPose": "all-fours",
+    "startPoseBase": [
+      {
+        "boneId": "hip_left",
+        "euler": {
+          "x": -90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "hip_right",
+        "euler": {
+          "x": -90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "knee_left",
+        "euler": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "knee_right",
+        "euler": {
+          "x": 90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "ankle_left",
+        "euler": {
+          "x": 65,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "ankle_right",
+        "euler": {
+          "x": 65,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "shoulder_left",
+        "euler": {
+          "x": -90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "shoulder_right",
+        "euler": {
+          "x": -90,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "wrist_left",
+        "euler": {
+          "x": 80,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      },
+      {
+        "boneId": "wrist_right",
+        "euler": {
+          "x": 80,
+          "y": 0,
+          "z": 0
+        },
+        "axes": [
+          "x"
+        ]
+      }
+    ],
+    "startContacts": [
+      "hands",
+      "knees",
+      "shins"
+    ],
+    "props": [],
+    "repeat": 6,
+    "phases": [
+      {
+        "name": "Cow: chest forward, back sags",
+        "durationSec": 1.2,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "spine",
+            "euler": {
+              "x": -20,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "chest",
+            "euler": {
+              "x": -10,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "neck",
+            "euler": {
+              "x": -30,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "hands",
+          "knees",
+          "shins"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      },
+      {
+        "name": "Cat: back rounds up",
+        "durationSec": 1.2,
+        "easing": "flow",
+        "targets": [
+          {
+            "boneId": "spine",
+            "euler": {
+              "x": 30,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "chest",
+            "euler": {
+              "x": 10,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          },
+          {
+            "boneId": "neck",
+            "euler": {
+              "x": 40,
+              "y": 0,
+              "z": 0
+            },
+            "axes": [
+              "x"
+            ]
+          }
+        ],
+        "groundLock": [
+          "hands",
+          "knees",
+          "shins"
+        ],
+        "reaches": [],
+        "pins": [],
+        "grips": []
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": []
+}

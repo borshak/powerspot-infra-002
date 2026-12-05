@@ -11,8 +11,14 @@ ROOT = Path(__file__).resolve().parents[4]  # repository root
 MOTIONS = ROOT / "content" / "motions"
 
 
-@pytest.fixture(scope="session", autouse=True)
-def parser_built():
+def pytest_configure(config):
+    config.addinivalue_line("markers", "parserless: runs from the golden IR, without the parser (node)")
+
+
+@pytest.fixture(autouse=True)
+def parser_built(request):
+    if request.node.get_closest_marker("parserless"):
+        return
     if not PARSER_CLI.exists():
         pytest.skip("Fizol parser is not built: npm ci && npm run build in tools/dsl/parser")
     if shutil.which("node") is None:
