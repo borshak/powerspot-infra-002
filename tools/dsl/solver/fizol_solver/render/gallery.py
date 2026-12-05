@@ -129,6 +129,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),
 details summary{cursor:pointer;color:var(--muted);font-size:13px}
 .diag{margin:4px 0 0;padding-left:18px;font-size:12px}.diag .error{color:var(--bad)}.diag .warning{color:var(--warn)}
 .sheet{width:100%;height:auto;margin-top:6px;border-radius:8px;background:#fff}
+.toc{max-width:1400px;margin:0 auto;padding:8px 16px 0}.toc summary{color:var(--muted);cursor:pointer}
+.toc ol{columns:3 260px;margin:8px 0;padding-left:22px;font-size:13px}.toc a{color:var(--fg)}.toc code{color:var(--muted);font-size:11px}
 """
 
 SCRIPT = """
@@ -196,6 +198,14 @@ chips.forEach((b) => b.onclick = () => {
 """
 
 
+def _contents(entries: list[Entry]) -> str:
+    """Every motion by name, a link to its card: a long page is found by name, not by scrolling."""
+    items = "".join(
+        f'<li><a href="#{escape(e.slug)}">{escape(e.name)}</a> <code>{escape(e.slug)}</code>{"" if e.ok else " ⚠"}</li>' for e in entries
+    )
+    return f'<nav class="toc"><details><summary>Содержание: {len(entries)}</summary><ol>{items}</ol></details></nav>'
+
+
 def render_gallery(entries: list[Entry], path: Path, title: str = "Fizol — анимации движений") -> int:
     """Write the page; returns its size in bytes."""
     props = sorted({p for e in entries for p in e.props})
@@ -214,7 +224,8 @@ def render_gallery(entries: list[Entry], path: Path, title: str = "Fizol — а�
         '<button type="button" id="all-restart">⟲ С начала</button>'
         f'<select id="global-speed" aria-label="Общая скорость">{speeds}</select>'
         '<button type="button" id="theme">Светлая тема</button></header>'
-        "<main>" + "".join(_card(i, e) for i, e in enumerate(entries)) + "</main>"
+        + _contents(entries)
+        + "<main>" + "".join(_card(i, e) for i, e in enumerate(entries)) + "</main>"
         f"<script>{SCRIPT}</script>"
         "</body></html>"
     )

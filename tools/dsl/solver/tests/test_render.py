@@ -74,5 +74,6 @@ def test_the_gallery_shows_every_motion_with_its_steps(tmp_path):
     for path in MOTIONS.glob("*.fizol"):
         assert f'id="{path.stem}"' in page
         assert f'src="{path.stem}.sheet.png"' in page
+        assert f'href="#{path.stem}"' in page  # in the contents, a link to its card
     assert page.count("<svg") == len(list(MOTIONS.glob("*.fizol")))  # inlined: the page works as one file
     assert page.count('class="scrub"') == page.count("<svg")
