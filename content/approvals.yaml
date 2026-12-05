@@ -2,75 +2,75 @@ approvals:
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: en-US
-  hash: ad84f72171f3a160f5429c0ddefe93a14648e56f60f5c0e2d2187147a4681138
+  hash: bc4953487caabe1d5e5d98d74e17afcffcdd4ec9ccb136d3d8b06aee74df611b
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: es-ES
-  hash: 129bf56ce4467d62032d79f952714bd6129bd4cd514a1e36b4428ecead244000
+  hash: b7e406cc5507f238750add41923ce4b24291e85a7764d42928c649b70f4aefd4
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: ru-RU
-  hash: eb354199ca366b0959918af598dac09b45ca4dc045226257630faf4f36f9aee1
+  hash: 62715e1792c8bff8d6dc5868ab12cdbfddcbac3c80a2ad478cc87d3312c68f63
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: uk-UA
-  hash: dd41027b7bb96f918914e4872051142d1a227dc967db4b9d1db57535513fe9b7
+  hash: f205a3690e150505125811f8aa184b030f2323ed84b5d09dfb6b6d329b5e9794
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: en-US
-  hash: 4df3415811d2f1ee2101d8f1cedbae2dd23a929817161179a96ee3540131de94
+  hash: 20e16a2faae65c502714f4ef3ad54e22fb128c3604d8147f8567558863a43142
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: es-ES
-  hash: d6967fb4670ea5f793a51298e929007a5da6e3b5c9f45c64ecc31f004dc32167
+  hash: 13ebae58ed33ca9cdfc954d05f22d2c00562bcc4ea974692aefafb6dedca57a4
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: ru-RU
-  hash: 1d0ebde9a9bccc7b9329187c3d75bacf81fd355934ec1e473fac623aa2aef8e4
+  hash: 3d5b98565eae44bbbe4daed85d0f685515d1c6ef22e124b96eafb2aaec8c045d
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: uk-UA
-  hash: 7bf48e2d9e024fca20304ce463994e55e86d7a86eee15a92b3c49cb766589acd
+  hash: 3c909f0854d4ef5d3730005ec8a44aeb1ddc7cee4883d5346afb7b34765857c8
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: en-US
-  hash: 5271890ec87bd65dbbdc9d2309c93839a533776e8b612a6faa1b48fe82b61a25
+  hash: 207ffea6370e41b20e2071faa76b5ae23c3e308ec33f0d807d27652438312b37
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: es-ES
-  hash: 6b2c80bb865468f668b0eff9838b713d9e6500fde15d044e71ea05cb4626c2b7
+  hash: 92e85e2dd9ae46f99645e485905ded575cef5efba524b3f35f09c84a48c921b3
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: ru-RU
-  hash: d4695d102543ea4524b31db4e4095f957425a104ed8403309097a9358a25a64e
+  hash: 29312e6c43bd9f657d685a21acbbb692d65ed23f2d234137c29554f62b02497a
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: uk-UA
-  hash: dc77c2c15ab2e63b02daca8846424d37480387b042e3d01c0e19398f265a3c6f
+  hash: 2b8e0dec8f6d78b6f2a18c40f7903cdcf4274b9fdda866e05d16989cc00fdfbc
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: en-US
@@ -530,75 +530,99 @@ approvals:
 - id: 01a247fa-383a-7062-a35b-91bc74826727
   slug: kickboxing-basics
   locale: en-US
-  hash: e17e6e3df237588b8fe835d5b1228b25671a980d778b6752f962ad966936cdc4
+  hash: 9a433a207f9063c2e16651398fca713378eaee553c056769daf9224313de73fe
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-383a-7062-a35b-91bc74826727
   slug: kickboxing-basics
   locale: es-ES
-  hash: e7d4405d9027e7bc009dff0dd06d03810e4a47febe4ba2b74dc80e99597ce179
+  hash: 87e2f36e5a0befa20f2145e28ef7758e88ca57b15e6dfd605840ba6b0d6663ea
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-383a-7062-a35b-91bc74826727
   slug: kickboxing-basics
   locale: ru-RU
-  hash: 96183c9dbd2477800bb8957f1af3e3101b6f745c3bcae063443686bbbe01c78d
+  hash: 18ddc7862780d1df125bc0b37c023f7cc7ac30aa51a0c5ae73abaf6b6c76c9bb
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-383a-7062-a35b-91bc74826727
   slug: kickboxing-basics
   locale: uk-UA
-  hash: a3fd8365a3693dedc396e3d96f0baa1fef2482273a6456f5d39906cb88c1c932
+  hash: 8291af31c738bf13d4075862052d92b1cea4d4489634684c07f9d3f432a70c02
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-392d-74b9-967e-caeea49ce3be
   slug: kickboxing-foundations
   locale: en-US
-  hash: e5eefbfa8cc879f902b4d1a3a19c946c6c919726513fad628e3641505505b3a4
+  hash: ecbcb0a863caf121ffdd0762caf8b961584a563f674bc663dee6b02878dc3ae8
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-392d-74b9-967e-caeea49ce3be
   slug: kickboxing-foundations
   locale: es-ES
-  hash: 7ed1932ce9c449e1cca0321200161d72909d7b7ae193818fc384111699c5bd86
+  hash: 39f7f57dee106bd372212f70c72c69b429af513d8c59317e3346852ec5058d9d
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-392d-74b9-967e-caeea49ce3be
   slug: kickboxing-foundations
   locale: ru-RU
-  hash: 5a9882a876457bb4bea92a82afc6be7569577fc244e33ba4b97a45ee171619ef
+  hash: d389eb20c7b4eba62a9adb6178d1b70be762c526d7666eca96738ff0f253477f
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-392d-74b9-967e-caeea49ce3be
   slug: kickboxing-foundations
   locale: uk-UA
-  hash: 6446894a29927b77a3b5c50878ba716129a1c3095dfdddae6a3820ce252ab980
+  hash: 27fef2591e53df8b08f1369a280d89234cfa45dfb3ea4aa4c03fa3afb6dfb418
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: en-US
-  hash: 7aaea0da0bc4545c5153e90148ff3d75357c1023b459b343d07d88ff979ba2db
+  hash: 471c555f5223c6e75dea4f1ac24c94045102fb70073d0acf11876710e377f998
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: es-ES
-  hash: 5bb1888e8a50f546b10d517d7e1836f69893fe6ee5ec451688316e6f2d9017ec
+  hash: 169a85aa2ba3f0ce731cc8475ecffcd1f1dcd3d3eb0e0daee33599971a89e377
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: ru-RU
-  hash: 30bc8b74b55ea421cea6198d6be5a390427749d8994474b07dcfcb2bdfa64ee5
+  hash: 2810e98123f728d03053383f91353547067c7ac4a9b7bd0cfd64ceefe0e908f6
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: uk-UA
-  hash: 2c39e61d16c39580b8b4dcdd242ac4b6a9ae39cbccf7c93bc5bc6a8e57935f99
+  hash: e6bba6f4ccf71a6864ba10ffaeee4611f350c5e10acf37d5491db42dbd551d95
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
+- id: 01a24822-4957-7751-b060-144d811a29b8
+  slug: kickboxing-roundhouse-kick
+  locale: en-US
+  hash: c07faac3251ab27c57435f5969da6eb5ec2a110e606f449c2534010359ca5f91
+  by: borshak
+  at: '2026-12-05T22:12:44Z'
+- id: 01a24822-4957-7751-b060-144d811a29b8
+  slug: kickboxing-roundhouse-kick
+  locale: es-ES
+  hash: da4f5a8a09d7d34d78105ed32226a50accce7813b896282bfd59cd2ad73a4980
+  by: borshak
+  at: '2026-12-05T22:12:44Z'
+- id: 01a24822-4957-7751-b060-144d811a29b8
+  slug: kickboxing-roundhouse-kick
+  locale: ru-RU
+  hash: be46981bc84bf022a0a1d284a6547b950cee9227e4b202b705c5d8e875f46723
+  by: borshak
+  at: '2026-12-05T22:12:44Z'
+- id: 01a24822-4957-7751-b060-144d811a29b8
+  slug: kickboxing-roundhouse-kick
+  locale: uk-UA
+  hash: e4547195ae95974091c5ff1886ce2eef26259806903bb50cc811a526b1dbda28
+  by: borshak
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-34d9-7295-b423-aa52b2608b16
   slug: martial-arts
   locale: en-US
@@ -650,27 +674,27 @@ approvals:
 - id: 01a247fa-38b3-733a-92f4-a893cc5c70a2
   slug: muay-thai-basics
   locale: en-US
-  hash: 4cf3aa41617a925d7453e776890659e4544d065068744a491baabcb44ead30d4
+  hash: 83d393b3ded25204ab3493529aac28cba30df8bd2004b18b23bcce4cb0435eb1
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-38b3-733a-92f4-a893cc5c70a2
   slug: muay-thai-basics
   locale: es-ES
-  hash: 0bd658a5e5bd6df13f7ea160b65b2f53a2c9e19839ccbefdfb64f542ec112339
+  hash: b00f30606eee5895c088ee1d8361592642479e8acbfcc5b786885329465bb245
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-38b3-733a-92f4-a893cc5c70a2
   slug: muay-thai-basics
   locale: ru-RU
-  hash: d1f03022f10f94f20fe8e1e211d23ef7dd689a0b7143020338e455a1f2d01cfe
+  hash: 015e80057b4ca887b0de32f803759707ea31141101ab37392a09e3b675933e3b
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-38b3-733a-92f4-a893cc5c70a2
   slug: muay-thai-basics
   locale: uk-UA
-  hash: 5ad73ce908d1752a50c6638326c407d41890aa498ddf76da0beff52bb9e0e758
+  hash: cbdd6f3d5b8912601cbdd7836edcc87140a6f4a25c6bd785db93e0af1a458dbc
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-39a7-7072-b185-2a1f49cecd63
   slug: muay-thai-foundations
   locale: en-US
@@ -698,51 +722,51 @@ approvals:
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: en-US
-  hash: 3eeb7373d5b9d0982ab4afa7aeab8303a1d7deab925d2f1a9cbd0efe69929303
+  hash: 2b280140f9e9039f2e907c2018eeff947218f0e81da29c50ea7b2d6b12244d26
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: es-ES
-  hash: 3cdd6ef5105be7323cfb471590291f8c1f727ffaf13add87794fa3c1c7a3df24
+  hash: cb483a2b0afc2e1c43319b9cbd7cf6e7e681b5db8688480b7cd1ed5c205f25c3
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: ru-RU
-  hash: 160e34f0204bec6472c97f113d0d7734f3e48958693f181064c904cee3cfccd4
+  hash: 0c875fa7c3103fd9fc79b0b19ff59cbdc7514e2def14f558c7d40b43d6e1ace6
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: uk-UA
-  hash: 7acc3848c05e4ab25b8c4ead7f64da15e731d7eb19e6fd6046e72a47fb51e054
+  hash: 6c375e8fd163e92085b7f026f4d73209b847511b7f5611c871ffe70c9358f1a0
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: en-US
-  hash: f5aea37b3d11de2f99a697f2bf829cd3e30d315cad1fa0ec82a474798dd4f039
+  hash: 3f9b7a0958ac0a0c4ee8dabab1b02599fa3016a7ad7e977e3b3ca334bc2e3066
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: es-ES
-  hash: 1077e79f3f5d68e9df1d5d46adbb6e1f6f17dd9bfdf1f6f3f5e3928bf89d7530
+  hash: b6c484a5c6fc0383f7ba354ef86468b9a5fdc71894ff040a99afdacd318822d8
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: ru-RU
-  hash: d79670ee5a9a26e76f75b5dc0d5589c5952850351f9d1c69b88dacfdc493a2c3
+  hash: e83dc0ce7a7a6f65c9c5d05f368ac008fb2d374ac861ff4619ff1c8f93bceb28
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: uk-UA
-  hash: a00fc721fa8dc9dd0ce4a4454ce3c47225379922affc301a917563ca1e32842d
+  hash: 840700cd76fca4a530e614d4b6f5e1a9afe38f7d6f06925651a978b2fc9b12d6
   by: borshak
-  at: '2026-12-05T21:02:16Z'
+  at: '2026-12-05T22:12:44Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: en-US
