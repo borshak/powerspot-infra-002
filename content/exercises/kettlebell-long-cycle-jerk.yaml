@@ -1,0 +1,97 @@
+id: 01a24756-0c44-7274-99ba-c380df359a68
+slug: kettlebell-long-cycle-jerk
+status: active
+discipline: kettlebells
+difficulty: 4
+title:
+  uk-UA: Поштовх гирі, довгий цикл
+  ru-RU: Толчок гири, длинный цикл
+  en-US: Kettlebell jerk, long cycle
+  es-ES: Envión con pesa rusa, ciclo largo
+summary:
+  uk-UA: Гиря на груди, підсід і виштовхування ногами, фіксація, мах між ніг.
+  ru-RU: Гиря на груди, подсед и выталкивание ногами, фиксация, мах между ног.
+  en-US: Bell at the chest, dip and drive with the legs, lock out, swing between the legs.
+  es-ES: Pesa al pecho, flexión e impulso con las piernas, bloqueo, balanceo entre las piernas.
+description:
+  uk-UA: '1. З маху між ніг підніміть гирю на груди.
+
+    2. Короткий підсід і різке випрямлення ніг — гиря летить угору.
+
+    3. Під гирю — другий підсід, рука вже пряма.
+
+    4. Встаньте з прямою рукою над головою: фіксація.
+
+    5. Опустіть гирю на груди, потім між ніг у мах.
+
+
+    Вгору гирю посилають ноги, рука лише фіксує.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. С маха между ног поднимите гирю на грудь.
+
+    2. Короткий подсед и резкое выпрямление ног — гиря летит вверх.
+
+    3. Под гирю — второй подсед, рука уже прямая.
+
+    4. Встаньте с прямой рукой над головой: фиксация.
+
+    5. Опустите гирю на грудь, затем между ног в мах.
+
+
+    Вверх гирю посылают ноги, рука лишь фиксирует.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. From the backswing, clean the bell to the chest.
+
+    2. A short dip and a sharp drive of the legs send the bell up.
+
+    3. Drop under it into a second dip; the arm is already straight.
+
+    4. Stand up with the arm straight overhead: the fixation.
+
+    5. Lower the bell to the chest, then between the legs into the swing.
+
+
+    The legs send the bell up; the arm only locks it.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Desde el balanceo, sube la pesa al pecho.
+
+    2. Una flexión corta y un impulso seco de piernas lanzan la pesa hacia arriba.
+
+    3. Métete debajo con una segunda flexión; el brazo ya está recto.
+
+    4. Ponte de pie con el brazo recto arriba: la fijación.
+
+    5. Baja la pesa al pecho y luego entre las piernas en el balanceo.
+
+
+    Las piernas lanzan la pesa; el brazo solo la bloquea.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 8
+  sides: each
+  tempoSeconds: 5
+  restSeconds: 60
+  progression:
+    step: 2
+    min: 4
+    max: 20
+media:
+- file: kettlebell-long-cycle-jerk.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура піднімає гирю на груди, виштовхує її ногами вгору, фіксує і опускає між ніг
+    ru-RU: Фигура поднимает гирю на грудь, выталкивает её ногами вверх, фиксирует и опускает между ног
+    en-US: The figure cleans the bell, drives it overhead with the legs, holds it and drops it between the legs
+    es-ES: La figura sube la pesa al pecho, la lanza arriba con las piernas, la fija y la baja entre las piernas
+defaultPhase: main

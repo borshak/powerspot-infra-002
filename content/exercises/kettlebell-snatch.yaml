@@ -1,0 +1,91 @@
+id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
+slug: kettlebell-snatch
+status: active
+discipline: kettlebells
+difficulty: 4
+title:
+  uk-UA: Ривок гирі
+  ru-RU: Рывок гири
+  en-US: Kettlebell snatch
+  es-ES: Arrancada con pesa rusa
+summary:
+  uk-UA: З маху між ніг — одним рухом на пряму руку над головою.
+  ru-RU: С маха между ног — одним движением на прямую руку над головой.
+  en-US: From the backswing to a straight arm overhead in one move.
+  es-ES: Del balanceo al brazo recto arriba en un solo movimiento.
+description:
+  uk-UA: '1. Гиря між ніг, таз відведено назад, спина рівна.
+
+    2. Різко випряміть таз — гиря летить уперед і вгору.
+
+    3. Біля голови просуньте кисть у ручку, щоб гиря м''яко лягла на передпліччя. Рука пряма: фіксація.
+
+    4. Опустіть гирю перед собою і пропустіть між ніг у мах.
+
+
+    Гирю піднімає таз, а не рука.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. Гиря между ног, таз отведён назад, спина ровная.
+
+    2. Резко выпрямите таз — гиря летит вперёд и вверх.
+
+    3. У головы просуньте кисть в ручку, чтобы гиря мягко легла на предплечье. Рука прямая: фиксация.
+
+    4. Опустите гирю перед собой и пропустите между ног в мах.
+
+
+    Гирю поднимает таз, а не рука.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. Bell between the legs, hips back, back straight.
+
+    2. Snap the hips straight: the bell flies forward and up.
+
+    3. Near the head, punch the hand through the handle so the bell settles softly on the forearm. Arm straight:
+    the fixation.
+
+    4. Let the bell drop in front and swing it back between the legs.
+
+
+    The hips lift the bell, not the arm.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Pesa entre las piernas, cadera atrás, espalda recta.
+
+    2. Extiende la cadera de golpe: la pesa sale hacia delante y arriba.
+
+    3. Junto a la cabeza, mete la mano en el asa para que la pesa caiga suave sobre el antebrazo. Brazo recto: la
+    fijación.
+
+    4. Deja caer la pesa por delante y llévala de nuevo entre las piernas.
+
+
+    La cadera sube la pesa, no el brazo.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 10
+  sides: each
+  tempoSeconds: 3
+  restSeconds: 60
+  progression:
+    step: 2
+    min: 6
+    max: 20
+media:
+- file: kettlebell-snatch.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура з маху між ніг піднімає гирю на пряму руку над головою і опускає її
+    ru-RU: Фигура с маха между ног поднимает гирю на прямую руку над головой и опускает её
+    en-US: From a swing between the legs the figure lifts the bell to a straight arm overhead and lowers it
+    es-ES: Desde el balanceo entre las piernas, la figura sube la pesa con el brazo recto y la baja
+defaultPhase: main

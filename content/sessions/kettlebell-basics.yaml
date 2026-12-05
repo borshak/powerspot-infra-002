@@ -1,0 +1,33 @@
+id: 01a24756-0d41-7375-b222-afeb965f9721
+slug: kettlebell-basics
+status: active
+kind: full
+title:
+  uk-UA: 'Гиря: основи'
+  ru-RU: 'Гиря: основы'
+  en-US: Kettlebell basics
+  es-ES: 'Pesa rusa: lo básico'
+summary:
+  uk-UA: Розминка і п'ять класичних вправ з гирею.
+  ru-RU: Разминка и пять классических упражнений с гирей.
+  en-US: A warm-up and five classic kettlebell lifts.
+  es-ES: Calentamiento y cinco ejercicios clásicos con pesa rusa.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: hip-circles
+- phase: main
+  exercise: kettlebell-turkish-get-up
+- phase: main
+  exercise: kettlebell-long-cycle-squat
+- phase: main
+  exercise: kettlebell-long-cycle-press
+- phase: main
+  exercise: kettlebell-long-cycle-jerk
+- phase: main
+  exercise: kettlebell-snatch
+- phase: cooldown
+  exercise: forward-fold

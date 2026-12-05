@@ -1,0 +1,98 @@
+id: 01a24756-0adf-701d-8f90-33f7c087f580
+slug: kettlebell-turkish-get-up
+status: active
+discipline: kettlebells
+difficulty: 4
+title:
+  uk-UA: Турецький підйом
+  ru-RU: Турецкий подъём
+  en-US: Turkish get-up
+  es-ES: Levantamiento turco
+summary:
+  uk-UA: 'Лежачи, гиря над плечем: встаньте з гирею над головою і поверніться на підлогу.'
+  ru-RU: 'Лёжа, гиря над плечом: встаньте с гирей над головой и вернитесь на пол.'
+  en-US: 'Lying, bell over the shoulder: stand up with it overhead and come back down.'
+  es-ES: 'Tumbado, pesa sobre el hombro: ponte de pie con ella arriba y vuelve al suelo.'
+description:
+  uk-UA: '1. Лягте на спину, гиря біля плеча. Візьміть її обома руками і вижміть однією вгору.
+
+    2. Зігніть ногу з боку гирі, стопа на підлозі. Перекотіться на лікоть іншої руки, потім на долоню.
+
+    3. Підніміть таз, заведіть пряму ногу назад під себе — на коліно.
+
+    4. Випряміть корпус і встаньте з напівприсіду на коліні.
+
+    5. Опускайтеся тими самими кроками у зворотному порядку.
+
+
+    Рука з гирею весь час пряма і вертикальна, погляд — на гирю.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. Лягте на спину, гиря у плеча. Возьмите её двумя руками и выжмите одной вверх.
+
+    2. Согните ногу со стороны гири, стопа на полу. Перекатитесь на локоть другой руки, затем на ладонь.
+
+    3. Поднимите таз, заведите прямую ногу назад под себя — на колено.
+
+    4. Выпрямите корпус и встаньте из полуприседа на колене.
+
+    5. Опускайтесь теми же шагами в обратном порядке.
+
+
+    Рука с гирей всё время прямая и вертикальная, взгляд — на гирю.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. Lie on your back with the bell by your shoulder. Take it with both hands and press it up with one.
+
+    2. Bend the leg on the bell''s side, foot on the floor. Roll onto the other elbow, then onto the hand.
+
+    3. Lift the hips and sweep the straight leg back under you onto the knee.
+
+    4. Bring the trunk upright and stand up from the half-kneeling position.
+
+    5. Come down through the same steps in reverse.
+
+
+    The bell arm stays straight and vertical the whole time; eyes on the bell.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Túmbate boca arriba con la pesa junto al hombro. Tómala con las dos manos y empújala hacia arriba con
+    una.
+
+    2. Flexiona la pierna del lado de la pesa, pie en el suelo. Rueda sobre el codo contrario y luego sobre la mano.
+
+    3. Eleva la cadera y lleva la pierna estirada hacia atrás, por debajo, hasta apoyar la rodilla.
+
+    4. Endereza el tronco y levántate desde media rodilla.
+
+    5. Baja por los mismos pasos en orden inverso.
+
+
+    El brazo de la pesa queda recto y vertical todo el tiempo; mirada en la pesa.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 2
+  sides: each
+  tempoSeconds: 40
+  restSeconds: 30
+  progression:
+    step: 1
+    min: 1
+    max: 5
+media:
+- file: kettlebell-turkish-get-up.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура лежачи вижимає гирю і встає з нею над головою, потім лягає назад
+    ru-RU: Фигура лёжа выжимает гирю и встаёт с ней над головой, затем ложится обратно
+    en-US: Lying, the figure presses the bell up and stands with it overhead, then lies back down
+    es-ES: Tumbada, la figura empuja la pesa hacia arriba y se levanta con ella, luego vuelve a tumbarse
+defaultPhase: main

@@ -91,7 +91,7 @@ def test_drafts_build_is_marked(content_dir, tmp_path):
     assert pipeline.build(load(content_dir), tmp_path / "out", drafts=True, version="2026-11-29.1") == []
     bundle = json.loads((tmp_path / "out/bundle.json").read_text(encoding="utf-8"))
     assert bundle["bundle"]["extensions"] == {"powerspot.build": {"drafts": True}}
-    assert len(bundle["exercises"]) == 8
+    assert len(bundle["exercises"]) == len(list((content_dir / "exercises").glob("*.yaml")))  # every one, approved or not
 
 
 def test_unknown_slug_and_variant_cycle_are_errors(content_dir):

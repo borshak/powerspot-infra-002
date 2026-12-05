@@ -1,0 +1,81 @@
+id: 01a24756-0bce-7340-9596-5dff859d86a0
+slug: kettlebell-long-cycle-press
+status: active
+discipline: kettlebells
+difficulty: 3
+title:
+  uk-UA: Жим гирі, довгий цикл
+  ru-RU: Жим гири, длинный цикл
+  en-US: Kettlebell press, long cycle
+  es-ES: Press con pesa rusa, ciclo largo
+summary:
+  uk-UA: Підйом гирі на груди, жим над головою, мах між ніг — і знову.
+  ru-RU: Подъём гири на грудь, жим над головой, мах между ног — и снова.
+  en-US: Clean the bell to the chest, press it overhead, swing it between the legs, repeat.
+  es-ES: Sube la pesa al pecho, empújala arriba, balanceo entre las piernas y otra vez.
+description:
+  uk-UA: '1. З маху між ніг підніміть гирю на груди.
+
+    2. Ноги прямі, корпус нерухомий. Вижміть гирю однією рукою до прямої вертикальної руки.
+
+    3. Поверніть гирю на груди, потім опустіть між ніг у мах.
+
+
+    Тисне тільки рука: ноги не допомагають — інакше це поштовх.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. С маха между ног поднимите гирю на грудь.
+
+    2. Ноги прямые, корпус неподвижен. Выжмите гирю одной рукой до прямой вертикальной руки.
+
+    3. Верните гирю на грудь, затем опустите между ног в мах.
+
+
+    Жмёт только рука: ноги не помогают — иначе это толчок.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. From the backswing, clean the bell to the chest.
+
+    2. Legs straight, trunk still. Press the bell with one arm until the arm is straight and vertical.
+
+    3. Bring the bell back to the chest, then drop it between the legs into the swing.
+
+
+    Only the arm presses: no help from the legs, or it becomes a jerk.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Desde el balanceo, sube la pesa al pecho.
+
+    2. Piernas rectas, tronco quieto. Empuja la pesa con un brazo hasta dejarlo recto y vertical.
+
+    3. Devuelve la pesa al pecho y luego déjala caer entre las piernas en el balanceo.
+
+
+    Solo empuja el brazo: las piernas no ayudan, si no, es un envión.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 6
+  sides: each
+  tempoSeconds: 5
+  restSeconds: 60
+  progression:
+    step: 1
+    min: 3
+    max: 12
+media:
+- file: kettlebell-long-cycle-press.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура піднімає гирю на груди, вижимає її вгору і опускає між ніг
+    ru-RU: Фигура поднимает гирю на грудь, выжимает её вверх и опускает между ног
+    en-US: The figure cleans the bell to the chest, presses it overhead and drops it between the legs
+    es-ES: La figura sube la pesa al pecho, la empuja hacia arriba y la baja entre las piernas
+defaultPhase: main

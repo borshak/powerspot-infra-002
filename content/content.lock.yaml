@@ -64,3 +64,43 @@ items:
     slug: foundations
     revision: 1
     hash: cd3bf9929f7dd11b27544db8726b75e1d06253d3c24a9f702a2729c904986ad2
+  01a24756-0a69-76eb-a448-6fbe095c128f:
+    kind: disciplines
+    slug: kettlebells
+    revision: 1
+    hash: 064887044608205eac8393d199a3ec9802030d08e8b5a6aa9e0b1a77b880a0eb
+  01a24756-0adf-701d-8f90-33f7c087f580:
+    kind: exercises
+    slug: kettlebell-turkish-get-up
+    revision: 1
+    hash: 1fffcead7cf0306916377c8d5ca3d5b32d5c64abf640ea14f6c91fa60063ff91
+  01a24756-0b55-75d8-8e06-4c19fe218b6d:
+    kind: exercises
+    slug: kettlebell-long-cycle-squat
+    revision: 1
+    hash: 8020d698b69cf3398f60bbd80d7950dcc496e1c2d283364928fd96fc3847a485
+  01a24756-0bce-7340-9596-5dff859d86a0:
+    kind: exercises
+    slug: kettlebell-long-cycle-press
+    revision: 1
+    hash: becdc2abbbab96f12f5681d6967b454a14d2c1b3dad33cce0b23652d1e5b0517
+  01a24756-0c44-7274-99ba-c380df359a68:
+    kind: exercises
+    slug: kettlebell-long-cycle-jerk
+    revision: 1
+    hash: 4571c1420a6a48733034b227ad0859577d505ab300986d8cf5e30b5e82738068
+  01a24756-0cc7-75f5-a11e-0c6070a17d0b:
+    kind: exercises
+    slug: kettlebell-snatch
+    revision: 1
+    hash: 1509e1328c73250bbac3481c49559012c8177f3e7d2e069ab29d98bcc4878914
+  01a24756-0d41-7375-b222-afeb965f9721:
+    kind: sessions
+    slug: kettlebell-basics
+    revision: 1
+    hash: 44e225e16780cc14076c90f7c960412e6d83cb6d6cabd39c427423711de97c1e
+  01a24756-0db9-70b3-ae7e-bf0012afd02a:
+    kind: courses
+    slug: kettlebell-foundations
+    revision: 1
+    hash: 0148a4b5ba7022955bb47e2c28d74cd1777f7f3eeccbfc92d370f45d63d203c9
