@@ -359,6 +359,30 @@ approvals:
   hash: e0c8c87645ebcf490f6b9bbaf9631f1d6179fed3ffc16e6466e94c8b598cf742
   by: borshak
   at: '2026-12-05T19:13:23Z'
+- id: 01a24776-2819-72ae-8a78-1b200186b4a5
+  slug: kettlebell-swing
+  locale: en-US
+  hash: af474bf915a8946a43fa7f411e33b788395840258ea6cbc2d7ac6494ebc2f8ee
+  by: borshak
+  at: '2026-12-05T20:18:25Z'
+- id: 01a24776-2819-72ae-8a78-1b200186b4a5
+  slug: kettlebell-swing
+  locale: es-ES
+  hash: 117c1dcbc8f6f92cf06962528e08c98da18ec7ff002361d35531d939ea6aedbf
+  by: borshak
+  at: '2026-12-05T20:18:25Z'
+- id: 01a24776-2819-72ae-8a78-1b200186b4a5
+  slug: kettlebell-swing
+  locale: ru-RU
+  hash: c69f7f134a95baf9b5ddaa2b32a495c6cdecd5a419c8fbc5b28b4905df73e011
+  by: borshak
+  at: '2026-12-05T20:18:25Z'
+- id: 01a24776-2819-72ae-8a78-1b200186b4a5
+  slug: kettlebell-swing
+  locale: uk-UA
+  hash: 5c9254e2ffbf6c0e5c6c23ea4d6108be7f8b916bc4f48e8590d8635f3fd66737
+  by: borshak
+  at: '2026-12-05T20:18:25Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: en-US
