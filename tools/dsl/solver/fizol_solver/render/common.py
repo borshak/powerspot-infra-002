@@ -135,7 +135,8 @@ def strokes(frame: dict, cam: Camera) -> tuple[list[Stroke], tuple[float, float]
     out += limb(near_side, ["hip", "knee", "ankle"], "ankle", 7)
     out += limb(near_side, ["scapula", "shoulder", "elbow", "wrist"], "wrist", 6)
     for prop in frame.get("props", []):
-        far = prop["held"] is not None and is_far(prop["held"].rsplit("_", 1)[1])
+        held = prop["held"]
+        far = held is not None and "_" in held and is_far(held.rsplit("_", 1)[1])  # in both hands (`hands`): near
         for sphere in prop["spheres"]:
             cx, cy = pr(sphere["centre"])
             r = sphere["radius"]

@@ -64,6 +64,12 @@ describe("carry, release, lockout", () => {
     expect(ir!.startCarries).toEqual([{ prop: "kb", hands: ["hand_left"], hold: "rack" }]);
   });
 
+  it("a hold that takes two hands accepts `hands`", () => {
+    const { ir, errors } = parse(doc(head, '  step "Swing" 1s flow:\n    carry: hands kb hang\n    ground-lock: feet\n'));
+    expect(errors).toEqual([]);
+    expect(ir!.phases[0]!.carries).toEqual([{ prop: "kb", hands: ["hand_left", "hand_right"], hold: "hang" }]);
+  });
+
   it("expands `arms` to both arms", () => {
     const { ir } = parse(doc(head, '  step "Up" 1s flow:\n    lockout: arms\n    ground-lock: feet\n'));
     expect(ir!.phases[0]!.lockouts).toEqual(["arm_left", "arm_right"]);

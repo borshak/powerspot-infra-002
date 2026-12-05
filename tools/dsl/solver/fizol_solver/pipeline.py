@@ -10,7 +10,7 @@ from .diagnostics import Diagnostics
 from .dynamics import check_dynamic
 from .ir import parse_file
 from .keys import keys_from_ir
-from .props import instances_from_ir
+from .props import check_overlap, instances_from_ir
 from .rig import DEFAULT_HEIGHT_M, DEFAULT_RIG, Rig, load_rig
 from .solve import SolvedKey, solve_key
 from .timeline import build_frames, key_records
@@ -57,6 +57,7 @@ def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) 
     frames = build_frames(rig, solved, fps, diag, instances)
     dynamic = [i for i, sk in enumerate(solved) if sk.key.balance == "dynamic"]  # frames["keys"] follow `solved`
     check_dynamic(frames, dynamic, diag)  # L2
+    check_overlap(frames, diag, rig)
     return Result(ir["name"], rig, diag, solved, frames, key_records(rig, solved, frames))
 
 

@@ -74,7 +74,11 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 
 - Holds of `kettlebell@1`: `hang` (hangs under the hand: backswing, swing, the start of a clean or a
   snatch, taking it from the floor), `rack` (on the back of the forearm: rack, overhead lockout,
-  get-up). One hand per prop.
+  get-up). `hang` also takes both hands: `carry: hands kb hang` for a two-hand swing; the solver puts
+  the hands side by side on the handle.
+- A bell swung back between the legs passes between the knees: with the feet narrow it goes through
+  a thigh (`prop.body`). Widen the stance (`hips: abduct` with `ankles: evert` as much) and bring the
+  hand to the middle (`shoulder_right: adduct` 15–17). Two bells must not overlap (`prop.overlap`).
 - `carry` is state: it stays until another `carry` or `release`. A bell is taken from the floor and
   put down only where it stands on the floor: write `reach: kb floor` in that step (or the step
   before `release`), otherwise `prop.float`.
@@ -100,6 +104,9 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | `contact.slide` | planted contacts would move | write fewer joints; let the solver settle them |
 | `reach.miss` | the hand (or the held prop) cannot reach the floor in range | bend the trunk more or drop the reach |
 | `prop.float` | a prop is taken or put down above the floor | `reach: <prop> floor` in that step |
+| `prop.body` | a prop passes through a thigh or a shank in some frame | stance wider, the hand to the middle or out to the side |
+| `prop.overlap` | two props pass through each other | move the hands apart |
+| `prop.hands-apart` | both hands on one prop cannot come together on the handle | bring the arms forward (`shoulders: flex`) |
 | `lockout.miss` | a locked-out arm cannot get vertical | change the trunk; the shoulder has run out of range |
 | `balance.zmp` | moving, the figure would tip (zero moment point outside the support) | lengthen the step, centre the poses, widen the stance; `balance: off` only for a jump or a throw |
 | `unsupported.*` | a feature the solver does not do yet | rephrase without it |

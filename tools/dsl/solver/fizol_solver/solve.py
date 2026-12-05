@@ -30,7 +30,7 @@ from scipy.optimize import least_squares
 from .diagnostics import Diagnostics
 from .keys import Key
 from .kinematics import Fk, Pose, forward, rot
-from .props import Instance, Placed, held, loads
+from .props import Instance, Placed, grip_point, held, loads
 from .rig import AXES, Rig
 
 UP = np.array([0.0, 1.0, 0.0])
@@ -42,6 +42,9 @@ JAC_STEP = 0.05  # degrees: finite-difference step of the optimiser
 LOCKOUT_TOL = 5.0  # degrees: a locked-out arm this far from vertical is a diagnostic
 LOCKOUT_KEEP = 2.0  # degrees: the previous key's lockout angles are kept if they get this close
 LOCKOUT_SEEDS = 6  # grid seeds optimised when looking for a lockout
+LEAN_ROUNDS = 4  # lean-then-lock passes when a key also locks an arm out
+LEAN_TOL = 0.005  # m: the lean has converged when body and props are this close over the middle of the feet
+TOGETHER_TOL = 0.02  # m: two hands on one handle this far from their grips is a diagnostic
 
 
 @dataclass
@@ -304,6 +307,9 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         return p
 
     pose = _settle(rig, key, pose, placed, diag, previous)
+    for name, carry in key.carries.items():
+        if len(carry.hands) == 2 and name in instances:
+            pose = _together(rig, pose, placed, instances[name], carry)
     pose = lock(pose)
 
     hinge = float(pose.get("pelvis", np.zeros(3))[0])
@@ -322,7 +328,12 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         # In a swing or a snatch (`dynamic`) the body leans against the bell the same way: the whole
         # figure tilts at the ankles until body and bell together are over the middle of the feet.
         legs_back = Var([("ankle_left", 0), ("ankle_right", 0)], coupled=[] if lean else [("pelvis", 0, 1.0)])
-        pose = lock(optimise(rig, pose, [legs_back], over_midfoot))
+        # A lockout turns the arm back to the vertical after the body tilts, which moves the centre of
+        # mass again: lean and lock until they agree.
+        for _ in range(LEAN_ROUNDS if key.lockouts else 1):
+            pose = lock(optimise(rig, pose, [legs_back], over_midfoot))
+            if abs(over_midfoot(pose)) < 50.0 * LEAN_TOL:
+                break
         shift = float(np.dot(placed(pose).fk.p["pelvis"] - pelvis_before, _facing(key.turn)))
         direction = "back" if shift < 0 else "forward"
         if lean:
@@ -495,16 +506,48 @@ def lockout_error(fk: Fk, rig: Rig, limb: str) -> float:
     return float(np.degrees(np.arccos(np.clip(np.dot(d / np.linalg.norm(d), UP), -1.0, 1.0))))
 
 
+def _arms(sides: tuple[str, ...]) -> list[Var]:
+    """The arm channels that move a held prop: shoulder flexion and adduction, elbow, wrist."""
+    out = []
+    for side in sides:
+        out += [Var([(f"shoulder_{side}", 0)]), Var([(f"shoulder_{side}", 2)], weight=0.5), Var([(f"elbow_{side}", 0)], weight=2.0), Var([(f"wrist_{side}", 0)], weight=0.5)]
+    return out
+
+
+def _apart(fk: Fk, spec, carry) -> np.ndarray:
+    """Two hands on one handle: how far the grips are from side by side, `handSpacing` apart (metres)."""
+    left, right = grip_point(fk, "hand_left"), grip_point(fk, "hand_right")
+    lateral = fk.R["pelvis"] @ np.array([1.0, 0.0, 0.0])  # the body's left
+    return (left - right) - spec.spacing[carry.hold] * lateral
+
+
+def _together(rig: Rig, pose: Pose, placed, instance: Instance, carry) -> Pose:
+    """Both hands on one handle: the arms close in until the grips sit side by side; the point between
+    them stays where the written angles put it. Channels the author wrote are kept only as a start."""
+    start = placed(pose).fk
+    middle = (grip_point(start, "hand_left") + grip_point(start, "hand_right")) / 2
+
+    def residual(p: Pose) -> np.ndarray:
+        fk = placed(p).fk
+        mid = (grip_point(fk, "hand_left") + grip_point(fk, "hand_right")) / 2
+        return np.concatenate([300.0 * _apart(fk, instance.spec, carry), 30.0 * (mid - middle)])
+
+    return optimise(rig, pose, _arms(("left", "right")), residual)
+
+
 def _reach_prop(rig: Rig, pose: Pose, placement: Placement, key: Key, instance: Instance, where: str, diag: Diagnostics) -> Pose:
-    """`reach: <prop> floor`: the arm that holds the prop lowers it until it stands on the floor."""
+    """`reach: <prop> floor`: the arm (or both arms) holding the prop lowers it until it stands on the floor."""
     carry = key.carries[instance.name]
-    side = carry.hands[0].rsplit("_", 1)[1]
-    chain = [Var([(f"shoulder_{side}", 0)]), Var([(f"elbow_{side}", 0)], weight=2.0), Var([(f"wrist_{side}", 0)], weight=0.5)]
+    sides = tuple(hand.rsplit("_", 1)[1] for hand in carry.hands)
+    chain = _arms(sides) if len(sides) == 2 else [Var([(f"shoulder_{sides[0]}", 0)]), Var([(f"elbow_{sides[0]}", 0)], weight=2.0), Var([(f"wrist_{sides[0]}", 0)], weight=0.5)]
 
     def to_floor(p: Pose) -> np.ndarray:
         fk = flat_on(forward(rig, p, placement.R, placement.t), list(placement.fk.flat))
         _, body = fk.body_points()
-        return np.concatenate([[200.0 * held(fk, instance, carry).bottom], 200.0 * np.minimum(0.0, body[:, 1])])
+        parts = [[200.0 * held(fk, instance, carry).bottom], 200.0 * np.minimum(0.0, body[:, 1])]
+        if len(sides) == 2:
+            parts.append(300.0 * _apart(fk, instance.spec, carry))
+        return np.concatenate(parts)
 
     pose = optimise(rig, pose, chain, to_floor)
     miss = held(forward(rig, pose, placement.R, placement.t), instance, carry).bottom
@@ -519,6 +562,12 @@ def _check_props(rig: Rig, key: Key, placement: Placement, props: list[Placed], 
         off = lockout_error(placement.fk, rig, limb)
         if off > LOCKOUT_TOL:
             diag.warning(where, "lockout.miss", f"`lockout: {limb}` stays {off:.0f}° off vertical within the shoulder's range of motion", off_deg=off)
+    for p in props:
+        carry = key.carries.get(p.name)
+        if carry is not None and len(carry.hands) == 2:
+            off = float(np.linalg.norm(_apart(placement.fk, p.spec, carry)))
+            if off > TOGETHER_TOL:
+                diag.warning(where, "prop.hands-apart", f"both hands hold `{p.name}` but the grips are {off * 100:.1f} cm from side by side on the handle within the arms' range of motion", off_m=off)
     for p in props:
         if p.bottom < -PENETRATION:
             diag.error(where, "floor.penetration", f"below the floor: {p.name} {-p.bottom * 100:.1f} cm", points={p.name: -p.bottom})

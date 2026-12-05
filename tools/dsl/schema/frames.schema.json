@@ -117,7 +117,7 @@
       "properties": {
         "name": { "description": "The instance named in the document (`kb`).", "type": "string" },
         "prop": { "description": "Registry id, e.g. `kettlebell@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
-        "held": { "description": "The hand holding it (`hand_right`), or null on the floor.", "type": ["string", "null"] },
+        "held": { "description": "The hand holding it (`hand_right`), `hands` when both hold it, or null on the floor.", "type": ["string", "null"] },
         "spheres": {
           "type": "array",
           "items": {

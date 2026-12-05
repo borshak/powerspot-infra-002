@@ -14,8 +14,9 @@
   },
   "holds": {
     "hang": {
-      "description": "The bell hangs from the handle: standing with the bell in front, the backswing between the legs, swings, the start of a clean or a snatch, taking the bell from the floor.",
-      "hands": [1],
+      "description": "The bell hangs from the handle: standing with the bell in front, the backswing between the legs, swings, the start of a clean or a snatch, taking the bell from the floor. In both hands (a two-hand swing) the hands grip the handle side by side, `handSpacing` apart (grip centre to grip centre).",
+      "hands": [1, 2],
+      "handSpacing": 0.075,
       "body": [0, -0.155, 0]
     },
     "rack": {

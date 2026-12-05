@@ -4,15 +4,18 @@ fizol exercise "Kettlebell snatch"
 
   # One bell in the right hand (the left-hand side is the mirror). From the backswing the hips drive the
   # bell forward and up in one move; the hand punches through and the arm locks overhead; the bell
-  # drops in front and swings back between the legs. Ballistic steps are `balance: dynamic`.
+  # drops in front and swings back between the legs. Ballistic steps are `balance: dynamic`, and so is
+  # the fixation: the body stays leaned in under the bell overhead. The stance is wider than in the long
+  # cycle and the hand passes close to the middle: the bell swings back between the knees, not through
+  # them (rig `volumes`).
   pose start = standing:
-    hips: abduct 10
-    ankles: evert 10
+    hips: abduct 15
+    ankles: evert 15
     pelvis: hinge 60
     knees: flex 30
     ankles: dorsiflex 10
     shoulder_right: flex 5
-    shoulder_right: adduct 15
+    shoulder_right: adduct 17
     elbow_right: flex 0
     carry: hand_right kb hang
 
@@ -35,6 +38,7 @@ fizol exercise "Kettlebell snatch"
   step "Fixation" 0.5s linear:
     lockout: arm_right
     ground-lock: feet
+    balance: dynamic
 
   step "Drop: the bell falls in front" 0.4s flow:
     shoulder_right: flex 90
@@ -49,7 +53,7 @@ fizol exercise "Kettlebell snatch"
     knees: flex 30
     ankles: dorsiflex 10
     shoulder_right: flex 5
-    shoulder_right: adduct 15
+    shoulder_right: adduct 17
     elbow_right: flex 0
     carry: hand_right kb hang
     ground-lock: feet

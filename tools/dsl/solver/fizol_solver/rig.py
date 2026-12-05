@@ -52,6 +52,7 @@ class Rig:
     head_centre: tuple[str, np.ndarray, float]
     body_mass_kg: float
     limbs: dict[str, list[str]]  # `arm_right` → its joints, shoulder to wrist
+    capsules: list[tuple[str, str, str, float, float]]  # body volumes props stay out of: (name, from, to, radius at each end m)
     raw: dict = field(repr=False)
 
     def euler_box(self, bone: str) -> dict[str, tuple[float, float]]:
@@ -130,5 +131,10 @@ def load_rig(rig_id: str = DEFAULT_RIG, height: float = DEFAULT_HEIGHT_M) -> Rig
         head_centre=(hc["bone"], vec(hc["point"]), float(hc["radius"]) * h),
         body_mass_kg=float(raw["bodyMass"]["defaultKg"]),
         limbs=dict(raw["limbs"]["sides"]),
+        capsules=[
+            (f"{c['name']}_{side}", f"{c['from']}_{side}", f"{c['to']}_{side}", float(c["radius"][0]) * h, float(c["radius"][1]) * h)
+            for c in raw.get("volumes", {}).get("capsules", [])
+            for side in ("left", "right")
+        ],
         raw=raw,
     )

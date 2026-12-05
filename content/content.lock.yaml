@@ -87,13 +87,13 @@ items:
   01a24756-0c44-7274-99ba-c380df359a68:
     kind: exercises
     slug: kettlebell-long-cycle-jerk
-    revision: 1
-    hash: 4571c1420a6a48733034b227ad0859577d505ab300986d8cf5e30b5e82738068
+    revision: 2
+    hash: b0408100b49e50aa08e4a3a3644843335ff92c530a2fc0041f4752419effde7d
   01a24756-0cc7-75f5-a11e-0c6070a17d0b:
     kind: exercises
     slug: kettlebell-snatch
-    revision: 1
-    hash: 1509e1328c73250bbac3481c49559012c8177f3e7d2e069ab29d98bcc4878914
+    revision: 2
+    hash: 9e8a2bd018696ebc3932a930480b6166ffe7f4d84f9b315d64cbcb9dff720bdf
   01a24756-0d41-7375-b222-afeb965f9721:
     kind: sessions
     slug: kettlebell-basics
@@ -104,3 +104,8 @@ items:
     slug: kettlebell-foundations
     revision: 1
     hash: 0148a4b5ba7022955bb47e2c28d74cd1777f7f3eeccbfc92d370f45d63d203c9
+  01a24776-2819-72ae-8a78-1b200186b4a5:
+    kind: exercises
+    slug: kettlebell-swing
+    revision: 1
+    hash: 2802c97859ca575a01ee1b3e4424ca3ed32597a1dd40b3d680e0546dc5b97232

@@ -123,9 +123,6 @@ def _carries(written: list[dict], carries: dict[str, Carry], where: str, diag: D
     """Carries are state: a step names the props it takes or re-grips, the others keep theirs."""
     out = dict(carries)
     for c in written:
-        if len(c["hands"]) != 1:
-            diag.error(where, "unsupported.carry", f"`{c['prop']}` in both hands: two-hand holds are not placed by this solver version")
-            continue
         for prop, other in list(out.items()):
             if prop != c["prop"] and set(other.hands) & set(c["hands"]):
                 diag.error(where, "prop.hand-busy", f"{c['hands'][0]} takes `{c['prop']}` but still holds `{prop}`: release it first")

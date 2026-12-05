@@ -1,0 +1,35 @@
+fizol exercise "Kettlebell swing"
+  rig humanoid
+  prop kb = kettlebell 16kg
+
+  # One bell in both hands, the hands side by side on the handle (the registry's `handSpacing`). The
+  # hips drive the bell forward to chest height and the arms only guide it; it swings back between
+  # the legs. Both steps are `balance: dynamic`: the body leans back against the bell at the top and
+  # the solver checks the zero moment point through the swing.
+  pose start = standing:
+    hips: abduct 10
+    ankles: evert 10
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulders: flex 5
+    elbows: flex 0
+    carry: hands kb hang
+
+  step "Hips drive: the bell swings to the chest" 0.55s flow:
+    pelvis: hinge 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulders: flex 90
+    ground-lock: feet
+    balance: dynamic
+
+  step "Back between the legs" 0.6s flow:
+    pelvis: hinge 60
+    knees: flex 30
+    ankles: dorsiflex 10
+    shoulders: flex 5
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 10
