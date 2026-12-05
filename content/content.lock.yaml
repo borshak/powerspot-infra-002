@@ -207,8 +207,8 @@ items:
   01a24849-2451-7572-b795-6cdf705af816:
     kind: sessions
     slug: general-fitness-basics
-    revision: 2
-    hash: 5feb9a86c8020417528fe6704ee2b53b25290e639e5d228a455726f7688ad80e
+    revision: 3
+    hash: 1031a5d6c670d2006967e78ad0a2e5d1cfda28b3ecb4d09d9d7858b30b58247d
   01a24849-24d4-70e4-9f4b-eb31f8763528:
     kind: courses
     slug: general-fitness-foundations
@@ -269,3 +269,8 @@ items:
     slug: general-fitness-reverse-lunge
     revision: 1
     hash: b74fe2ae2c81220b9544b5de0bdb0603a6f13f3aa8a0b84ae91bd9cbbcd5e665
+  01a24878-be82-700f-8e29-317030b07196:
+    kind: exercises
+    slug: general-fitness-glute-bridge
+    revision: 1
+    hash: 3247af9b3129519234627a5a7b8ef0ff7a6069379b3ea057dc4ad29a9bd1f397

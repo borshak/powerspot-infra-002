@@ -1,0 +1,75 @@
+id: 01a24878-be82-700f-8e29-317030b07196
+slug: general-fitness-glute-bridge
+status: active
+discipline: general-fitness
+difficulty: 1
+title:
+  uk-UA: Сідничний міст
+  ru-RU: Ягодичный мост
+  en-US: Glute bridge
+  es-ES: Puente de glúteos
+summary:
+  uk-UA: Лежачи на спині, підніміть таз до прямої лінії від плечей до колін.
+  ru-RU: Лёжа на спине, поднимите таз до прямой линии от плеч до колен.
+  en-US: Lying on your back, lift the hips into a straight line from the shoulders to the knees.
+  es-ES: Boca arriba, sube la cadera hasta alinear hombros y rodillas.
+description:
+  uk-UA: |-
+    1. Ляжте на спину, коліна зігнуті, стопи на підлозі на ширині таза, руки вздовж тіла.
+
+    2. Упріться п'ятами й підніміть таз: плечі, таз і коліна — одна лінія. Сідниці напружені.
+
+    3. Повільно опустіть таз на підлогу.
+
+    Не прогинайте поперек у верхній точці: піднімає таз, а не спина.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Лягте на спину, колени согнуты, стопы на полу на ширине таза, руки вдоль тела.
+
+    2. Упритесь пятками и поднимите таз: плечи, таз и колени — одна линия. Ягодицы напряжены.
+
+    3. Медленно опустите таз на пол.
+
+    Не прогибайте поясницу в верхней точке: поднимает таз, а не спина.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Lie on your back, knees bent, feet flat and hip-width apart, arms by your sides.
+
+    2. Press through the heels and lift the hips until shoulders, hips and knees are in one line. Squeeze the glutes.
+
+    3. Lower the hips slowly to the floor.
+
+    Do not arch the lower back at the top: the hips lift, not the back.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. Túmbate boca arriba, rodillas flexionadas, pies apoyados a la anchura de la cadera, brazos a los lados.
+
+    2. Empuja con los talones y sube la cadera hasta alinear hombros, cadera y rodillas. Aprieta los glúteos.
+
+    3. Baja la cadera despacio al suelo.
+
+    No arquees la zona lumbar arriba: sube la cadera, no la espalda.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 12
+  sets: 2
+  tempoSeconds: 3
+  restSeconds: 45
+  progression:
+    step: 2
+    min: 8
+    max: 25
+media:
+- file: general-fitness-glute-bridge.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура лежить на спині й піднімає таз, спираючись на лопатки й стопи
+    ru-RU: Фигура лежит на спине и поднимает таз, опираясь на лопатки и стопы
+    en-US: Lying on its back, the figure lifts the hips on the shoulder blades and feet
+    es-ES: Boca arriba, la figura sube la cadera apoyada en los omóplatos y los pies
+defaultPhase: main

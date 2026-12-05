@@ -1,6 +1,6 @@
 {
   "ir": {
-    "version": "0.3.1",
+    "version": "0.3.2",
     "kind": "exercise",
     "name": "Kettlebell: take, clean, press, put down",
     "rig": "humanoid",

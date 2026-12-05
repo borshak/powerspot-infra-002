@@ -8,10 +8,10 @@ title:
   en-US: General fitness basics
   es-ES: 'Preparación física: lo básico'
 summary:
-  uk-UA: Розминка, марш, присідання, випади, віджимання з колін, підйоми на носки й планка.
-  ru-RU: Разминка, марш, приседания, выпады, отжимания с колен, подъёмы на носки и планка.
-  en-US: A warm-up, marching, squats, lunges, knee push-ups, calf raises and the plank.
-  es-ES: Calentamiento, marcha, sentadillas, zancadas, flexiones con rodillas, elevación de talones y plancha.
+  uk-UA: Розминка, марш, присідання, випади, віджимання з колін, міст, підйоми на носки й планка.
+  ru-RU: Разминка, марш, приседания, выпады, отжимания с колен, мост, подъёмы на носки и планка.
+  en-US: A warm-up, marching, squats, lunges, knee push-ups, the glute bridge, calf raises and the plank.
+  es-ES: Calentamiento, marcha, sentadillas, zancadas, flexiones con rodillas, puente, elevación de talones y plancha.
 blocks:
 - phase: warmup
   exercise: neck-rolls
@@ -27,6 +27,8 @@ blocks:
   exercise: general-fitness-reverse-lunge
 - phase: main
   exercise: general-fitness-knee-push-up
+- phase: main
+  exercise: general-fitness-glute-bridge
 - phase: main
   exercise: general-fitness-calf-raise
 - phase: main
