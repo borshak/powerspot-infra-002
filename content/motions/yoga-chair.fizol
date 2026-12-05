@@ -1,0 +1,28 @@
+fizol exercise "Chair pose"
+  version 0.3
+  rig humanoid
+
+  # Utkatasana: sit back as into a chair, arms up; `balance: auto` keeps the weight over the feet.
+
+  pose start = standing
+
+  step "Sit back, arms up" 3s flow:
+    hips: flex 70
+    knees: flex 80
+    ankles: dorsiflex 25
+    shoulders: flex 160
+    ground-lock: feet
+    balance: auto
+
+  step "Hold" 5s linear:
+    ground-lock: feet
+    balance: auto
+
+  step "Stand up" 2.5s settle:
+    hips: flex 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulders: flex 0
+    ground-lock: feet
+
+  repeat 1

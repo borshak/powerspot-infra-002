@@ -1,0 +1,33 @@
+id: 01a24857-ecd1-745e-8e62-95debdfc22f2
+slug: yoga-basics
+status: active
+kind: full
+title:
+  uk-UA: 'Йога: основи'
+  ru-RU: 'Йога: основы'
+  en-US: Yoga basics
+  es-ES: 'Yoga: lo básico'
+summary:
+  uk-UA: Розминка, гора, стілець, дерево, собака мордою вниз, нахил сидячи й поза дитини.
+  ru-RU: Разминка, гора, стул, дерево, собака мордой вниз, наклон сидя и поза ребёнка.
+  en-US: A warm-up, mountain, chair, tree, downward dog, a seated forward bend and child's pose.
+  es-ES: Calentamiento, montaña, silla, árbol, perro boca abajo, flexión sentada y postura del niño.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: cat-cow
+- phase: main
+  exercise: yoga-mountain-arms-up
+- phase: main
+  exercise: yoga-chair
+- phase: main
+  exercise: yoga-tree
+- phase: main
+  exercise: yoga-downward-dog
+- phase: main
+  exercise: yoga-seated-forward-bend
+- phase: cooldown
+  exercise: childs-pose

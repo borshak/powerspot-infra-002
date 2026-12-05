@@ -1,0 +1,83 @@
+id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
+slug: yoga-downward-dog
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Собака мордою вниз (адхо мукха шванасана)
+  ru-RU: Собака мордой вниз (адхо мукха шванасана)
+  en-US: Downward-facing dog (Adho Mukha Svanasana)
+  es-ES: Perro boca abajo (Adho Mukha Svanasana)
+summary:
+  uk-UA: 'З упору на колінах таз угору: тіло — перевернута літера V.'
+  ru-RU: 'Из упора на коленях таз вверх: тело — перевёрнутая буква V.'
+  en-US: 'From all fours, hips up: the body is an upside-down V.'
+  es-ES: 'Desde cuatro apoyos, cadera arriba: el cuerpo forma una V invertida.'
+description:
+  uk-UA: |-
+    1. Станьте на четвереньки: долоні під плечима, коліна під тазом. Підверніть пальці ніг.
+
+    2. На видиху підніміть таз угору й назад, випрямляючи ноги. Спина довга, голова між руками.
+
+    3. Утримуйте позу кілька спокійних вдихів і видихів.
+
+    4. Опустіть коліна на підлогу.
+
+    Якщо спина круглішає — зігніть коліна: довга спина важливіша за прямі ноги й п'яти на підлозі.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Встаньте на четвереньки: ладони под плечами, колени под тазом. Подверните пальцы ног.
+
+    2. На выдохе поднимите таз вверх и назад, выпрямляя ноги. Спина длинная, голова между руками.
+
+    3. Удерживайте позу несколько спокойных вдохов и выдохов.
+
+    4. Опустите колени на пол.
+
+    Если спина круглится — согните колени: длинная спина важнее прямых ног и пяток на полу.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Come onto all fours, hands under the shoulders, knees under the hips. Tuck the toes.
+
+    2. On the exhale, lift the hips up and back, straightening the legs. Long back, head between the arms.
+
+    3. Hold the pose for a few calm breaths.
+
+    4. Lower the knees to the floor.
+
+    If the back rounds, bend the knees: a long back matters more than straight legs or heels on the floor.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. A cuatro patas: manos bajo los hombros, rodillas bajo la cadera. Mete los dedos de los pies.
+
+    2. Al exhalar, sube la cadera arriba y atrás estirando las piernas. Espalda larga, cabeza entre los brazos.
+
+    3. Mantén la postura unas cuantas respiraciones tranquilas.
+
+    4. Baja las rodillas al suelo.
+
+    Si la espalda se redondea, flexiona las rodillas: una espalda larga importa más que piernas rectas o talones en el suelo.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 12
+media:
+- file: yoga-downward-dog.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура з упору на колінах піднімає таз у позу перевернутої V
+    ru-RU: Фигура из упора на коленях поднимает таз в позу перевёрнутой V
+    en-US: From all fours the figure lifts the hips into an upside-down V
+    es-ES: Desde cuatro apoyos, la figura sube la cadera en V invertida
+defaultPhase: main

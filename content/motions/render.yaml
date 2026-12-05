@@ -32,3 +32,16 @@ motions:
     camera: oblique
   kickboxing-roundhouse-kick:
     camera: oblique
+  # yoga: slow holds, 5 frames a second are enough (SVG interpolates)
+  yoga-mountain-arms-up:
+    camera: front
+    fps: 5
+  yoga-tree:
+    camera: front
+    fps: 5
+  yoga-chair:
+    fps: 5
+  yoga-downward-dog:
+    fps: 5
+  yoga-seated-forward-bend:
+    fps: 5

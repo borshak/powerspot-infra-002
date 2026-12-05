@@ -1,0 +1,33 @@
+fizol exercise "Seated forward bend"
+  version 0.3
+  rig humanoid
+
+  # Paschimottanasana: the fold comes from the hips (`pelvis: hinge` — the legs stay on the floor),
+  # then the spine rounds a little.
+
+  pose start = seated:
+    shoulders: flex 30
+    elbows: flex 30
+
+  step "Inhale: sit tall, arms up" 3s flow:
+    shoulders: flex 170
+    elbows: flex 0
+    ground-lock: buttocks, legs
+
+  step "Exhale: fold forward from the hips" 3.5s settle:
+    pelvis: hinge 40
+    spine: flex 25
+    shoulders: flex 110
+    ground-lock: buttocks, legs
+
+  step "Hold" 5s linear:
+    ground-lock: buttocks, legs
+
+  step "Rise" 3s flow:
+    pelvis: hinge 0
+    spine: flex 0
+    shoulders: flex 30
+    elbows: flex 30
+    ground-lock: buttocks, legs
+
+  repeat 1

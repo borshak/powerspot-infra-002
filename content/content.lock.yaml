@@ -214,3 +214,43 @@ items:
     slug: general-fitness-foundations
     revision: 1
     hash: baa4f4ce37c4156065ccfd460518bafbe6f2db69e77f9de96986c5329ffcc2d6
+  01a24857-ea05-741a-a3cc-bd30253215c9:
+    kind: disciplines
+    slug: yoga
+    revision: 1
+    hash: 9ead2ef4dfa6458a2404ad285bff3f95cb9a3eb2ea1e0949d33829be117eabcd
+  01a24857-ea7d-7465-b670-0c33686ea0ae:
+    kind: exercises
+    slug: yoga-mountain-arms-up
+    revision: 2
+    hash: 28797fd483a4b3e4ea31bf12cbae945efa1af4bf886b2fc910cf5543e45a1250
+  01a24857-eaf4-7641-97b7-b1a5858b805a:
+    kind: exercises
+    slug: yoga-chair
+    revision: 2
+    hash: d51522525f67ff5e8e48b76af1e3cde5425548c651cbe17540d5f9eb5dbf81d3
+  01a24857-eb6b-76aa-be10-6b774552dbbe:
+    kind: exercises
+    slug: yoga-tree
+    revision: 2
+    hash: 80f554cb1f769009a5021370f3067b5a3b19c3a55d8fbdf7dd5c2713ae93bc56
+  01a24857-ebe4-7205-9cc2-17ab21a99c1c:
+    kind: exercises
+    slug: yoga-downward-dog
+    revision: 2
+    hash: 173cc04295884c9c041b4941bdca39c0e0f5cc6c4c9d7114b26f74538d490be5
+  01a24857-ec5b-7292-9850-b10b3b9e9022:
+    kind: exercises
+    slug: yoga-seated-forward-bend
+    revision: 2
+    hash: fa7934e33a035e3d94db0e33b94962800359a7436fbdf0bc9cee3aae2954c363
+  01a24857-ecd1-745e-8e62-95debdfc22f2:
+    kind: sessions
+    slug: yoga-basics
+    revision: 1
+    hash: fccb4f08fd28fb5738276c63a799d0181a74d2bf6cb429f1146cb71c66b43a64
+  01a24857-ed46-7037-80c9-2337276e812d:
+    kind: courses
+    slug: yoga-foundations
+    revision: 1
+    hash: 74e79c7f17289aba87525135404978e31ff131de4bc695bd9cd1f212f7860bac
