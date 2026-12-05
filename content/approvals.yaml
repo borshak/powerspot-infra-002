@@ -842,51 +842,51 @@ approvals:
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: en-US
-  hash: 471c555f5223c6e75dea4f1ac24c94045102fb70073d0acf11876710e377f998
+  hash: 401c334c62d2cd261db72edf43a33371b0b0f8b60d38bfcb90d8c5be61ba427f
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: es-ES
-  hash: 169a85aa2ba3f0ce731cc8475ecffcd1f1dcd3d3eb0e0daee33599971a89e377
+  hash: 5faff276b9c0f1818242c8859f069abedb93fce1c3d796d24079b3955ee6531d
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: ru-RU
-  hash: 2810e98123f728d03053383f91353547067c7ac4a9b7bd0cfd64ceefe0e908f6
+  hash: 5a55e35b9cce7b80e4d1668f280117e85187bdbd2f73933921a892225a3de16f
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: uk-UA
-  hash: e6bba6f4ccf71a6864ba10ffaeee4611f350c5e10acf37d5491db42dbd551d95
+  hash: f4b483f5fca5f72a43ee425c0f875f55a4a897b9abfd61593d1efda094134694
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: en-US
-  hash: c07faac3251ab27c57435f5969da6eb5ec2a110e606f449c2534010359ca5f91
+  hash: 4afdd03a521d4adcc28581400befcc3802d59f7266f7ed9894748fd07d89aa21
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: es-ES
-  hash: da4f5a8a09d7d34d78105ed32226a50accce7813b896282bfd59cd2ad73a4980
+  hash: 7cd1ad4be209846a44876afab99d01e7c7caa5b2ed91124a9e324e7e7e40cc84
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: ru-RU
-  hash: be46981bc84bf022a0a1d284a6547b950cee9227e4b202b705c5d8e875f46723
+  hash: d650b062325eeed8b5b462fd7c13d004668e104d783a16709fe1ece571de1551
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: uk-UA
-  hash: e4547195ae95974091c5ff1886ce2eef26259806903bb50cc811a526b1dbda28
+  hash: 9b20b7ce786a50b9965ec1bd968acc45114c3cb7b8573d1176445c5b8e0556d9
   by: borshak
-  at: '2026-12-05T22:12:44Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a247fa-34d9-7295-b423-aa52b2608b16
   slug: martial-arts
   locale: en-US
@@ -1130,27 +1130,27 @@ approvals:
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: en-US
-  hash: 2c772e932f9ec465f4e211b42c496cd763b9733dfce2805d1171cd3dffae19c5
+  hash: 1553e9d98a0be13ae7b8418ab56fd128e29be0632c602e56e67fce604a6e2f32
   by: borshak
-  at: '2026-12-05T22:55:40Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: es-ES
-  hash: 7178634ef4e08a8a1a0511ce0df7fb022677664c65e08770a53a29b1294e8669
+  hash: 126f9747e031e0f2acfcdf45f89057860048e2a02429f9ba807216fa6a17e8f3
   by: borshak
-  at: '2026-12-05T22:55:40Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: ru-RU
-  hash: 5f33b22fcfa80af0abc645bc7fc7a968ec970aade6fcb47a093edf13f002165a
+  hash: 43d7e719e8af383663782daf65938e6d408d2b142651478d1dfde991f9b273a7
   by: borshak
-  at: '2026-12-05T22:55:40Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: uk-UA
-  hash: 1550934f691c27e8911fef271fd15d05e37663ff1123042f74bbfff95002f976
+  hash: ac9fd1dfee3588a524bdd484d76c4cc06091250917a3f2c9c05c4f3ca6e9a598
   by: borshak
-  at: '2026-12-05T22:55:40Z'
+  at: '2026-12-05T23:34:10Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: en-US
@@ -1319,3 +1319,27 @@ approvals:
   hash: 147aa0391fd800e4a891b0dee5ad41025de0375905ec0ad76286bd4517b6a7b8
   by: borshak
   at: '2026-12-05T22:39:50Z'
+- id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
+  slug: yoga-warrior-2
+  locale: en-US
+  hash: 4632b079b578a5edddecd508b918b67346b3afcaef6cc8eceed303f34ea97e2e
+  by: borshak
+  at: '2026-12-05T23:34:10Z'
+- id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
+  slug: yoga-warrior-2
+  locale: es-ES
+  hash: 39d80398a7c9b8de62f1d848c8b97783ceab13cea7118494f0f5d60baaff8692
+  by: borshak
+  at: '2026-12-05T23:34:10Z'
+- id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
+  slug: yoga-warrior-2
+  locale: ru-RU
+  hash: 071e76aff5a4f48ce640c104ff3b4256be04ea01fb68711666cb2c4aef32f39f
+  by: borshak
+  at: '2026-12-05T23:34:10Z'
+- id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
+  slug: yoga-warrior-2
+  locale: uk-UA
+  hash: 8fd513074da80d6433cb42cbe20b9a06e240446fd924a99ba4f28ae3db75b0f8
+  by: borshak
+  at: '2026-12-05T23:34:10Z'
