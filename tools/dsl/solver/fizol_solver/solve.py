@@ -235,7 +235,7 @@ def _bounds(rig: Rig, var: Var) -> tuple[float, float]:
     return lo, hi
 
 
-def optimise(rig: Rig, pose: Pose, variables: list[Var], residual) -> Pose:
+def optimise(rig: Rig, pose: Pose, variables: list[Var], residual, max_nfev: int | None = None) -> Pose:
     bounds = [_bounds(rig, v) for v in variables]
     x0 = np.array([np.clip(pose.get(v.channels[0][0], np.zeros(3))[v.channels[0][1]], lo, hi) for v, (lo, hi) in zip(variables, bounds)])
 
@@ -266,7 +266,7 @@ def optimise(rig: Rig, pose: Pose, variables: list[Var], residual) -> Pose:
             cols.append((f(xp) - f(xm)) / (xp[i] - xm[i]))
         return np.array(cols).T
 
-    res = least_squares(f, x0, jac=jac, bounds=(lo - 1e-9, hi + 1e-9), xtol=1e-8, ftol=1e-10)
+    res = least_squares(f, x0, jac=jac, bounds=(lo - 1e-9, hi + 1e-9), xtol=1e-8, ftol=1e-10, max_nfev=max_nfev)
     return apply(res.x)
 
 
@@ -278,8 +278,9 @@ def _soles(surfaces: list[str]) -> bool:
     return any(s.startswith("sole_") for s in surfaces)
 
 
-def _ankles() -> Var:
-    return Var([("ankle_left", 0), ("ankle_right", 0)])
+def _ankles(*coupled: tuple[str, int, float]) -> Var:
+    """Both ankles move by the same amount, each from its own angle: in a split stance they differ."""
+    return Var([("ankle_left", 0)], coupled=[("ankle_right", 0, 1.0), *coupled])
 
 
 def held_props(fk: Fk, key: Key, instances: dict[str, Instance]) -> list[Placed]:
@@ -307,13 +308,15 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         return p
 
     pose = _settle(rig, key, pose, placed, diag, previous)
+    if key.weight:
+        pose = _weight_over(rig, key, pose, placed, diag, previous)
     for name, carry in key.carries.items():
         if len(carry.hands) == 2 and name in instances:
             pose = _together(rig, pose, placed, instances[name], carry)
     pose = lock(pose)
 
     hinge = float(pose.get("pelvis", np.zeros(3))[0])
-    lean = key.balance == "dynamic" and hinge <= 0.5
+    lean = key.balance == "dynamic" and hinge <= 0.5 and not key.weight  # `weight:` has placed it already
     if (hinge > 0.5 or lean) and _soles(key.surfaces):
         facing = _facing(key.turn)
 
@@ -327,7 +330,7 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         # angle to the floor the author wrote and only the pelvis travels back.
         # In a swing or a snatch (`dynamic`) the body leans against the bell the same way: the whole
         # figure tilts at the ankles until body and bell together are over the middle of the feet.
-        legs_back = Var([("ankle_left", 0), ("ankle_right", 0)], coupled=[] if lean else [("pelvis", 0, 1.0)])
+        legs_back = _ankles(*([] if lean else [("pelvis", 0, 1.0)]))
         # A lockout turns the arm back to the vertical after the body tilts, which moves the centre of
         # mass again: lean and lock until they agree.
         for _ in range(LEAN_ROUNDS if key.lockouts else 1):
@@ -380,6 +383,12 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
 # Channels the solver may adjust to keep several contacts on the floor at once (closed chains such
 # as hands and knees), unless the phase wrote them itself.
 SETTLE_CHANNELS = [("hip", 0), ("shoulder", 0), ("elbow", 0), ("wrist", 0)]
+# A pelvis turned over planted feet moves one hip forward and the other back: each leg follows on its
+# own (hip, knee, ankle; the hip and ankle also sideways), and even a small slide is taken up.
+TWIST_LEGS = [("hip", 0), ("hip", 2), ("knee", 0), ("ankle", 0), ("ankle", 2)]
+TWIST_MIN = 0.5  # degrees of pelvis twist that make the legs settle one by one
+SLIDE_TWIST = 0.003  # m: with a twisted pelvis, planted feet are kept to this
+TWIST_NFEV = 12  # optimiser steps for the legs under a twisted pelvis: millimetres, not microns
 
 
 def _contact_heights(fk: Fk, surfaces: list[str]) -> np.ndarray:
@@ -392,24 +401,90 @@ def _planted(fk: Fk, surfaces: list[str]) -> np.ndarray:
     return xz - xz.mean(axis=0)
 
 
+WEIGHT_LEGS = [("hip", 0), ("hip", 2), ("knee", 0), ("ankle", 0), ("ankle", 2)]
+WEIGHT_ANKLE = [("ankle", 0), ("ankle", 2)]
+WEIGHT_STIFF = 4.0  # the legs move as little as they can: the weight shifts, the figure does not fold
+WEIGHT_TOL = 0.02  # m: the centre of mass this far from the middle of the `weight:` contacts is a diagnostic
+
+
+def weight_channels(key: Key) -> list[tuple[str, int]]:
+    """The leg channels `weight:` may move at this key, of those the step did not write. Standing on
+    the weight's contacts alone (one foot), the body leans over them at the ankle, as a person
+    balancing on one leg does; with other contacts too, the legs carry the pelvis over them."""
+    alone = set(key.surfaces) <= set(key.weight)
+    sides = {s.rsplit("_", 1)[1] for s in key.weight} if alone else {"left", "right"}
+    channels = WEIGHT_ANKLE if alone else WEIGHT_LEGS
+    return [(f"{joint}_{side}", axis) for joint, axis in channels for side in ("left", "right") if side in sides and (f"{joint}_{side}", axis) not in key.authored]
+
+
+def _weight_over(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, previous: "SolvedKey | None" = None) -> Pose:
+    """`weight: foot_left` (0.3): the legs move until the centre of mass stands over the middle of the
+    named contacts — the pelvis travels over the lead foot before a kick — while every contact stays on
+    the floor and, if it was planted at the previous key, where it was. Only leg channels the step did
+    not write move, each leg on its own."""
+    if not set(key.weight) <= set(key.surfaces):
+        diag.error(key.name, "weight.contact", "`weight:` names contacts the step does not stand on: add them to `ground-lock`")
+        return pose
+    # Points of the body on the floor at the previous key and at this one (the ball of the foot is in
+    # `feet` and in `toes`): they stay where they were, relative to the contacts the weight goes over.
+    keep: list[tuple[str, np.ndarray]] = []
+    if previous is not None:
+        before = [(rig.surfaces[x].bone, q) for x in previous.key.surfaces for q in rig.surfaces[x].points]
+        keep = [(rig.surfaces[x].bone, q) for x in key.surfaces for q in rig.surfaces[x].points if any(rig.surfaces[x].bone == bb and np.allclose(q, bq) for bb, bq in before)]
+
+    def kept(fk: Fk) -> np.ndarray:
+        over = np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)
+        return np.array([fk.point(bone, q)[[0, 2]] for bone, q in keep]) - over
+
+    target_before = kept(previous.placement.fk) if keep else None
+    variables = [Var([channel], weight=WEIGHT_STIFF) for channel in weight_channels(key)]
+    if not variables:
+        diag.warning(key.name, "weight.miss", "`weight:` has no leg joint left to move: the step writes them all")
+        return pose
+
+    def residual(p: Pose) -> np.ndarray:
+        fk = placed(p).fk
+        over = np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)
+        com = fk.com(())[[0, 2]]
+        _, body = fk.body_points()
+        parts = [100.0 * (com - over), 200.0 * _contact_heights(fk, key.surfaces), 200.0 * np.minimum(0.0, body[:, 1])]
+        if target_before is not None:
+            parts.append(100.0 * (kept(fk) - target_before).ravel())
+        return np.concatenate(parts)
+
+    moved = optimise(rig, pose, variables, residual)
+    fk = placed(moved).fk
+    miss = float(np.linalg.norm(fk.com(())[[0, 2]] - np.vstack([fk.surface(s) for s in key.weight])[:, [0, 2]].mean(axis=0)))
+    if miss > WEIGHT_TOL:
+        diag.warning(key.name, "weight.miss", f"the centre of mass stays {miss * 100:.1f} cm from the middle of {', '.join(key.weight)}: the legs cannot carry it further", miss_m=miss)
+    return moved
+
+
 def _settle(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, previous: "SolvedKey | None" = None) -> Pose:
     """Closed chains: contacts on several limbs must all touch the floor and stay where they were
     planted (`ground-lock` keeps a support in place). The solver adjusts only the joints the phase did
     not write: hips, shoulders, elbows, wrists."""
     regions = {s.rsplit("_", 1)[0] for s in key.surfaces}
-    if len(regions) < 2:
+    twisted = abs(float(pose.get("pelvis", np.zeros(3))[1])) >= TWIST_MIN
+    if len(regions) < 2 and not (twisted and len(key.surfaces) >= 2):
         return pose
     held = previous is not None and previous.key.surfaces == key.surfaces
     planted = _planted(previous.placement.fk, key.surfaces) if held else None
     fk = placed(pose).fk
     gap = float(_contact_heights(fk, key.surfaces).max())
     slide = float(np.abs(_planted(fk, key.surfaces) - planted).max()) if held else 0.0
-    if gap <= GAP_WARN and slide <= GAP_WARN:
+    if gap <= GAP_WARN and slide <= (SLIDE_TWIST if twisted else GAP_WARN):
         return pose
+    legs = {joint for joint, _ in TWIST_LEGS} if twisted else set()
     variables = [
         Var([(f"{joint}_left", axis), (f"{joint}_right", axis)])
         for joint, axis in SETTLE_CHANNELS
-        if (f"{joint}_left", axis) not in key.authored and (f"{joint}_right", axis) not in key.authored
+        if joint not in legs and (f"{joint}_left", axis) not in key.authored and (f"{joint}_right", axis) not in key.authored
+    ] + [
+        Var([(f"{joint}_{side}", axis)])
+        for joint, axis in (TWIST_LEGS if twisted else [])
+        for side in ("left", "right")
+        if (f"{joint}_{side}", axis) not in key.authored
     ]
     if not variables:
         return pose
@@ -421,10 +496,10 @@ def _settle(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, previous:
             parts.append(100.0 * (_planted(fk, key.surfaces) - planted).ravel())
         return np.concatenate(parts)
 
-    settled = optimise(rig, pose, variables, residual)
+    settled = optimise(rig, pose, variables, residual, max_nfev=TWIST_NFEV if twisted else None)
     after = float(_contact_heights(placed(settled).fk, key.surfaces).max())
     changed = [
-        f"{bone.removesuffix('_left')}s {settled[bone][axis] - pose.get(bone, np.zeros(3))[axis]:+.0f}°"
+        f"{bone.removesuffix('_left') + 's' if len(var.channels) > 1 else bone} {settled[bone][axis] - pose.get(bone, np.zeros(3))[axis]:+.0f}°"
         for var in variables
         for bone, axis in var.channels[:1]
         if abs(settled[bone][axis] - pose.get(bone, np.zeros(3))[axis]) >= 0.5

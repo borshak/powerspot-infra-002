@@ -7,7 +7,7 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 
 ## 1. Document
 
-- Header: `fizol <kind> "<name>"`, then `version 0.2` on the first line beneath it: the language
+- Header: `fizol <kind> "<name>"`, then `version 0.3` on the first line beneath it: the language
   version the document is written for. Files: `.fizol`.
 - Write every angle as an anatomical action from the neutral standing pose; the solver turns them
   into a figure. Never compensate for drawing by hand: the solver places the body on its contacts.
@@ -55,55 +55,24 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Start poses on the floor | `supine` (back, buttocks, legs), `seated` (buttocks, legs) |
 | Start contacts (0.2.1) | `ground-lock:` inside `pose start = ...:` — the start pose's own contacts; without it, the rig pose's |
 
-## 4b. Standing on one leg (kicks, knees)
+## 4b. Fighting stance, kicks, standing on one leg (0.3)
 
-- **Move the weight first.** The support foot is ~9 cm to the side of the centre of mass. Before the
-  other foot leaves the floor, sway the pelvis over the support foot in a step on both feet:
-  `hip_left: adduct 6`, `ankle_left: evert 6`, `hip_right: abduct 6`, `ankle_right: invert 6`, both
-  feet flat, `balance: dynamic`, about 0.6 s. Then lift the leg with `ground-lock: foot_left`.
-- **Put the foot down before the weight comes back**: a "foot down" step on both feet with the sway
-  kept, then a step that takes the sway away. On one foot the body cannot decelerate sideways.
-- **Square stance for single-leg work.** From a long fighting stance the rear leg cannot reach back
-  far enough once the weight is over the front foot (hip extension stops at 20°); turning the pelvis
-  and pivoting the support foot is a seam of the rig.
-- **A flat rear foot in a split stance**: the shank angle sets the ankle. Front leg `hip flex 25`,
-  `knee flex 25`, ankle 0; rear leg `hip extend 15`, `knee flex 5`, `ankle dorsiflex 20`. With a
-  mismatch the solver tilts the body to lay both soles flat, and the balance check fails.
-- `balance: auto` on several contacts may rearrange the legs: prefer consistent angles and `check`.
-
-## 4a. Props in the hands
-
-```fizol
-  prop kb = kettlebell 16kg          # a named instance; the registry gives the default mass and range
-
-  pose start = standing:
-    carry: hand_right kb hang        # in the hand from the start (otherwise it starts on the floor)
-
-  step "Rack" 0.4s settle:
-    carry: hand_right kb rack        # re-grip: the bell rolls over the back of the hand
-    ...
-  step "Press" 1s drive:
-    lockout: arm_right               # the arm straight up in the world; do not write its angles
-  step "Put it down" 1s flow:
-    reach: kb floor                  # the arm lowers the bell until it stands on the floor
-  step "Let go" 0.5s settle:
-    release: kb                      # it stays where it stands
-```
-
-- Holds of `kettlebell@1`: `hang` (hangs under the hand: backswing, swing, the start of a clean or a
-  snatch, taking it from the floor), `rack` (on the back of the forearm: rack, overhead lockout,
-  get-up). `hang` also takes both hands: `carry: hands kb hang` for a two-hand swing; the solver puts
-  the hands side by side on the handle.
-- A bell swung back between the legs passes between the knees: with the feet narrow it goes through
-  a thigh (`prop.body`). Widen the stance (`hips: abduct` with `ankles: evert` as much) and bring the
-  hand to the middle (`shoulder_right: adduct` 15–17). Two bells must not overlap (`prop.overlap`).
-- `carry` is state: it stays until another `carry` or `release`. A bell is taken from the floor and
-  put down only where it stands on the floor: write `reach: kb floor` in that step (or the step
-  before `release`), otherwise `prop.float`.
-- `lockout` is per step: write it in every step where the arm stays up. The arm's angles outside
-  lockout are the last ones you wrote — restate them when the arm comes down.
-- The bell's mass moves the centre of mass: a bell held forward needs the body to lean back
-  (`balance: dynamic` does it), a bell overhead needs the arm vertical (`lockout`).
+- **The pelvis turns over the legs**: `pelvis: twist-left|twist-right <deg>` (up to 45°). Punches and
+  elbows turn the pelvis and the trunk together (`pelvis: twist-left 25` + `spine: twist-left 15`);
+  planted feet stay where they are, the solver lets each leg follow.
+- **Move the weight with `weight:`**, do not hunt for leg angles: `weight: foot_left` with
+  `ground-lock: foot_left, toes_right` takes the pelvis over the lead foot and lifts the rear heel.
+  Keep `weight: foot_left` on every step on that foot: on one foot the body leans over it at the ankle.
+- **A pivot is `turn`**: on the support foot the body turns on the ball of that foot (`turn: 60`
+  for a rear-leg roundhouse); `turn: 0` turns back.
+- **Order of a kick**: weight onto the lead leg (both feet, ~0.8 s) → the kick on one foot → the leg
+  back into place *still on the lead foot* → weight back into the stance on both feet → a short hold
+  in the stance (`ground-lock: feet`, ~0.6 s) so the loop starts from rest. On one foot the body
+  cannot stop sideways or forwards: never take the weight back before the other foot is down.
+- **A flat rear foot in a split stance**: front `hip flex 25`, `knee flex 25`, ankle 0; rear
+  `hip extend 15`, `knee flex 5`, `ankle dorsiflex 20`. With a mismatch the solver tilts the body.
+- Examples: `content/motions/kickboxing-front-kick.fizol`, `kickboxing-roundhouse-kick.fizol`;
+  a clinch knee from a square stance: `muay-thai-knee-strike.fizol`.
 
 ## 5. The loop
 
@@ -115,6 +84,8 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | Code | Meaning | Usual fix |
 | --- | --- | --- |
 | `parse` | syntax or vocabulary error, with the line | follow the message |
+| `weight.miss` | the legs cannot bring the centre of mass over the `weight:` contacts | a smaller reach, a wider base, or the other leg's angles |
+| `weight.contact` | `weight:` names a contact the step does not stand on | add it to `ground-lock` |
 | `ir.version` | the parser and the solver speak different Fizol versions | use a matching toolchain; `version` in the document is not the fix |
 | `rom.clamp` | an angle was over the joint's range | use a smaller angle |
 | `balance.fall` | the figure would fall; direction given | §2: hinge, dorsiflex, `balance: auto` |
@@ -145,7 +116,7 @@ rotations), `media: svg|apng`. Do not bend the motion to make a picture readable
 
 ```fizol
 fizol exercise "Deep squat hold"
-  version 0.2
+  version 0.3
   rig humanoid
   pose start = standing
 

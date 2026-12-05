@@ -3,8 +3,9 @@
 Euler angles are degrees in each bone's local frame, intrinsic order X→Z→Y (rig convention
 `eulerOrder: XZY`): flexion first, then ab/adduction, then axial rotation.
 
-`hinge` (pelvis X) tips the torso forward; the hips counter-rotate so the legs keep their
-orientation relative to the world-upright pelvis. Likewise the shoulders counter-rotate the
+`hinge` (pelvis X) tips the torso forward and `twist` (pelvis Y) turns it over the legs; the hips
+counter-rotate the whole pelvis rotation, so the legs keep their orientation relative to the
+world-upright, unturned pelvis. Likewise the shoulders counter-rotate the
 scapulae: moving a scapula carries the shoulder joint, the arm keeps its direction. Where the pelvis then goes is decided by the
 contacts and the balance pass (ADR-0009 D4): the hinge moves the pelvis back, not the body forward.
 """
@@ -116,7 +117,8 @@ def _is_finger(bone: str) -> bool:
 def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.ndarray | None = None) -> Fk:
     root_R = np.eye(3) if root_R is None else root_R
     root_t = rig.head["pelvis"].copy() if root_t is None else root_t
-    hinge = float(channel(pose, "pelvis")[0])
+    pelvis = euler_matrix(channel(pose, "pelvis"))
+    turned = bool(np.any(channel(pose, "pelvis")))
     R: dict[str, np.ndarray] = {}
     p: dict[str, np.ndarray] = {}
     for bone in rig.order:
@@ -126,8 +128,8 @@ def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.n
             R[bone] = root_R @ local
             p[bone] = root_t
             continue
-        if parent == "pelvis" and bone.startswith("hip_") and hinge:
-            local = rot("x", -hinge) @ local
+        if parent == "pelvis" and bone.startswith("hip_") and turned:
+            local = pelvis.T @ local
         elif parent.startswith("scapula_"):
             # The arm hangs from the shoulder: the glenohumeral joint undoes the scapula's turn, so
             # a shrug or a protraction moves the shoulder, not the arm's direction.

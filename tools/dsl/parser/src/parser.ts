@@ -92,6 +92,8 @@ export interface AstStep {
   cue?: string;
   /** Fizol: `balance: off|check|auto|dynamic`. */
   balance?: string;
+  /** Fizol 0.3: `weight: <contacts>` — the centre of mass stands over these contacts. */
+  weight?: string[];
   /** Fizol: props held at the end of this step (carried forward until released). */
   carries: AstCarry[];
   /** Fizol: props put down in this step. */
@@ -605,6 +607,16 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
       return { line: ln.line, message: "expected `grip: <effector> <anchor>`" };
     }
     current.grips.push({ effector, anchor, line: ln.line });
+    return null;
+  }
+
+  if (head === "weight") {
+    // Fizol 0.3: `weight: foot_left` — the solver moves the legs (not the planted feet) until the
+    // centre of mass stands over these contacts: the weight goes onto the lead leg before a kick.
+    if (!current) return { line: ln.line, message: "`weight` outside of a step" };
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return { line: ln.line, message: parsed.error.message.replaceAll("ground-lock", "weight") };
+    current.weight = parsed.effectors!;
     return null;
   }
 

@@ -122,50 +122,55 @@ items:
   01a247fa-3556-721d-9922-0b635921887b:
     kind: exercises
     slug: boxing-jab-cross
-    revision: 2
-    hash: ce593fda502e84445d713f32fc835e03bec81d6406b8595bc46722de9614ade1
+    revision: 4
+    hash: dbfddcba19e817561dd5d30da2654e6b6044149c70dd21f68338d7ad92b5fe26
   01a247fa-35d1-71a3-86df-3b2bf8baa129:
     kind: exercises
     slug: boxing-lead-hook
-    revision: 2
-    hash: 792b9ce5945858dba97a2d66bbc70a8355466d56247c47cf27fc8df90c956468
+    revision: 3
+    hash: 2574857c2cf7b16d17c435cb9f24f5683dab32ca6d3eeb643ba10ac056e33065
   01a247fa-364a-735f-bb7c-0a36bc00abae:
     kind: exercises
     slug: boxing-rear-uppercut
-    revision: 2
-    hash: f5d013752e47de433199257d10677083c5019cc0532875297187eca58b822813
+    revision: 3
+    hash: d5c8a7efeaeaeb353486d0b5f5fc6de7ddb142c0daa41a13f7d1d8c2a86c8dc0
   01a247fa-36c6-73c3-9f27-75ca76fb6096:
     kind: exercises
     slug: kickboxing-front-kick
-    revision: 2
-    hash: 26a68f2eb35a38da83dbdfa3fea57502f51c66a6caf34e881f8d109e3a04e1ff
+    revision: 3
+    hash: f65aaf9248bcb67e064e1f54765319a344dbea3a2a6c834875923ea10660ef4c
   01a247fa-3742-7755-a43d-3e44c01ed721:
     kind: exercises
     slug: muay-thai-knee-strike
-    revision: 2
-    hash: d24762c9e62089c3cda9eb7a21abc85928d655eb6cb0f12a78468d98532ecf77
+    revision: 3
+    hash: 032c98b1f0cda43bbbc2d8a53bf53185757b4cf5ac36bf495284163fb479c0d8
   01a247fa-37c0-7662-b8db-d84ea00508a7:
     kind: exercises
     slug: muay-thai-horizontal-elbow
-    revision: 2
-    hash: 3d1579c04bc9eda2a1cdeaac98c676a44d017ade417d7f3a991e79c3c301551c
+    revision: 4
+    hash: 5a2d9478e2bde25ce2ec1802ba8b3c7501f1e43b820f7a46de76243495dd2d09
   01a247fa-383a-7062-a35b-91bc74826727:
     kind: sessions
     slug: kickboxing-basics
-    revision: 1
-    hash: 07d49a63e0a759f7117aa5a829bbdfe21673aab9c3ea069dd0134bad103477a1
+    revision: 2
+    hash: 739459fbbc5e51477cfac0a57481d30a8f6f8ea00fdf5da9ee86d9a0ca3f4a1d
   01a247fa-38b3-733a-92f4-a893cc5c70a2:
     kind: sessions
     slug: muay-thai-basics
-    revision: 1
-    hash: 6efb836108b5e91a10b87668e86a4afa43ec6eb8f8b6712d95092b8bbf7893d6
+    revision: 2
+    hash: 756400b41dac0af63ed3007ef88d51e52a635857c6300ff57ad9c2cece476ea9
   01a247fa-392d-74b9-967e-caeea49ce3be:
     kind: courses
     slug: kickboxing-foundations
-    revision: 1
-    hash: f7aba505432d8eeaa5794380c07a1e50dbf7f192f68663299362c54e2edcceff
+    revision: 2
+    hash: dcca45529d4fa0ec8a6ec1a8097cf7913de9356f0d4c0f5b1f40e8cd2d96402e
   01a247fa-39a7-7072-b185-2a1f49cecd63:
     kind: courses
     slug: muay-thai-foundations
     revision: 1
     hash: eabf9198da0c69d45a73d373527ba42ba9b86f539cf0373a98f9de95a0916e4f
+  01a24822-4957-7751-b060-144d811a29b8:
+    kind: exercises
+    slug: kickboxing-roundhouse-kick
+    revision: 1
+    hash: c52bd711921acbd540b28e7f2464eabc0fc77d9ae5e9665f8e714a3dedbf89fc

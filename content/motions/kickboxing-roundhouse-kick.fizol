@@ -1,0 +1,80 @@
+fizol exercise "Roundhouse kick"
+  version 0.3
+  rig humanoid
+
+  # Rear-leg roundhouse from the fighting stance (Fizol 0.3). The weight goes onto the lead foot first
+  # (`weight:`: the legs carry the pelvis over it, the rear heel rises), then the body turns on the
+  # ball of the lead foot (`turn`) and the rear leg swings round; the rear foot comes down on its toes
+  # before the weight goes back into the stance. The trunk leans away from the kick.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulders: flex 35
+    shoulders: adduct 10
+    elbows: flex 125
+    ground-lock: feet
+
+  step "Weight onto the lead leg, rear heel up" 0.8s flow:
+    pelvis: twist-left 25
+    ground-lock: foot_left, toes_right
+    weight: foot_left
+    balance: dynamic
+
+  step "Turn on the lead foot, knee up" 0.8s flow:
+    turn: 60
+    pelvis: twist-left 0
+    hip_right: extend 0
+    hip_right: abduct 45
+    hip_right: flex 75
+    hip_right: rotate-in 40
+    knee_right: flex 110
+    ankle_right: dorsiflex 0
+    ankle_right: plantarflex 30
+    spine: abduct 30
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Kick: the shin snaps out" 0.25s snap:
+    knee_right: flex 15
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Recoil" 0.5s flow:
+    knee_right: flex 110
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Turn back, rear leg back, still on the lead foot" 0.7s flow:
+    turn: 0
+    pelvis: twist-left 25
+    hip_right: flex 0
+    hip_right: abduct 0
+    hip_right: rotate-in 0
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: plantarflex 0
+    ankle_right: dorsiflex 20
+    spine: abduct 0
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Weight back into the stance" 1s settle:
+    pelvis: twist-left 0
+    hip_right: flex 0
+    hip_right: extend 15
+    ankle_right: dorsiflex 20
+    ground-lock: feet
+    balance: dynamic
+
+  step "Guard" 0.6s settle:
+    ground-lock: feet
+
+  repeat 3

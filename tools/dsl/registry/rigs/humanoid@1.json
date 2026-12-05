@@ -17,7 +17,8 @@
     "focus regions for close-up framing and the hand glyph (renderers only)",
     "0.2: ground-lock contacts toes (the ball of the foot; the toes lie flat ahead of it, `spread`), heels, legs (calves and heels lying down), buttocks and their one-side forms; contacts of the start poses supine and seated",
     "0.2: limbs (arm_left, arm_right, group arms) for `lockout`; the grip point of the hand for held props",
-    "0.2: body mass by default (75 kg) for props: their mass counts against the body's"
+    "0.2: body mass by default (75 kg) for props: their mass counts against the body's",
+    "0.3: pelvis twist-left / twist-right: the pelvis turns over the legs (the hips counter-rotate, as they do for hinge), up to 45°"
   ],
   "convention": {
     "up": "+Y",
@@ -142,7 +143,9 @@
       "evert": { "min": 0, "max": 15 }
     },
     "pelvis": {
-      "hinge": { "min": 0, "max": 120 }
+      "hinge": { "min": 0, "max": 120 },
+      "twist-left": { "min": 0, "max": 45 },
+      "twist-right": { "min": 0, "max": 45 }
     },
     "spine": {
       "flex": { "min": 0, "max": 90 },

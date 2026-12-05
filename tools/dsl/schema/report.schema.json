@@ -142,6 +142,14 @@
           "description": "`balance: auto` changed these joints to make the pose stand."
         },
         {
+          "const": "weight.contact",
+          "description": "`weight:` names contacts the step does not stand on: add them to `ground-lock`."
+        },
+        {
+          "const": "weight.miss",
+          "description": "`weight:` could not bring the centre of mass over the named contacts within the legs' range (`data.miss_m`)."
+        },
+        {
           "const": "balance.zmp",
           "description": "`balance: dynamic`: the zero moment point over the step (error when it leaves the support, info with the worst margin otherwise)."
         },

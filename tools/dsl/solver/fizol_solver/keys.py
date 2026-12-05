@@ -30,6 +30,7 @@ class Key:
     carries: dict[str, Carry] = field(default_factory=dict)  # props in the hands at this key; others are on the floor
     lockouts: list[str] = field(default_factory=list)  # limbs held straight up (`arm_right`)
     prop_reaches: list[str] = field(default_factory=list)  # held props that reach the floor
+    weight: list[str] = field(default_factory=list)  # 0.3: surfaces the centre of mass stands over (`weight:`)
 
 
 def apply_targets(pose: Pose, targets: list[dict]) -> None:
@@ -113,6 +114,7 @@ def keys_from_ir(ir: dict, rig: Rig, diag: Diagnostics) -> list[Key]:
                 travel=travel,
                 carries=dict(carries),
                 lockouts=list(phase.get("lockouts") or []),
+                weight=expand(rig, list(phase.get("weightOver") or [])),
                 prop_reaches=prop_reaches,
             )
         )

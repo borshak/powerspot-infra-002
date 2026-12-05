@@ -90,6 +90,7 @@ const stepSchema = z.object({
   travel: z.object({ x: z.number(), z: z.number() }).optional(),
   cue: z.string().optional(),
   balance: z.enum(BALANCE_MODES).optional(),
+  weight: z.array(z.string().min(1)).min(1).optional(),
   carries: z.array(carrySchema),
   releases: z.array(nameSchema),
   lockouts: z.array(nameSchema),

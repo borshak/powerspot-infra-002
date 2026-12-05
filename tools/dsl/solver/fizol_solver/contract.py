@@ -15,7 +15,7 @@ from jsonschema import Draft202012Validator
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 
 # Versions of the stage contracts (spec/FIZOL.md §0). Each is semver; a minor of 0.x may change the shape.
-IR_VERSIONS = ("0.2",)  # Fizol language versions (major.minor) whose IR this solver reads: ir.schema.json
+IR_VERSIONS = ("0.2", "0.3")  # Fizol language versions (major.minor) whose IR this solver reads: ir.schema.json
 FRAMES_VERSION = "0.2.0"  # frames.schema.json: the solver → renderers contract
 REPORT_VERSION = "0.3.0"  # report.schema.json: `fizol-build --json` → the author (0.3: an object with a version)
 

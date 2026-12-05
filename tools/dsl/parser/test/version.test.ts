@@ -45,3 +45,20 @@ describe("language version", () => {
     for (const f of files) expect(readFileSync(join(DSL, dir, f), "utf8"), f).toMatch(/^fizol [^\n]+\n {2}version \d+\.\d+\n/);
   });
 });
+
+describe("weight (Fizol 0.3)", () => {
+  const step = (line: string) =>
+    parse(['fizol exercise "W"', "  version 0.3", "  rig humanoid", '  step "Shift" 1s flow:', "    ground-lock: left foot, toes_right", line].join("\n"));
+
+  it("names the contacts the centre of mass stands over", () => {
+    expect(step("    weight: left foot").ir?.phases[0]?.weightOver).toEqual(["foot_left"]);
+  });
+
+  it("knows only contacts", () => {
+    expect(step("    weight: tail").errors[0]?.message).toMatch(/unknown weight effector: "tail"/);
+  });
+
+  it("is new in 0.3: a 0.2 parser would refuse the document by its version", () => {
+    expect(parse(doc("0.3")).errors).toEqual([]);
+  });
+});

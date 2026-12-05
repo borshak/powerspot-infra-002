@@ -395,6 +395,7 @@ function resolveStep(
     ...(travel ? { travel } : {}),
     ...(step.cue ? { cue: step.cue } : {}),
     ...(step.balance ? { balance: step.balance as BalanceMode } : {}),
+    ...(step.weight ? { weightOver: [...step.weight] } : {}),
     ...fizolProps(step, instances, errors),
   };
 }

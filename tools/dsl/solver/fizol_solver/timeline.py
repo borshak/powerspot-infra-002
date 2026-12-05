@@ -138,6 +138,16 @@ def _shared(rig: Rig, a: list[str], b: list[str]) -> list[tuple[str, np.ndarray]
     return out
 
 
+def _pivot_on_the_balls(rig: Rig, a, b, shared: list[tuple[str, np.ndarray]]) -> list[tuple[str, np.ndarray]]:
+    """A body that turns (`turn`) on a planted foot turns on the ball of that foot, as a fighter pivots
+    into a kick: of the shared contact points, the balls of the feet stay put and the heels swing."""
+    if not shared or a.key.turn == b.key.turn:
+        return shared
+    balls = [(rig.surfaces[s].bone, q) for s in rig.surfaces if s.startswith("toes_") for q in rig.surfaces[s].points]
+    on_balls = [(bone, q) for bone, q in shared if any(bone == bb and np.allclose(q, bq) for bb, bq in balls)]
+    return on_balls or shared
+
+
 def _at(fk: Fk, points: list[tuple[str, np.ndarray]]) -> np.ndarray:
     return np.array([fk.point(bone, q) for bone, q in points])
 
@@ -202,7 +212,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
     def key_placement(a: SolvedKey, b: SolvedKey) -> Placement:
         """Where key b lands after key a when the contacts change: the shared contacts stay put."""
         fa = state["fk"]
-        shared = _shared(rig, a.key.surfaces, b.key.surfaces)
+        shared = _pivot_on_the_balls(rig, a, b, _shared(rig, a.key.surfaces, b.key.surfaces))
         loads_b = loads_for(holds_at(None, b, 1.0, True))
         yaw = b.key.turn + state["turn"]
         trial = place(rig, b.pose, b.key.surfaces, yaw, np.zeros(2), loads_of=loads_b)
@@ -217,7 +227,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         return place(rig, b.pose, b.key.surfaces, yaw, state["anchor"], loads_of=loads_b)
 
     def blended(a: SolvedKey, b: SolvedKey, wa: Placement, wb: Placement, n: int, easing: str, closing: bool) -> None:
-        shared = _shared(rig, a.key.surfaces, b.key.surfaces)
+        shared = _pivot_on_the_balls(rig, a, b, _shared(rig, a.key.surfaces, b.key.surfaces))
         slerp = Slerp([0.0, 1.0], Rotation.from_matrix(np.stack([wa.R, wb.R])))
         for i in range(1, n + 1):
             if closing and i == n:
@@ -248,7 +258,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         if closing and (a.key.surfaces != b.key.surfaces or _drift(state["placement"], start_placement, a, b)):
             blended(a, b, state["placement"], start_placement, n, easing, closing)
             return
-        if a.key.surfaces != b.key.surfaces:
+        if a.key.surfaces != b.key.surfaces or a.key.turn != b.key.turn:  # a turn pivots on the balls
             wa = state["placement"]
             blended(a, b, wa, key_placement(a, b), n, easing, closing)
             return

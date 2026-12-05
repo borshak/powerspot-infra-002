@@ -30,3 +30,5 @@ motions:
     camera: oblique
   muay-thai-horizontal-elbow:
     camera: oblique
+  kickboxing-roundhouse-kick:
+    camera: oblique

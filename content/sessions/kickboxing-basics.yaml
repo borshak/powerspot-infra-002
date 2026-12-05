@@ -8,10 +8,10 @@ title:
   en-US: Kickboxing basics
   es-ES: 'Kickboxing: lo básico'
 summary:
-  uk-UA: Розминка, удари руками в повітря й прямий удар ногою.
-  ru-RU: Разминка, удары руками в воздух и прямой удар ногой.
-  en-US: A warm-up, punches in the air and a front kick.
-  es-ES: Calentamiento, golpes de puño al aire y patada frontal.
+  uk-UA: Розминка, удари руками в повітря, прямий і круговий удари ногою.
+  ru-RU: Разминка, удары руками в воздух, прямой и круговой удары ногой.
+  en-US: A warm-up, punches in the air, the front and the roundhouse kick.
+  es-ES: Calentamiento, golpes de puño al aire, patada frontal y circular.
 blocks:
 - phase: warmup
   exercise: neck-rolls
@@ -27,5 +27,7 @@ blocks:
   exercise: boxing-rear-uppercut
 - phase: main
   exercise: kickboxing-front-kick
+- phase: main
+  exercise: kickboxing-roundhouse-kick
 - phase: cooldown
   exercise: forward-fold

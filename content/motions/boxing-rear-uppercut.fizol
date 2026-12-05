@@ -1,5 +1,5 @@
 fizol exercise "Rear uppercut"
-  version 0.2
+  version 0.3
   rig humanoid
 
   # Orthodox fighting stance: left foot forward, right foot back, both soles flat, knees soft, hands up
@@ -17,13 +17,15 @@ fizol exercise "Rear uppercut"
     ground-lock: feet
 
   step "Uppercut" 0.3s snap:
-    spine: twist-left 30
+    pelvis: twist-left 20
+    spine: twist-left 15
     shoulder_right: flex 60
     shoulder_right: adduct 20
     elbow_right: flex 80
     ground-lock: feet
 
   step "Back to guard" 0.35s settle:
+    pelvis: twist-left 0
     spine: twist-left 0
     shoulder_right: flex 35
     shoulder_right: abduct 0

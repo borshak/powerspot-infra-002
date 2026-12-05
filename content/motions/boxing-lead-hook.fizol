@@ -1,5 +1,5 @@
 fizol exercise "Lead hook"
-  version 0.2
+  version 0.3
   rig humanoid
 
   # Orthodox fighting stance: left foot forward, right foot back, both soles flat, knees soft, hands up
@@ -21,8 +21,8 @@ fizol exercise "Lead hook"
     shoulder_left: adduct 0
     shoulder_left: abduct 20
     elbow_left: flex 90
-    spine: twist-right 35
-    ankle_left: evert 10
+    pelvis: twist-right 20
+    spine: twist-right 20
     ground-lock: feet
 
   step "Back to guard" 0.35s settle:
@@ -30,8 +30,8 @@ fizol exercise "Lead hook"
     shoulder_left: abduct 0
     shoulder_left: adduct 10
     elbow_left: flex 125
+    pelvis: twist-right 0
     spine: twist-right 0
-    ankle_left: evert 0
     ground-lock: feet
 
   repeat 5

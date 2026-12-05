@@ -8,10 +8,10 @@ title:
   en-US: 'Muay Thai: elbows and knees'
   es-ES: 'Muay thai: codos y rodillas'
 summary:
-  uk-UA: Розминка, двійка, удари ліктем і коліном, прямий удар ногою.
-  ru-RU: Разминка, двойка, удары локтем и коленом, прямой удар ногой.
-  en-US: A warm-up, the one-two, elbows, knees and a front kick.
-  es-ES: Calentamiento, uno-dos, codos, rodillas y patada frontal.
+  uk-UA: Розминка, двійка, удари ліктем і коліном, прямий і круговий удари ногою.
+  ru-RU: Разминка, двойка, удары локтем и коленом, прямой и круговой удары ногой.
+  en-US: A warm-up, the one-two, elbows, knees, the front and the roundhouse kick.
+  es-ES: Calentamiento, uno-dos, codos, rodillas, patada frontal y circular.
 blocks:
 - phase: warmup
   exercise: neck-rolls
@@ -27,5 +27,7 @@ blocks:
   exercise: muay-thai-knee-strike
 - phase: main
   exercise: kickboxing-front-kick
+- phase: main
+  exercise: kickboxing-roundhouse-kick
 - phase: cooldown
   exercise: forward-fold

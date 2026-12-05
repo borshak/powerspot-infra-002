@@ -1,36 +1,36 @@
 fizol exercise "Front kick"
-  version 0.2
+  version 0.3
   rig humanoid
 
-  # From a square stance (feet hip-width): the weight first moves over the left foot (the pelvis
-  # sways sideways, both feet stay flat), only then the right leg leaves the floor, and it is put
-  # down before the weight comes back. A kick from the fighting stance needs the pelvis to turn and
-  # the support foot to pivot: a seam of the rig.
+  # Rear-leg front kick from the fighting stance (Fizol 0.3): the weight goes onto the lead foot
+  # (`weight:`), the rear knee comes up and the foot pushes straight forward; the rear foot comes down
+  # on its toes before the weight goes back into the stance.
 
   pose start = standing:
-    knees: flex 15
-    ankles: dorsiflex 15
-    pelvis: hinge 5
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
     shoulders: flex 35
     shoulders: adduct 10
     elbows: flex 125
-
-  step "Weight onto the left leg" 0.6s flow:
-    hip_left: adduct 6
-    ankle_left: evert 6
-    hip_right: abduct 6
-    ankle_right: invert 6
     ground-lock: feet
+
+  step "Weight onto the lead leg, rear heel up" 0.8s flow:
+    pelvis: twist-left 25
+    ground-lock: foot_left, toes_right
+    weight: foot_left
     balance: dynamic
 
-  step "Chamber: knee up" 0.4s flow:
-    hip_right: abduct 0
-    ankle_right: invert 0
+  step "Chamber: knee up" 0.6s flow:
+    hip_right: extend 0
     hip_right: flex 85
     knee_right: flex 100
     ankle_right: dorsiflex 0
     ankle_right: plantarflex 20
     ground-lock: foot_left
+    weight: foot_left
     balance: dynamic
 
   step "Kick: push the foot forward" 0.25s snap:
@@ -38,31 +38,36 @@ fizol exercise "Front kick"
     ankle_right: plantarflex 0
     ankle_right: dorsiflex 15
     ground-lock: foot_left
+    weight: foot_left
     balance: dynamic
 
-  step "Recoil" 0.35s flow:
+  step "Recoil" 0.5s flow:
     knee_right: flex 100
     ankle_right: dorsiflex 0
     ankle_right: plantarflex 20
     ground-lock: foot_left
+    weight: foot_left
     balance: dynamic
 
-  step "Foot down" 0.4s settle:
+  step "Rear leg back, still on the lead foot" 0.5s flow:
     hip_right: flex 0
-    knee_right: flex 15
+    hip_right: extend 15
+    knee_right: flex 5
     ankle_right: plantarflex 0
-    ankle_right: dorsiflex 15
-    hip_right: abduct 6
-    ankle_right: invert 6
+    ankle_right: dorsiflex 20
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Weight back into the stance" 1s settle:
+    pelvis: twist-left 0
+    hip_right: flex 0
+    hip_right: extend 15
+    ankle_right: dorsiflex 20
     ground-lock: feet
     balance: dynamic
 
-  step "Weight back to centre" 0.6s flow:
-    hip_left: adduct 0
-    ankle_left: evert 0
-    hip_right: abduct 0
-    ankle_right: invert 0
+  step "Guard" 0.6s settle:
     ground-lock: feet
-    balance: dynamic
 
-  repeat 5
+  repeat 3

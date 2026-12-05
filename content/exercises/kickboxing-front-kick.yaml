@@ -9,73 +9,73 @@ title:
   en-US: Front kick
   es-ES: Patada frontal
 summary:
-  uk-UA: Коліно вгору, поштовх стопою вперед, коліно назад і стопа на підлогу.
-  ru-RU: Колено вверх, толчок стопой вперёд, колено назад и стопа на пол.
-  en-US: Knee up, push the foot forward, pull the knee back and put the foot down.
-  es-ES: Rodilla arriba, empuja con el pie hacia delante, recoge la rodilla y apoya el pie.
+  uk-UA: 'З бойової стійки задньою ногою: вага вперед, коліно вгору, поштовх стопою.'
+  ru-RU: 'Из боевой стойки задней ногой: вес вперёд, колено вверх, толчок стопой.'
+  en-US: 'From the fighting stance with the rear leg: weight forward, knee up, push with the foot.'
+  es-ES: 'Desde la guardia con la pierna atrasada: peso delante, rodilla arriba, empuje con el pie.'
 description:
   uk-UA: |-
-    1. Станьте прямо, стопи на ширині таза, коліна м'які. Руки в захисті.
+    1. Бойова стійка: ліва нога попереду, кулаки біля підборіддя.
 
-    2. Перенесіть вагу на ліву ногу.
+    2. Перенесіть вагу на передню ногу: таз іде вперед, п'ята задньої ноги піднімається.
 
-    3. Підніміть праве коліно до грудей.
+    3. Підніміть заднє коліно до грудей.
 
     4. Випряміть ногу вперед і штовхніть повітря подушечкою стопи, носок на себе.
 
-    5. Поверніть гомілку, поставте стопу й перенесіть вагу в центр.
+    5. Поверніть ногу назад і поставте її на місце, потім перенесіть вагу в стійку.
 
-    Потім з іншої ноги.
+    Потім у лівобічній стійці — іншою ногою.
 
-    Коли удар стійкий, бийте з бойової стійки задньою ногою. Висота — до пояса: краще нижче, але в рівновазі.
+    Висота — до пояса: краще нижче, але в рівновазі.
 
     > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
   ru-RU: |-
-    1. Встаньте прямо, стопы на ширине таза, колени мягкие. Руки в защите.
+    1. Боевая стойка: левая нога впереди, кулаки у подбородка.
 
-    2. Перенесите вес на левую ногу.
+    2. Перенесите вес на переднюю ногу: таз идёт вперёд, пятка задней ноги поднимается.
 
-    3. Поднимите правое колено к груди.
+    3. Поднимите заднее колено к груди.
 
     4. Выпрямите ногу вперёд и толкните воздух подушечкой стопы, носок на себя.
 
-    5. Верните голень, поставьте стопу и перенесите вес в центр.
+    5. Верните ногу назад и поставьте её на место, затем перенесите вес в стойку.
 
-    Затем с другой ноги.
+    Затем в левосторонней стойке — другой ногой.
 
-    Когда удар устойчив, бейте из боевой стойки задней ногой. Высота — до пояса: лучше ниже, но в равновесии.
+    Высота — до пояса: лучше ниже, но в равновесии.
 
     > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
   en-US: |-
-    1. Stand tall, feet hip-width apart, knees soft. Hands up.
+    1. Fighting stance: left foot forward, fists at the chin.
 
-    2. Shift your weight onto the left leg.
+    2. Shift your weight onto the lead leg: the hips move forward and the rear heel lifts.
 
-    3. Raise the right knee towards the chest.
+    3. Bring the rear knee up to the chest.
 
     4. Straighten the leg forward and push through the ball of the foot, toes pulled back.
 
-    5. Pull the shin back, put the foot down and bring the weight back to the centre.
+    5. Bring the leg back and set it down where it was, then let the weight settle into the stance.
 
-    Then with the other leg.
+    Then in the southpaw stance with the other leg.
 
-    Once the kick is steady, throw it with the rear leg from the fighting stance. Aim at waist height: lower and balanced is better.
+    Aim at waist height: lower and balanced is better.
 
     > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
   es-ES: |-
-    1. De pie, pies a la anchura de la cadera, rodillas flexionadas. Manos en guardia.
+    1. Guardia: pie izquierdo delante, puños en la barbilla.
 
-    2. Pasa el peso a la pierna izquierda.
+    2. Pasa el peso a la pierna adelantada: la cadera avanza y el talón de atrás se levanta.
 
-    3. Sube la rodilla derecha hacia el pecho.
+    3. Sube la rodilla de atrás hacia el pecho.
 
     4. Extiende la pierna y empuja con la planta del antepié, puntas hacia ti.
 
-    5. Recoge la pierna, apoya el pie y devuelve el peso al centro.
+    5. Devuelve la pierna atrás, apóyala en su sitio y vuelve a repartir el peso en la guardia.
 
-    Después con la otra pierna.
+    Después en guardia zurda, con la otra pierna.
 
-    Cuando la patada sea estable, lánzala con la pierna atrasada desde la guardia. A la altura de la cintura: mejor más baja y en equilibrio.
+    A la altura de la cintura: mejor más baja y en equilibrio.
 
     > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
 dosage:
@@ -93,8 +93,8 @@ media:
 - file: kickboxing-front-kick.svg
   kind: animation
   alt:
-    uk-UA: Фігура переносить вагу на ліву ногу й б'є правою ногою прямо вперед
-    ru-RU: Фигура переносит вес на левую ногу и бьёт правой ногой прямо вперёд
-    en-US: The figure shifts onto the left leg and kicks straight forward with the right
-    es-ES: La figura pasa el peso a la pierna izquierda y patea al frente con la derecha
+    uk-UA: Фігура в бойовій стійці переносить вагу вперед і б'є задньою ногою прямо вперед
+    ru-RU: Фигура в боевой стойке переносит вес вперёд и бьёт задней ногой прямо вперёд
+    en-US: From a fighting stance the figure shifts forward and kicks straight ahead with the rear leg
+    es-ES: Desde la guardia, la figura pasa el peso delante y patea al frente con la pierna atrasada
 defaultPhase: main

@@ -20,7 +20,7 @@ export const POSECODE_VERSION = "0.4";
  * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
  * follows the minor part of this constant.
  */
-export const FIZOL_VERSION = "0.2.1";
+export const FIZOL_VERSION = "0.3.0";
 
 export type Axis = "x" | "y" | "z";
 
@@ -125,6 +125,8 @@ export interface Phase {
   cue?: string;
   /** Fizol: balance handling for this phase (ADR-0009 D4); omitted = `check`. */
   balance?: BalanceMode;
+  /** Fizol 0.3: the contacts the centre of mass stands over at the end of this phase (`weight:`). */
+  weightOver?: string[];
   /** Fizol: props taken or re-gripped this phase; the others keep their state. */
   carries?: Carry[];
   /** Fizol: props put down this phase: they stay where they are. */

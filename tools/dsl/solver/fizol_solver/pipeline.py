@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+
+import numpy as np
 from pathlib import Path
 
 from .contract import IR_VERSIONS, problems
@@ -12,7 +14,7 @@ from .ir import parse_file
 from .keys import keys_from_ir
 from .props import check_overlap, instances_from_ir
 from .rig import DEFAULT_HEIGHT_M, DEFAULT_RIG, Rig, load_rig
-from .solve import SolvedKey, solve_key
+from .solve import SolvedKey, solve_key, weight_channels
 from .timeline import build_frames, key_records
 
 
@@ -58,8 +60,19 @@ def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) 
     keys = keys_from_ir(ir, rig, diag)
     instances = instances_from_ir(ir)
     solved: list[SolvedKey] = []
+    carried: dict[tuple[str, int], float] = {}  # leg angles a `weight:` key chose: the next `weight:` key on the same contacts starts from them
     for key in keys:  # in order: planted contacts stay where the previous pose put them
-        solved.append(solve_key(rig, key, diag, solved[-1] if solved else None, instances))
+        if not key.weight or (solved and solved[-1].key.surfaces != key.surfaces):
+            carried.clear()  # a step without `weight:`, or on other contacts, starts from the angles it writes
+        for (bone, axis), value in list(carried.items()):
+            if (bone, axis) in key.authored:
+                del carried[(bone, axis)]
+            else:
+                key.pose.setdefault(bone, np.zeros(3))[axis] = value
+        sk = solve_key(rig, key, diag, solved[-1] if solved else None, instances)
+        if key.weight:
+            carried.update({(bone, axis): float(sk.pose.get(bone, np.zeros(3))[axis]) for bone, axis in weight_channels(key)})
+        solved.append(sk)
     frames = build_frames(rig, solved, fps, diag, instances)
     dynamic = [i for i, sk in enumerate(solved) if sk.key.balance == "dynamic"]  # frames["keys"] follow `solved`
     check_dynamic(frames, dynamic, diag)  # L2
