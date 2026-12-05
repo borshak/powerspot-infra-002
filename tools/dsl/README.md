@@ -12,9 +12,35 @@ Fizol — форк Apache-части [Posecode](https://github.com/posecode-dev/
 
 ```
 content/motions/<slug>.fizol
-  → parser (TypeScript 7)      fizol ir           → IR (JSON)
-  → solver (Python 3.14)       опоры, равновесие  → ключевые позы, кадры, диагностика
+  → parser (TypeScript 7)      fizol ir           → IR (JSON)            schema/ir.schema.json
+  → solver (Python 3.14)       опоры, равновесие  → кадры, диагностика   schema/frames.schema.json, report.schema.json
   → render                     stick-2d (APNG), svg-anim (SVG), sheet (контактный лист)
+```
+
+### Контракты этапов
+
+Этапы общаются файлами со схемами ([ADR-0009 D5](../../docs/adr/0009-fizol.md)), поэтому любой из них
+можно переписать (парсер на Rust, решатель на Pinocchio, внешний отрисовщик) и проверить отдельно от
+соседей.
+
+| Схема | Что | Кто пишет → кто читает |
+| --- | --- | --- |
+| [`schema/ir.schema.json`](schema/ir.schema.json) | результат разбора `{ir, warnings, errors}`; версия IR — версия языка | `fizol ir` → решатель (проверяет на входе, код `ir.schema`) |
+| [`schema/frames.schema.json`](schema/frames.schema.json) | зацикленная анимация: мировые координаты суставов, кистей, головы, центр масс, опора по кадрам | решатель (`--frames`) → отрисовщики; в клиент, если понадобятся движения (D6) |
+| [`schema/report.schema.json`](schema/report.schema.json) | отчёт сборки и коды диагностики | `fizol-build --json` → ИИ-автор |
+
+Словари (кости, опоры, позы) в схемах не перечислены: они живут в реестрах (D3), схема проверяет
+форму. Новый код диагностики — изменение `report.schema.json` и руководства для ИИ-автора, тест это
+сторожит.
+
+**Золотые фикстуры** — [`golden/`](golden/): `<имя>.fizol` → `<имя>.ir.json` (проверяет парсер, точное
+совпадение) → `<имя>.frames.json` (проверяет решатель из золотого IR, без Node; допуск 2 мм, 5 кадров/с).
+Сейчас это присед с `balance: auto`, наклон с `hinge` и «кошка-корова» с замкнутыми цепями. Изменил
+поведение намеренно — перезапиши и прочитай дифф:
+
+```sh
+cd tools/dsl/parser && FIZOL_UPDATE_GOLDEN=1 npx vitest run test/contract.test.ts
+FIZOL_UPDATE_GOLDEN=1 tools/dsl/solver/.venv/bin/pytest tools/dsl/solver/tests/test_contract.py
 ```
 
 | Папка | Что |
@@ -23,6 +49,8 @@ content/motions/<slug>.fizol
 | [`parser/`](parser/) | Парсер и валидатор (форк `posecode-parser`), TypeScript 7 |
 | [`solver/`](solver/) | Решатель и отрисовщики (`fizol_solver`), CLI `fizol-build`, Python 3.14 |
 | [`spec/`](spec/) | Отличия Fizol, руководство для ИИ-автора, базовая спецификация Posecode 0.4, её 78 примеров |
+| [`schema/`](schema/) | JSON Schema контрактов между этапами |
+| [`golden/`](golden/) | Золотые фикстуры: документ → IR → кадры |
 
 ## Команды
 

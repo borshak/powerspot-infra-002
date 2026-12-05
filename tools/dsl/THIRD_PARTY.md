@@ -16,6 +16,7 @@
 | `zod` | MIT | рантайм: проверка AST на границе |
 | `typescript` 7 | Apache-2.0 | сборка и проверка типов |
 | `vitest` | MIT | тесты |
+| `ajv` (+ `fast-deep-equal`, `json-schema-traverse`, `require-from-string` — MIT; `fast-uri` — BSD-3-Clause) | MIT | тесты: IR по `schema/ir.schema.json` |
 | `@types/node` | MIT | типы |
 
 Транзитивно (проверено 2026-12-05): 40 пакетов MIT, 4 Apache-2.0, 2 ISC, 1 BSD-3-Clause и
@@ -33,6 +34,7 @@
 | `scipy` | BSD-3-Clause | `least_squares`: равновесие, замкнутые цепи, дотягивание |
 | `pillow` | MIT-CMU | APNG и контактный лист |
 | `pyyaml` | MIT | конфигурация отрисовки |
+| `jsonschema` (+ `attrs`, `referencing`, `jsonschema-specifications`, `rpds-py`) | MIT | проверка IR на входе и кадров на выходе по `schema/` |
 | `pytest` (+ `pluggy`, `iniconfig`, `packaging`, `pygments`) | MIT / Apache-2.0 или BSD-2 / BSD-2 | тесты |
 
 ## Научные данные

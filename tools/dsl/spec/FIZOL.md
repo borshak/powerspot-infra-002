@@ -50,3 +50,4 @@
 | Версия | Дата | Изменение |
 | --- | --- | --- |
 | 0.1.0 | 2026-12-05 | Форк Posecode 0.4 / парсера 0.6.0; заголовок `fizol`, файлы `.fizol`; реестр рига `humanoid@1`; `balance`; лопатки; `invert`/`evert`; опоры `knees`/`shins`; позы `kneeling`/`all-fours`; `fizol ir` |
+| 0.1.0 | 2026-12-05 | IR несёт версию Fizol (`version`), а не Posecode; контракт IR — `schema/ir.schema.json`. Язык не менялся |
