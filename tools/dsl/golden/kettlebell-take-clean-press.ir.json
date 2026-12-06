@@ -1,6 +1,6 @@
 {
   "ir": {
-    "version": "0.3.2",
+    "version": "0.3.3",
     "kind": "exercise",
     "name": "Kettlebell: take, clean, press, put down",
     "rig": "humanoid",
@@ -37,7 +37,7 @@
         "euler": {
           "x": 0,
           "y": 0,
-          "z": 10
+          "z": -10
         },
         "axes": [
           "z"
@@ -48,7 +48,7 @@
         "euler": {
           "x": 0,
           "y": 0,
-          "z": -10
+          "z": 10
         },
         "axes": [
           "z"

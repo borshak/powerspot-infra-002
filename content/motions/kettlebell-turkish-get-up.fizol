@@ -1,5 +1,5 @@
 fizol exercise "Kettlebell Turkish get-up"
-  version 0.2
+  version 0.3
   rig humanoid
   prop kb = kettlebell 16kg
 
@@ -97,6 +97,7 @@ fizol exercise "Kettlebell Turkish get-up"
     wrist_left: extend 63
     lockout: arm_right
     ground-lock: hand_left, knee_left, shin_left, foot_right
+    weight: hand_left, knee_left, shin_left, foot_right
 
   step "Trunk up: half-kneeling" 1.2s flow:
     spine: twist-left 0
@@ -111,14 +112,39 @@ fizol exercise "Kettlebell Turkish get-up"
     wrist_left: extend 0
     lockout: arm_right
     ground-lock: knee_left, shin_left, foot_right
+    weight: knee_left, shin_left, foot_right
+    balance: dynamic
 
-  step "Stand up" 1.4s flow:
+  step "Stand up onto the right foot, left leg forward" 1.6s flow:
+    hip_right: flex 0
+    knee_right: flex 0
+    ankle_right: dorsiflex 0
+    hip_left: extend 0
+    hip_left: flex 15
+    knee_left: flex 50
+    ankle_left: plantarflex 0
+    shoulder_left: abduct 30
+    lockout: arm_right
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Left foot down beside" 1s settle:
     hips: flex 0
     knees: flex 0
     ankles: dorsiflex 0
     shoulder_left: abduct 30
     lockout: arm_right
     ground-lock: feet
+
+  step "Left leg back, on the right foot" 1.2s flow:
+    hip_left: extend 20
+    knee_left: flex 40
+    ankle_left: plantarflex 30
+    lockout: arm_right
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
 
   step "Down to half-kneeling" 1.4s settle:
     spine: twist-left 0
@@ -133,6 +159,8 @@ fizol exercise "Kettlebell Turkish get-up"
     wrist_left: extend 0
     lockout: arm_right
     ground-lock: knee_left, shin_left, foot_right
+    weight: knee_left, shin_left, foot_right
+    balance: dynamic
 
   step "Left hand to the floor" 1.2s flow:
     spine: twist-left 43
@@ -163,6 +191,7 @@ fizol exercise "Kettlebell Turkish get-up"
     wrist_left: extend 74
     lockout: arm_right
     ground-lock: hand_left, foot_right, heel_left
+    weight: hand_left, foot_right, heel_left
 
   step "Sit down on the hip" 1.0s settle:
     spine: twist-left 42
@@ -198,7 +227,7 @@ fizol exercise "Kettlebell Turkish get-up"
     hips: flex 0
     knee_left: flex 0
     ankle_left: plantarflex 0
-    hip_right: flex 55
+    hip_right: flex 60
     knee_right: flex 120
     ankle_right: plantarflex 20
     shoulder_left: extend 0

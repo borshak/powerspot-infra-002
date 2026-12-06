@@ -11,7 +11,7 @@ fizol exercise "Kettlebell snatch"
   # them (rig `volumes`).
   pose start = standing:
     hips: abduct 15
-    ankles: evert 15
+    ankles: invert 15
     pelvis: hinge 60
     knees: flex 30
     ankles: dorsiflex 10

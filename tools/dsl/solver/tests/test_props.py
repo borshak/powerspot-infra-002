@@ -134,7 +134,7 @@ def test_both_hands_put_the_bell_down_on_the_floor(doc):
         f'  step "Down" 1s flow:\n{take}    reach: kb floor\n    ground-lock: feet\n'
         f'  step "Let go" 1s flow:\n{stand}    release: kb\n    ground-lock: feet\n'
     )
-    r = solve_document(doc_with(doc, KB, body, start_block="    hips: abduct 10\n    ankles: evert 10\n"))
+    r = solve_document(doc_with(doc, KB, body, start_block="    hips: abduct 10\n    ankles: invert 10\n"))
     assert r.ok, r.diagnostics.render()
     assert abs(r.solved[1].props[0].bottom) < 0.02
 

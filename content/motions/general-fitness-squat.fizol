@@ -7,7 +7,7 @@ fizol exercise "Air squat"
 
   pose start = standing:
     hips: abduct 10
-    ankles: evert 10
+    ankles: invert 10
 
   step "Down: hips back, knees over the toes" 1.4s settle:
     hips: flex 95

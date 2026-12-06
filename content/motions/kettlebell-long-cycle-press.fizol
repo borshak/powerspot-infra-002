@@ -9,7 +9,7 @@ fizol exercise "Kettlebell long cycle press"
   # `balance: dynamic`: the solver leans the body against the bell and checks the zero moment point.
   pose start = standing:
     hips: abduct 10
-    ankles: evert 10
+    ankles: invert 10
     pelvis: hinge 60
     knees: flex 30
     ankles: dorsiflex 10
@@ -41,6 +41,7 @@ fizol exercise "Kettlebell long cycle press"
   step "Press overhead" 1s drive:
     lockout: arm_right
     ground-lock: feet
+    balance: auto
 
   step "Lower to the rack" 0.8s settle:
     ground-lock: feet

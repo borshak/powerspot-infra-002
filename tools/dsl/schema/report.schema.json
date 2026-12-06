@@ -202,6 +202,10 @@
           "description": "The solver adjusted unwritten joints to keep planted contacts in place."
         },
         {
+          "const": "contacts.plant",
+          "description": "Planted limbs were laid flat on the floor where they stood by whole-body inverse kinematics (`data.before_m`, `data.after_m`)."
+        },
+        {
           "const": "contact.gap",
           "description": "A declared contact does not reach the floor."
         },

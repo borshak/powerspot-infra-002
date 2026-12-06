@@ -69,7 +69,7 @@ def solve_ir(parsed: dict, height: float = DEFAULT_HEIGHT_M, fps: float = 10.0) 
                 del carried[(bone, axis)]
             else:
                 key.pose.setdefault(bone, np.zeros(3))[axis] = value
-        sk = solve_key(rig, key, diag, solved[-1] if solved else None, instances)
+        sk = solve_key(rig, key, diag, solved[-1] if solved else None, instances, history=solved)
         if key.weight:
             carried.update({(bone, axis): float(sk.pose.get(bone, np.zeros(3))[axis]) for bone, axis in weight_channels(key)})
         solved.append(sk)

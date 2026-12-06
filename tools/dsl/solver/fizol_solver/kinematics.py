@@ -12,6 +12,7 @@ contacts and the balance pass (ADR-0009 D4): the hinge moves the pelvis back, no
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -31,8 +32,26 @@ def rot(axis: str, deg: float) -> np.ndarray:
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
+_IDENTITY = np.eye(3)
+_IDENTITY.setflags(write=False)
+_ZERO = np.zeros(3)
+_ZERO.setflags(write=False)
+
+
 def euler_matrix(e: np.ndarray) -> np.ndarray:
-    return rot("x", e[0]) @ rot("z", e[2]) @ rot("y", e[1])
+    """rot('x', e[0]) @ rot('z', e[2]) @ rot('y', e[1]) in closed form: the hot path of every solve."""
+    x, y, z = float(e[0]), float(e[1]), float(e[2])
+    if x == 0.0 and y == 0.0 and z == 0.0:
+        return _IDENTITY
+    x, y, z = math.radians(x), math.radians(y), math.radians(z)
+    cx, sx, cy, sy, cz, sz = math.cos(x), math.sin(x), math.cos(y), math.sin(y), math.cos(z), math.sin(z)
+    return np.array(
+        [
+            [cz * cy, -sz, cz * sy],
+            [cx * sz * cy + sx * sy, cx * cz, cx * sz * sy - sx * cy],
+            [sx * sz * cy - cx * sy, sx * cz, sx * sz * sy + cx * cy],
+        ]
+    )
 
 
 def channel(pose: Pose, bone: str) -> np.ndarray:
@@ -114,26 +133,45 @@ def _is_finger(bone: str) -> bool:
     return bone.split("_")[0] in {"thumb", "index", "middle", "ring", "pinky"}
 
 
+def _plan(rig: Rig) -> list[tuple[str, str | None, int, np.ndarray]]:
+    """Per bone, in order: (bone, parent, how its local turn is taken (0 plain, 1 hip under a turned
+    pelvis, 2 arm under a scapula), offset from the parent's head). Cached on the rig: the hot path."""
+    plan = getattr(rig, "_fk_plan", None)
+    if plan is None:
+        plan = []
+        for bone in rig.order:
+            parent = rig.parent[bone]
+            kind = 0 if parent is None else 1 if (parent == "pelvis" and bone.startswith("hip_")) else 2 if parent.startswith("scapula_") else 0
+            offset = None if parent is None else rig.head[bone] - rig.head[parent]
+            plan.append((bone, parent, kind, offset))
+        object.__setattr__(rig, "_fk_plan", plan)
+    return plan
+
+
 def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.ndarray | None = None) -> Fk:
     root_R = np.eye(3) if root_R is None else root_R
     root_t = rig.head["pelvis"].copy() if root_t is None else root_t
-    pelvis = euler_matrix(channel(pose, "pelvis"))
-    turned = bool(np.any(channel(pose, "pelvis")))
+    zero = _ZERO
+    pelvis_e = pose.get("pelvis", zero)
+    pelvis = euler_matrix(pelvis_e)
+    turned = bool(np.any(pelvis_e))
     R: dict[str, np.ndarray] = {}
     p: dict[str, np.ndarray] = {}
-    for bone in rig.order:
-        local = euler_matrix(channel(pose, bone))
-        parent = rig.parent[bone]
+    for bone, parent, kind, offset in _plan(rig):
+        local = euler_matrix(pose.get(bone, zero))
         if parent is None:
             R[bone] = root_R @ local
             p[bone] = root_t
             continue
-        if parent == "pelvis" and bone.startswith("hip_") and turned:
+        if kind == 1 and turned:
             local = pelvis.T @ local
-        elif parent.startswith("scapula_"):
+        elif kind == 2:
             # The arm hangs from the shoulder: the glenohumeral joint undoes the scapula's turn, so
             # a shrug or a protraction moves the shoulder, not the arm's direction.
-            local = euler_matrix(channel(pose, parent)).T @ local
-        R[bone] = R[parent] @ local
-        p[bone] = p[parent] + R[parent] @ (rig.head[bone] - rig.head[parent])
+            scap = pose.get(parent, zero)
+            if scap[0] or scap[1] or scap[2]:
+                local = euler_matrix(scap).T @ local
+        Rp = R[parent]
+        R[bone] = Rp @ local
+        p[bone] = p[parent] + Rp @ offset
     return Fk(rig, R, p)

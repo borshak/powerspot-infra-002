@@ -8,7 +8,7 @@ fizol exercise "Kettlebell: take, clean, press, put down"
   # (`release`) where it was taken.
   pose start = standing:
     hips: abduct 10
-    ankles: evert 10
+    ankles: invert 10
 
   step "Hinge down, take the bell" 1s flow:
     pelvis: hinge 120

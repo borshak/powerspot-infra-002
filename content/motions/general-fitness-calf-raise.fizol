@@ -6,7 +6,7 @@ fizol exercise "Calf raise"
 
   pose start = standing:
     hips: abduct 5
-    ankles: evert 5
+    ankles: invert 5
 
   step "Up onto the toes" 1s drive:
     ankles: plantarflex 30

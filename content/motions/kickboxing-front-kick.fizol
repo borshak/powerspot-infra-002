@@ -17,7 +17,7 @@ fizol exercise "Front kick"
     elbows: flex 125
     ground-lock: feet
 
-  step "Weight onto the lead leg, rear heel up" 0.8s flow:
+  step "Weight onto the lead leg, rear heel up" 1s flow:
     pelvis: twist-left 25
     ground-lock: foot_left, toes_right
     weight: foot_left

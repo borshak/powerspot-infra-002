@@ -11,7 +11,7 @@ fizol exercise "Kettlebell long cycle jerk"
   # fast for the zero moment point to stay on the toes in a 0.3 s step.
   pose start = standing:
     hips: abduct 10
-    ankles: evert 10
+    ankles: invert 10
     pelvis: hinge 60
     knees: flex 30
     ankles: dorsiflex 10

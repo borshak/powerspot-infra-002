@@ -50,7 +50,7 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 | --- | --- |
 | Start poses | `kneeling` (shins on the floor, feet flat behind), `all-fours` (hands, knees, shins) |
 | Scapulae | `scapulae: elevate|depress|protract|retract <deg>` — moves the shoulder, the arm keeps hanging |
-| Ankle, frontal plane | `ankles: invert|evert <deg>` — keeps the feet flat while the legs sway sideways |
+| Ankle, frontal plane | `ankles: invert|evert <deg>` — keeps the feet flat while the legs sway sideways. Legs apart (`hips: abduct 10`) need `ankles: invert 10`; a leg drawn in (`adduct`) needs `evert` |
 | Wider ranges | ankle dorsiflexion 35°, plantarflexion 70°, wrist extension 85° |
 | Start poses on the floor | `supine` (back, buttocks, legs), `seated` (buttocks, legs) |
 | Shoulder blades (0.3.2) | `upper_back`: the line of the shoulder blades — a bridge stands on it and the feet; bend the neck (`neck: flex 45`) so the head rests on the floor |
@@ -74,6 +74,14 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
   the feet lie flat. A knee that bends out over a turned-out foot needs the pelvis half-open towards
   it (`pelvis: twist-left 40`) and the chest turned back (`spine: twist-right 30`): the hip alone
   turns out only 45°. Example: `content/motions/yoga-warrior-2.fizol`.
+- **Feet stay put by themselves** (0.3.3): the solver keeps every planted foot and hand where it
+  stood, so write the angles of the movement and let it reach. `contact.slide` means the written
+  angles cannot keep the contacts (a leg too short for where you put the pelvis): change the angles.
+  A step that moves a foot is written as a step (weight over the other foot, the leg through the air);
+  never let a foot travel along the floor between two keys — e.g. half-kneeling → standing needs the
+  back foot stepped forward (`content/motions/kettlebell-turkish-get-up.fizol`).
+- **Balance on few contacts**: when a pose has to stand over its contacts, say so with `weight:`; for a
+  rising movement that is balanced only in motion, `balance: dynamic` (the ZMP is checked instead).
 - **A pivot is `turn`**: on the support foot the body turns on the ball of that foot (`turn: 60`
   for a rear-leg roundhouse); `turn: 0` turns back.
 - **Order of a kick**: weight onto the lead leg (both feet, ~0.8 s) → the kick on one foot → the leg

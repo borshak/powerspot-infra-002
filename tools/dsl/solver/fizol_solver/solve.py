@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.optimize import least_squares
 
+from . import plant
 from .diagnostics import Diagnostics
 from .keys import Key
 from .kinematics import Fk, Pose, forward, rot
@@ -287,7 +288,7 @@ def held_props(fk: Fk, key: Key, instances: dict[str, Instance]) -> list[Placed]
     return [held(fk, instances[name], carry) for name, carry in key.carries.items() if name in instances]
 
 
-def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None" = None, instances: dict[str, Instance] | None = None) -> SolvedKey:
+def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None" = None, instances: dict[str, Instance] | None = None, history: "list[SolvedKey] | None" = None) -> SolvedKey:
     pose = copy_pose(key.pose)
     where = key.name
     instances = instances or {}
@@ -314,6 +315,10 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         if len(carry.hands) == 2 and name in instances:
             pose = _together(rig, pose, placed, instances[name], carry)
     pose = lock(pose)
+    # contacts first (planted limbs where they stood, all of them flat on the floor), then balance
+    # within them; a last pass below takes up what balance moved
+    history_ = history if history is not None else ([previous] if previous else [])
+    pose, _ = _plant_key(rig, key, pose, placed, history_, Diagnostics(), key_loads)
 
     hinge = float(pose.get("pelvis", np.zeros(3))[0])
     lean = key.balance == "dynamic" and hinge <= 0.5 and not key.weight  # `weight:` has placed it already
@@ -371,13 +376,92 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
         surface = rig.effector_surface[effector]
         if float(forward(rig, pose, placement.R, placement.t).surface(surface)[:, 1].min()) <= GAP_WARN and surface not in support:
             support.append(surface)  # a hand on the floor carries load
-    placement = placed(pose)
+    pose, planted_at = _plant_key(rig, key, pose, placed, history_, diag, key_loads)
+    placement = planted_at or placed(pose)
 
     props = held_props(placement.fk, key, instances)
     balance = balance_of(placement.fk, support, loads(rig, props))
     _check(rig, key, placement, balance, diag)
     _check_props(rig, key, placement, props, previous, diag)
     return SolvedKey(key, pose, placement, balance, support, props)
+
+
+def _on_a_line(fk: Fk, surfaces: list[str]) -> bool:
+    pts = np.vstack([fk.surface(s) for s in surfaces])
+    return len(pts) >= 2 and _support_normal(pts, UP)[1] is not None
+
+
+LAND_SNAP = 0.15  # m: a limb that comes down this close to where it stood before lands there
+
+
+def _plant_key(rig: Rig, key: Key, pose: Pose, placed, history: "list[SolvedKey]", diag: Diagnostics, loads_of=None) -> "tuple[Pose, Placement | None]":
+    """Feet and hands that stood on the floor at the previous key and still do keep their arrangement
+    (plant.py): the previous arrangement is laid onto the current contacts and each limb reaches it.
+    A limb that comes back down near where it stood, while the others have not moved, lands there: a
+    foot put back beside the other stands where it stood before the step."""
+    previous = history[-1] if history else None
+    limbs = [s for s in key.surfaces if plant.plantable(rig, s)]
+    if not limbs:
+        return pose, None
+    same_turn = previous is not None and previous.key.turn == key.turn
+    pl = placed(pose)
+
+    def points_of(surfaces: list[str]) -> list[tuple[str, tuple]]:
+        return [(rig.surfaces[x].bone, tuple(np.round(q, 6))) for x in surfaces for q in rig.surfaces[x].points]
+
+    # points that stood on the floor at the previous key and still do (the ball of the foot is in the
+    # sole and in the toes: the heel may rise, the ball stays)
+    kept_points = [pt for pt in dict.fromkeys(points_of(limbs)) if same_turn and pt in set(points_of([x for x in previous.key.surfaces if plant.plantable(rig, x)]))]
+    targets: dict[str, np.ndarray] = {}
+    shared: list[str] = []
+    if len(kept_points) >= 2:
+        before = np.array([previous.placement.fk.point(bone, np.array(q)) for bone, q in kept_points])
+        now = np.array([pl.fk.point(bone, np.array(q)) for bone, q in kept_points])
+        R, shift = plant.lay_onto(before, now)
+        spot = {pt: plant.on_floor((p @ R.T)[None] + shift)[0] for pt, p in zip(kept_points, before)}
+        for x in limbs:
+            pts = points_of([x])
+            if any(pt in spot for pt in pts):
+                current = pl.fk.surface(x)
+                targets[x] = np.array([spot[pt] if pt in spot else plant.down_anywhere(current[i : i + 1])[0] for i, pt in enumerate(pts)])
+                shared.append(x)
+    # a foot put back down (a sole, the toes) may land where it stood before the step
+    landing = [x for x in limbs if x not in shared and same_turn and rig.surfaces[x].bone.startswith("ankle_") and x.startswith(("sole_", "toes_"))]
+    now = np.vstack([pl.fk.surface(x) for x in shared]) if shared else np.zeros((0, 3))
+    for s in landing if shared else []:
+        # the latest key where it stood, with the shared limbs planted all the way from there to here
+        for past in reversed(history[:-1]):
+            if past.key.turn != key.turn or not all(r in past.key.surfaces for r in shared):
+                break
+            if s in past.key.surfaces:
+                R, shift = plant.lay_onto(np.vstack([past.placement.fk.surface(r) for r in shared]), now)
+                spot_s = plant.on_floor((past.placement.fk.surface(s) @ R.T) + shift)
+                if float(np.linalg.norm((pl.fk.surface(s) - spot_s)[:, [0, 2]], axis=1).max()) <= LAND_SNAP:
+                    targets[s] = spot_s
+                break
+    # every limb on the floor lies flat on it where it is, unless it has a place to keep
+    targets.update({s: plant.down_anywhere(pl.fk.surface(s)) for s in limbs if s not in targets})
+    off = plant.off_target(pl.fk, targets)
+    if off <= plant.PLANT_TOL and not key.weight and not _on_a_line(pl.fk, key.surfaces):
+        return pose, None
+    # the limbs and the body's place together (whole-body inverse kinematics): the limbs alone may
+    # not be long enough from where the written angles put the pelvis
+    resting = [s for s in key.surfaces if not plant.plantable(rig, s)]
+    over = [s for s in key.weight if s in key.surfaces]
+    if not over and _on_a_line(pl.fk, key.surfaces):
+        over = list(key.surfaces)  # on a line of contacts (the balls of the feet) the body leans in over it
+    planted, R, t = plant.solve_body(rig, pose, pl.R, pl.t, targets, resting, over=over, loads_of=loads_of, lockouts=key.lockouts)
+    fk = forward(rig, planted, R, t)
+    after = plant.off_target(fk, targets)
+    diag.info(key.name, "contacts.plant", f"laid {', '.join(targets)} flat on the floor where they stand ({off * 100:.1f} → {after * 100:.1f} cm off) by moving the limbs and the body", before_m=off, after_m=after)
+    if after > GAP_WARN:
+        diag.warning(key.name, "contact.slide", f"planted contacts stay {after * 100:.1f} cm from where they stood: the limbs cannot reach; change the angles or the contacts", slide_m=after)
+    over = [s for s in key.weight if s in key.surfaces]  # judged only where the author asked for it
+    if over:
+        miss = float(np.linalg.norm(fk.com(loads_of(fk) if loads_of else ())[[0, 2]] - _weight_centre(fk, over)))
+        if miss > WEIGHT_TOL:
+            diag.warning(key.name, "weight.miss", f"the centre of mass stays {miss * 100:.1f} cm from the middle of {', '.join(over)}: the body cannot carry it further on these contacts", miss_m=miss)
+    return planted, Placement(R, t, flat_on(fk, key.surfaces))
 
 
 # Channels the solver may adjust to keep several contacts on the floor at once (closed chains such
@@ -460,10 +544,7 @@ def _weight_over(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, prev
 
     moved = optimise(rig, pose, variables, residual)
     fk = placed(moved).fk
-    miss = float(np.linalg.norm(fk.com(())[[0, 2]] - _weight_centre(fk, key.weight)))
-    if miss > WEIGHT_TOL:
-        diag.warning(key.name, "weight.miss", f"the centre of mass stays {miss * 100:.1f} cm from the middle of {', '.join(key.weight)}: the legs cannot carry it further", miss_m=miss)
-    return moved
+    return moved  # the miss is judged after the whole-body solve (_plant_key)
 
 
 def _settle(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, previous: "SolvedKey | None" = None) -> Pose:
@@ -513,9 +594,7 @@ def _settle(rig: Rig, key: Key, pose: Pose, placed, diag: Diagnostics, previous:
     fk_after = placed(settled).fk
     slide_after = float(np.abs(_planted(fk_after, key.surfaces) - planted).max()) if held else 0.0
     diag.info(key.name, "contacts.settle", f"kept the contacts planted (gap {gap * 100:.1f} → {after * 100:.1f} cm, slide {slide * 100:.1f} → {slide_after * 100:.1f} cm) by adjusting " + (", ".join(changed) or "nothing"))
-    if slide_after > GAP_WARN:
-        diag.warning(key.name, "contact.slide", f"planted contacts slide {slide_after * 100:.1f} cm: the written angles move the supports; adjust them or change the contacts", slide_m=slide_after)
-    return settled
+    return settled  # a slide left here is taken up by planting (_plant_key), which reports what it cannot
 
 
 def _reach(rig: Rig, pose: Pose, placement: Placement, effector: str, where: str, diag: Diagnostics) -> Pose:

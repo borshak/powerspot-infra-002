@@ -9,7 +9,7 @@ fizol exercise "Kettlebell swing"
   # the solver checks the zero moment point through the swing.
   pose start = standing:
     hips: abduct 10
-    ankles: evert 10
+    ankles: invert 10
     pelvis: hinge 60
     knees: flex 30
     ankles: dorsiflex 10

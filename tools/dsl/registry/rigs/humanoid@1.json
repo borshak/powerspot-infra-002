@@ -9,7 +9,7 @@
   },
   "fizolAdditions": [
     "scapula_left / scapula_right bones, group `scapulae`, actions elevate / depress / protract / retract",
-    "ankle dorsiflexion ROM 15 -> 35 (weight-bearing deep squat), plantarflexion 50 -> 70 (the foot bone carries ankle and midfoot: kneeling with the feet flat), wrist extension ROM 70 -> 85 (hands flat on the floor)",
+    "ankle dorsiflexion ROM 15 -> 35 (weight-bearing deep squat), plantarflexion 50 -> 70 (the foot bone carries ankle and midfoot: kneeling with the feet flat), wrist extension ROM 70 -> 90 (hands flat on the floor under a vertical forearm: push-ups, plank, downward dog)",
     "ankle actions invert / evert (frontal plane, feet flat while the legs sway)",
     "ground-lock contacts knees, knee_left, knee_right, shins, shin_left, shin_right",
     "start poses kneeling and all-fours",
@@ -19,7 +19,7 @@
     "0.2: limbs (arm_left, arm_right, group arms) for `lockout`; the grip point of the hand for held props",
     "0.2: body mass by default (75 kg) for props: their mass counts against the body's",
     "0.3: pelvis twist-left / twist-right: the pelvis turns over the legs (the hips counter-rotate, as they do for hinge), up to 45°",
-    "0.3: front contacts chest, belly, thighs, insteps (and one-side forms); start poses prone (lying face down) and plank (hands and toes); upper_back — the line of the shoulder blades (a bridge)"
+    "0.3: front contacts chest, belly, thighs, insteps (and one-side forms); start poses prone (lying face down) and plank (hands and toes); feet as wide as feet (ball 0.056 H, heel 0.032 H, after the anthropometric test); upper_back — the line of the shoulder blades (a bridge)"
   ],
   "convention": {
     "up": "+Y",
@@ -121,7 +121,7 @@
     },
     "wrist": {
       "flex": { "min": 0, "max": 80 },
-      "extend": { "min": 0, "max": 85 },
+      "extend": { "min": 0, "max": 90 },
       "abduct": { "min": 0, "max": 20 },
       "adduct": { "min": 0, "max": 30 }
     },
@@ -258,14 +258,14 @@
     "instep_right": ["instep_right"]
   },
   "surfaces": {
-    "sole_left": { "bone": "ankle_left", "points": [[0.04, 0, -0.035], [0.06, 0, -0.035], [0.03, 0, 0.075], [0.075, 0, 0.07], [0.045, 0, 0.114]] },
-    "sole_right": { "bone": "ankle_right", "points": [[-0.04, 0, -0.035], [-0.06, 0, -0.035], [-0.03, 0, 0.075], [-0.075, 0, 0.07], [-0.045, 0, 0.114]] },
+    "sole_left": { "bone": "ankle_left", "points": [[0.034, 0, -0.035], [0.066, 0, -0.035], [0.022, 0, 0.075], [0.078, 0, 0.07], [0.045, 0, 0.114]] },
+    "sole_right": { "bone": "ankle_right", "points": [[-0.034, 0, -0.035], [-0.066, 0, -0.035], [-0.022, 0, 0.075], [-0.078, 0, 0.07], [-0.045, 0, 0.114]] },
     "knee_left": { "bone": "knee_left", "points": [[0.05, 0.27, 0.03]] },
     "knee_right": { "bone": "knee_right", "points": [[-0.05, 0.27, 0.03]] },
     "shin_left": { "bone": "knee_left", "points": [[0.05, 0.27, 0.03], [0.05, 0.16, 0.025], [0.05, 0.07, 0.02]] },
     "shin_right": { "bone": "knee_right", "points": [[-0.05, 0.27, 0.03], [-0.05, 0.16, 0.025], [-0.05, 0.07, 0.02]] },
-    "toes_left": { "bone": "ankle_left", "points": [[0.03, 0, 0.075], [0.075, 0, 0.07]], "spread": 0.035 },
-    "toes_right": { "bone": "ankle_right", "points": [[-0.03, 0, 0.075], [-0.075, 0, 0.07]], "spread": 0.035 },
+    "toes_left": { "bone": "ankle_left", "points": [[0.022, 0, 0.075], [0.078, 0, 0.07]], "spread": 0.035 },
+    "toes_right": { "bone": "ankle_right", "points": [[-0.022, 0, 0.075], [-0.078, 0, 0.07]], "spread": 0.035 },
     "heel_left": { "bone": "ankle_left", "points": [[0.05, 0.02, -0.045]] },
     "heel_right": { "bone": "ankle_right", "points": [[-0.05, 0.02, -0.045]] },
     "calf_left": { "bone": "knee_left", "points": [[0.05, 0.2, -0.05], [0.05, 0.1, -0.045]] },
