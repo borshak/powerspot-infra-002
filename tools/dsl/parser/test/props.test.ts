@@ -17,12 +17,28 @@ describe("props from the registry", () => {
       doc("  prop kb = kettlebell 24kg\n  prop light = kettlebell@1\n", '  step "Stand" 1s flow:\n    ground-lock: feet\n'),
     );
     expect(errors).toEqual([]);
-    expect(ir!.version).toBe("0.3.3");
+    expect(ir!.version).toBe("0.4.0");
     expect(ir!.propInstances).toEqual([
       { name: "kb", prop: "kettlebell@1", massKg: 24 },
       { name: "light", prop: "kettlebell@1", massKg: 16 },
     ]);
     expect(ir!.props).toEqual([]);
+  });
+
+  it("the registry has the weapons, each in a forward and a reverse grip, with a mass in fractions of a kilo", () => {
+    for (const id of ["stick@1", "machete@1", "knife@1", "karambit@1"]) {
+      const weapon = PROPS.find((p) => p.id === id)!;
+      expect(Object.keys(weapon.holds).sort()).toEqual(["forward", "reverse"]);
+    }
+    const { ir, errors } = parse(
+      doc("  prop blade = machete 0.9kg\n  prop s = stick\n", '  step "S" 1s flow:\n    carry: hand_right blade forward\n    carry: hand_left s reverse\n    ground-lock: feet\n'),
+    );
+    expect(errors).toEqual([]);
+    expect(ir!.propInstances).toEqual([
+      { name: "blade", prop: "machete@1", massKg: 0.9 },
+      { name: "s", prop: "stick@1", massKg: 0.35 },
+    ]);
+    expect(errorsOf(doc("  prop bolo = machete\n", '  step "S" 1s flow:\n    ground-lock: feet\n'))).toMatch(/is taken/); // an alias is not a name
   });
 
   it("refuses an unknown prop, a mass out of range and a taken name", () => {

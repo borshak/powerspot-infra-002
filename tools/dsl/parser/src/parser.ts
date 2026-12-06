@@ -68,6 +68,18 @@ export interface AstPropInstance {
   line: number;
 }
 
+/** Fizol 0.4: where a held weapon is — `aim: blade at up-right 0.7 tip up-back edge forward`. */
+export interface AstAim {
+  prop: string;
+  /** The grip: from the shoulder of the holding arm, this way, this share of the arm's reach. */
+  at?: { toward: string[]; reach: number };
+  /** The way the weapon points from the hand. */
+  tip?: string[];
+  /** The way its edge (striking face) looks. */
+  edge?: string[];
+  line: number;
+}
+
 /** Fizol: a one-word step directive with its line (`release: kb`, `lockout: arm_right`). */
 export interface AstName {
   name: string;
@@ -100,6 +112,8 @@ export interface AstStep {
   releases: AstName[];
   /** Fizol: limbs held straight up in the world this step. */
   lockouts: AstName[];
+  /** Fizol 0.4: held weapons placed and pointed this step. */
+  aims: AstAim[];
   line: number;
 }
 
@@ -117,6 +131,8 @@ export interface AstDoc {
   propInstances: AstPropInstance[];
   /** Fizol: props already held in the start pose (`carry:` in the `pose start` block). */
   startCarries: AstCarry[];
+  /** Fizol 0.4: weapons placed and pointed in the start pose (`aim:` in the `pose start` block). */
+  startAims: AstAim[];
   /** Fizol: the language version the document declares (`version 0.2`); absent = the parser's own. */
   version?: string;
   /** Fizol: the start pose's floor contacts (`ground-lock:` in the `pose start` block); absent = the pose's own. */
@@ -191,6 +207,7 @@ export function parseToAst(source: string): ParseAstResult {
     props: [],
     propInstances: [],
     startCarries: [],
+    startAims: [],
     repeat: 1,
     steps: [],
   };
@@ -421,6 +438,7 @@ export function parseToAst(source: string): ParseAstResult {
           carries: [],
           releases: [],
           lockouts: [],
+          aims: [],
           line: ln.line,
         };
         doc.steps.push(current);
@@ -517,6 +535,12 @@ function parseStartPoseOverride(ln: Line, doc: AstDoc): ParseError | null {
     doc.startCarries.push(parsed.carry!);
     return null;
   }
+  if (word(ln.tokens[0]) === "aim") {
+    const parsed = parseAim(ln);
+    if (parsed.error) return parsed.error;
+    doc.startAims.push(parsed.aim!);
+    return null;
+  }
   const parsed = parseJointTarget(ln);
   if (parsed.error) return parsed.error;
   doc.startPoseOverrides.push(parsed.target!);
@@ -544,6 +568,58 @@ function parseCarry(ln: Line): { carry: AstCarry | null; error: ParseError | nul
     return { carry: null, error: { line: ln.line, message: "expected `carry: <hands> <prop> <hold>`, e.g. `carry: hand_right kb rack`" } };
   }
   return { carry: { effector, prop, hold, line: ln.line }, error: null };
+}
+
+/** Fizol 0.4: the words a way is written in, in the figure's stance (its facing, not its trunk's turn). */
+export const AIM_WORDS = ["up", "down", "forward", "back", "left", "right"] as const;
+const OPPOSITE: Record<string, string> = { up: "down", down: "up", forward: "back", back: "forward", left: "right", right: "left" };
+
+/** `up-right` → ["up", "right"]; null with a reason when it is not a way. */
+function parseWay(value: string | null): { way: string[] | null; error: string | null } {
+  if (!value) return { way: null, error: "expected a way, e.g. `up-right`" };
+  const parts = value.split("-");
+  for (const part of parts) {
+    if (!(AIM_WORDS as readonly string[]).includes(part)) {
+      return { way: null, error: `"${value}" is not a way: join ${AIM_WORDS.join(", ")} with "-", e.g. \`down-left\`` };
+    }
+  }
+  if (new Set(parts).size !== parts.length || parts.some((p) => parts.includes(OPPOSITE[p] ?? ""))) {
+    return { way: null, error: `"${value}" names a way twice or two opposite ways` };
+  }
+  return { way: parts, error: null };
+}
+
+const AIM_USAGE = "expected `aim: <prop> [at <way> <reach 0–1>] [tip <way>] [edge <way>]`, e.g. `aim: blade at up-right 0.7 tip up-back`";
+
+function parseAim(ln: Line): { aim: AstAim | null; error: ParseError | null } {
+  const t = ln.tokens;
+  const prop = word(t[2]);
+  if (t[1]?.type !== "colon" || !prop) return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+  const aim: AstAim = { prop, line: ln.line };
+  let i = 3;
+  while (i < t.length) {
+    const clause = word(t[i]);
+    if (clause === "at") {
+      const { way, error } = parseWay(word(t[i + 1]));
+      if (error) return { aim: null, error: { line: ln.line, message: error } };
+      const num = t[i + 2];
+      const reach = num?.type === "num" ? parseFloat(num.value) : NaN;
+      if (!(reach > 0 && reach <= 1)) {
+        return { aim: null, error: { line: ln.line, message: "`at <way> <reach>`: the reach is a share of the arm's length, above 0 and at most 1" } };
+      }
+      aim.at = { toward: way!, reach };
+      i += 3;
+    } else if (clause === "tip" || clause === "edge") {
+      const { way, error } = parseWay(word(t[i + 1]));
+      if (error) return { aim: null, error: { line: ln.line, message: error } };
+      aim[clause] = way!;
+      i += 2;
+    } else {
+      return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+    }
+  }
+  if (!aim.at && !aim.tip && !aim.edge) return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+  return { aim, error: null };
 }
 
 function parseDuration(value: string): number {
@@ -643,6 +719,15 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
     const parsed = parseCarry(ln);
     if (parsed.error) return parsed.error;
     current.carries.push(parsed.carry!);
+    return null;
+  }
+
+  if (head === "aim") {
+    // Fizol 0.4: a held weapon placed and pointed; the solver turns the arm that holds it.
+    if (!current) return { line: ln.line, message: "`aim` outside of a step" };
+    const parsed = parseAim(ln);
+    if (parsed.error) return parsed.error;
+    current.aims.push(parsed.aim!);
     return null;
   }
 

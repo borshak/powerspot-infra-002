@@ -20,7 +20,7 @@ export const POSECODE_VERSION = "0.4";
  * Posecode 0.4 (ADR-0009 D2). The IR contract is `tools/dsl/schema/ir.schema.json`; its version pattern
  * follows the minor part of this constant.
  */
-export const FIZOL_VERSION = "0.3.3";
+export const FIZOL_VERSION = "0.4.0";
 
 export type Axis = "x" | "y" | "z";
 
@@ -133,6 +133,16 @@ export interface Phase {
   releases?: string[];
   /** Fizol: per-side limbs held straight up in the world (`arm_right`). */
   lockouts?: string[];
+  /** Fizol 0.4: held weapons placed and pointed at the end of this phase; kept until aimed again. */
+  aims?: Aim[];
+}
+
+/** Fizol 0.4: a held weapon's grip place and pointing, as ways in the figure's stance. */
+export interface Aim {
+  prop: string;
+  at?: { toward: string[]; reach: number };
+  tip?: string[];
+  edge?: string[];
 }
 
 /** Fizol: `off` skips the check, `check` fails on a falling pose, `auto` lets the solver correct it, `dynamic` adds the ZMP check. */
@@ -162,6 +172,8 @@ export interface FizolIR {
   propInstances?: PropInstance[];
   /** Fizol: props already held in the start pose. Declared props not listed here start on the floor. */
   startCarries?: Carry[];
+  /** Fizol 0.4: weapons placed and pointed in the start pose. */
+  startAims?: Aim[];
   /**
    * Optional mocap clip name declared with `clip "<name>"`. A renderer MAY
    * play a retargeted animation clip of this name (resolved by the host to an

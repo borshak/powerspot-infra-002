@@ -1,0 +1,33 @@
+id: 01a24bc5-f341-75d8-9a3c-3b8410dfccb4
+slug: weapons-basics
+status: active
+kind: full
+title:
+  uk-UA: 'Зброя: п''ять кутів атаки'
+  ru-RU: 'Оружие: пять углов атаки'
+  en-US: 'Weapons: five angles of attack'
+  es-ES: 'Armas: cinco ángulos de ataque'
+summary:
+  uk-UA: Розминка й п'ять кутів палицею, мачете, ножем у прямому й зворотному хваті та керамбітом.
+  ru-RU: Разминка и пять углов палкой, мачете, ножом в прямом и обратном хвате и керамбитом.
+  en-US: A warm-up and the five angles with a stick, a machete, a knife in both grips and a karambit.
+  es-ES: Calentamiento y los cinco ángulos con bastón, machete, cuchillo en ambos agarres y karambit.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: hip-circles
+- phase: main
+  exercise: weapons-stick-five-angles
+- phase: main
+  exercise: weapons-machete-five-angles
+- phase: main
+  exercise: weapons-knife-five-angles
+- phase: main
+  exercise: weapons-knife-reverse-grip
+- phase: main
+  exercise: weapons-karambit
+- phase: cooldown
+  exercise: forward-fold

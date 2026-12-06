@@ -18,6 +18,11 @@ from .contract import FRAMES_VERSION
 from .diagnostics import Diagnostics
 from scipy.spatial.transform import Rotation, Slerp
 
+from .aim import aim_arm, swing
+
+AIM_PATH_TOL = 25.0  # degrees: a weapon further off its way between two keys is reported (`aim.path`)
+AIM_LEAP_TOL = 15.0  # degrees: a weapon turning this much further than its arc in one frame leaps
+TRACKED = 0.5  # an arm whose aim costs no more than this in every frame carries the weapon along its way
 from .kinematics import Fk, Pose, forward, rot
 from . import plant
 from .props import Carry, Instance, Placed, held, loads, on_floor, outline
@@ -349,6 +354,85 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         reason = f"the body ends {drift * 100:.0f} cm from where it started" if drift else "the last pose differs from the start"
         diag.info("loop", "loop.return", f"{reason}: the loop eases back to it in {RETURN_SECONDS:.1f} s")
         run(last, first, RETURN_SECONDS, "flow", True)
+
+    # Weapons between keys (`aim:`): the weapon travels — the grip on an arc round the shoulder, the
+    # blade turning — and the holding arm follows it frame by frame. Blending the arm's angles instead
+    # would let the blade flip between the arm's solutions in mid-cut.
+    segments = [(solved[k], solved[k + 1], key_frames[k]["frame"], key_frames[k + 1]["frame"], solved[k + 1].key.easing) for k in range(len(solved) - 1)]
+    if len(raw) - 1 > key_frames[-1]["frame"]:  # the loop's way back to the start
+        segments.append((solved[-1], solved[0], key_frames[-1]["frame"], len(raw), "flow"))
+    for a, b, fa, fb, easing in segments:
+        for name in dict.fromkeys(list(a.key.aims) + list(b.key.aims)):
+            carry = a.key.carries.get(name)
+            instance = instances.get(name)
+            if carry is None or carry != b.key.carries.get(name) or len(carry.hands) != 1 or instance is None or instance.spec.shape != "shaft":
+                continue
+            start_fk, end_fk = raw[fa][0], raw[fb % len(raw)][0]
+            inner = list(range(fa + 1, min(fb, len(raw))))
+            if not inner:
+                continue
+            closes = fb >= len(raw)  # the loop's way back: its end is the first frame, it stays as it is
+            targets = {i: swing(rig, start_fk, end_fk, instance, carry, ease(easing, (i - fa) / (fb - fa))) for i in inner + ([] if closes else [fb])}
+
+            def chain(order: list[int], first) -> dict:
+                out, previous = {}, first
+                for i in order:
+                    fk = raw[i][0]
+                    R, t = fk.root
+                    out[i] = aim_arm(rig, fk.pose, R, t, instance, carry, targets[i], previous, search=False)
+                    previous = out[i].pose
+                return out
+
+            side = carry.hands[0].rsplit("_", 1)[1]
+            ahead = chain(inner + ([] if closes else [fb]), start_fk.pose)
+            if not closes and max(f.cost for f in ahead.values()) <= TRACKED:
+                # the arm carries the weapon all the way from the last key: the next key takes that arm
+                # (the weapon is where the key has it, the arm does not leap to another solution)
+                chosen = {i: ahead[i].pose for i in inner + [fb]}
+            else:
+                # followed from each end, the two chains meet: change over where the weapon goes on most
+                # smoothly (an arm may have to pass from one of its solutions to another)
+                back = chain(inner[::-1], end_fk.pose)
+
+                def up_of(arm, i):
+                    R, t = raw[i][0].root
+                    return held(forward(rig, arm, R, t, fingers=False), instance, carry).up
+
+                ups_a = {i: up_of(ahead[i].pose, i) for i in inner}
+                ups_b = {i: up_of(back[i].pose, i) for i in inner}
+                first_up, last_up = held(start_fk, instance, carry).up, held(end_fk, instance, carry).up
+                best = None
+                for k in range(len(inner) + 1):
+                    ups = [first_up] + [ups_a[i] for i in inner[:k]] + [ups_b[i] for i in inner[k:]] + [last_up]
+                    turn = max(float(np.degrees(np.arccos(np.clip(np.dot(x, y), -1.0, 1.0)))) for x, y in zip(ups, ups[1:]))
+                    miss = sum(ahead[i].cost for i in inner[:k]) + sum(back[i].cost for i in inner[k:])
+                    if best is None or turn + 10.0 * miss < best[0]:
+                        best = (turn + 10.0 * miss, k)
+                k = best[1]
+                chosen = {i: (ahead if n_ < k else back)[i].pose for n_, i in enumerate(inner)}
+            worst = 0.0
+            for i, arm in chosen.items():
+                fk, support, label, holds = raw[i]
+                R, t = fk.root
+                moved = forward(rig, arm, R, t)
+                moved.flat = fk.flat
+                raw[i] = (moved, support, label, holds)
+                if i in inner:
+                    up = held(moved, instance, carry).up
+                    worst = max(worst, float(np.degrees(np.arccos(np.clip(np.dot(up, targets[i].tip), -1.0, 1.0)))))
+            # a leap: in one frame the weapon turns much further than its arc does
+            path = [fa] + inner + [fb % len(raw)]
+            ups = [held(raw[i][0], instance, carry).up for i in path]
+            arc = [held(start_fk, instance, carry).up] + [targets[i].tip for i in inner] + [held(end_fk, instance, carry).up]
+
+            def angle(x, y):
+                return float(np.degrees(np.arccos(np.clip(np.dot(x, y), -1.0, 1.0))))
+
+            leap = max(angle(x, y) - angle(p, q) for x, y, p, q in zip(ups, ups[1:], arc, arc[1:]))
+            worst = max(worst, leap * AIM_PATH_TOL / AIM_LEAP_TOL)  # in the units of the way's tolerance
+            if worst > AIM_PATH_TOL:
+                where = b.key.name if fb < len(raw) else "loop"
+                diag.warning(where, "aim.path", f"`{name}` leaves its way or leaps on the way here: the hand cannot carry the weapon smoothly along that turn; add a key in between", off_deg=worst)
 
     # Second pass: props in the hands are placed from the hand; props on the floor stand where they
     # were put down, or where they will first be taken.

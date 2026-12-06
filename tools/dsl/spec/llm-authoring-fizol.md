@@ -93,6 +93,24 @@ in the authoring loop. Where it disagrees with the base guide, this addendum win
 - Examples: `content/motions/kickboxing-front-kick.fizol`, `kickboxing-roundhouse-kick.fizol`;
   a clinch knee from a square stance: `muay-thai-knee-strike.fizol`.
 
+## 4c. Weapons (0.4)
+
+- **Declare and hold**: `prop baton = stick` (`machete`, `knife`, `karambit`; the name must not be a
+  registry alias, so not `bolo`), `carry: hand_right baton forward` (or `reverse`: the blade out of the
+  little-finger side) in the `pose start` block.
+- **Aim, do not write arm angles**: `aim: baton at up-right 0.5 tip back-up edge up` — the grip from the
+  holding shoulder (a way and a share of the arm's length), where the weapon points, where its edge
+  looks. Ways are in the figure's stance (its facing, not the trunk's turn), so write the trunk's turn
+  (`pelvis: twist-…`, `spine: twist-…`) separately: the arm takes up the difference.
+- **A strike is three keys**: the chamber (`flow`, ~0.5 s), the cut (`snap`, ~0.25 s, the weapon in
+  front at ~0.85 reach), the follow-through (`settle`); the follow-through flows into the next chamber.
+  The same aims serve a stick and a machete; a knife takes a shorter reach (×0.85).
+- **What a fist can hold**: the blade comes out of the fist across the forearm, so it cannot point
+  straight along a straight arm — thrust from in front of the shoulder (`at forward-right 0.85 tip
+  forward`). In reverse grip the same hand path points the blade the other way. `aim.tip`/`aim.reach`
+  say a key cannot be held; `aim.path` says the way between two keys cannot be carried smoothly — add
+  a key in between. Reference: `content/motions/weapons-*.fizol`.
+
 ## 5. The loop
 
 1. Write the document.

@@ -1,6 +1,7 @@
 {
   "id": "kettlebell@1",
   "aliases": ["kettlebell"],
+  "role": "apparatus",
   "description": "A competition kettlebell: one size for every weight, so the geometry does not depend on the mass. The document names an instance and gives the mass: `prop kb = kettlebell 16kg`.",
   "sources": [
     "Competition kettlebell dimensions (kettlebell sport rules): bell diameter 210 mm, overall height 280 mm, handle diameter 35 mm"

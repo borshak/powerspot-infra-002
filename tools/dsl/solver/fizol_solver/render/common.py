@@ -26,6 +26,9 @@ PAD = 14
 FOCUS_FILL = 0.84  # share of the frame a close-up region may take
 
 EMERALD = (16, 185, 129)  # primary-500: one accent colour that reads on dark and light themes
+ORANGE = (249, 115, 22)  # orange-500: weapons, told apart from the figure at a glance
+# a prop's colour by its registry `role` (frames `props[].role`); the figure's colour for the rest
+ROLE_COLOURS = {"weapon": ORANGE}
 FAR_ALPHA = 120
 GROUND_COLOUR = (148, 163, 184, 110)  # slate-400, translucent
 PALM_FOCUS = {"hands", "upper-body"}
@@ -101,6 +104,11 @@ class Stroke:
     fill: bool = False  # a closed, filled shape (the palm)
     closed: bool = False  # a closed outline (a prop's sphere)
     ring: tuple[float, float, float] | None = None  # the sphere as (cx, cy, r), for renderers that draw circles
+    colour: tuple[int, int, int] | None = None  # None: the figure's colour
+
+    @property
+    def rgb(self) -> tuple[int, int, int]:
+        return self.colour or EMERALD
 
 
 def strokes(frame: dict, cam: Camera) -> tuple[list[Stroke], tuple[float, float], float]:
@@ -137,13 +145,14 @@ def strokes(frame: dict, cam: Camera) -> tuple[list[Stroke], tuple[float, float]
     for prop in frame.get("props", []):
         held = prop["held"]
         far = held is not None and "_" in held and is_far(held.rsplit("_", 1)[1])  # in both hands (`hands`): near
+        colour = ROLE_COLOURS.get(prop.get("role", "apparatus"))
         for sphere in prop["spheres"]:
             cx, cy = pr(sphere["centre"])
             r = sphere["radius"]
             ring = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in (2 * math.pi * k / SPHERE_POINTS for k in range(SPHERE_POINTS))]
-            out.append(Stroke(ring, 3, far, closed=True, ring=(cx, cy, r)))
+            out.append(Stroke(ring, 3, far, closed=True, ring=(cx, cy, r), colour=colour))
         for line in prop["lines"]:
-            out.append(Stroke([pr(q) for q in line], 3, far))
+            out.append(Stroke([pr(q) for q in line], 3, far, colour=colour))
     centre = pr(frame["head"]["centre"])
     return out, centre, frame["head"]["radius"]
 

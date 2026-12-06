@@ -30,6 +30,7 @@ from scipy.optimize import least_squares
 from . import plant
 from .diagnostics import Diagnostics
 from .keys import Key
+from .aim import PLACE_TOL as AIM_PLACE_TOL, TIP_TOL as AIM_TIP_TOL, aim_arm
 from .kinematics import Fk, Pose, forward, rot
 from .props import Instance, Placed, grip_point, held, loads
 from .rig import AXES, Rig
@@ -308,6 +309,22 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
             p = _lockout(rig, p, placed, limb, carried)
         return p
 
+    def aimed(p: Pose, report: bool = False) -> Pose:
+        """Weapons placed and pointed (`aim:`): the holding arm turns, the body's place is the key's."""
+        for name, aim in key.aims.items():
+            if name not in instances or name not in key.carries or instances[name].spec.shape != "shaft":
+                continue
+            pl = placed(p)
+            before = previous.pose if previous is not None else None
+            result = aim_arm(rig, p, pl.R, pl.t, instances[name], key.carries[name], aim, before)
+            p = result.pose
+            if report and result.place_miss > AIM_PLACE_TOL:
+                diag.warning(where, "aim.reach", f"`{name}`: the grip stays {result.place_miss * 100:.1f} cm from where it is aimed: the arm cannot get there (a shorter reach, or another way)", miss_m=result.place_miss)
+            if report and result.tip_off > AIM_TIP_TOL:
+                diag.warning(where, "aim.tip", f"`{name}` points {result.tip_off:.0f}° off its way: the wrist and the forearm cannot turn it further (another `at`, or turn the trunk)", off_deg=result.tip_off)
+        return p
+
+    pose = aimed(pose)
     pose = _settle(rig, key, pose, placed, diag, previous)
     if key.weight:
         pose = _weight_over(rig, key, pose, placed, diag, previous)
@@ -367,6 +384,8 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
             pose = lock(adjusted)
             diag.info(where, "balance.auto", "balance: auto adjusted " + (", ".join(changes) or "nothing"), margin_before_m=before)
 
+    if key.aims:
+        pose = aimed(pose, report=True)  # the trunk may have moved under balance: aim again
     placement = placed(pose)
     support = list(key.surfaces)
     for name in key.prop_reaches:

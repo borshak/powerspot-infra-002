@@ -57,3 +57,13 @@ motions:
   yoga-triangle:
     camera: front
     fps: 5
+  weapons-stick-five-angles:
+    camera: front
+  weapons-machete-five-angles:
+    camera: front
+  weapons-knife-five-angles:
+    camera: front
+  weapons-knife-reverse-grip:
+    camera: front
+  weapons-karambit:
+    camera: front

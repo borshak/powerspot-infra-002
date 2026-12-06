@@ -64,6 +64,8 @@ class Fk:
     R: dict[str, np.ndarray]
     p: dict[str, np.ndarray]
     flat: frozenset[str] = field(default_factory=frozenset)  # surfaces with `spread` that bear on the floor
+    pose: Pose | None = None  # the joint angles this was computed from
+    root: tuple[np.ndarray, np.ndarray] | None = None  # the body's place (R, t) it was computed at
 
     def point(self, bone: str, rest: np.ndarray) -> np.ndarray:
         """World position of a point given in the rest pose and carried by `bone`."""
@@ -199,4 +201,4 @@ def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.n
         Rp = R[parent]
         R[bone] = Rp @ local
         p[bone] = p[parent] + Rp @ offset
-    return Fk(rig, R, p)
+    return Fk(rig, R, p, pose=pose, root=(root_R, root_t))

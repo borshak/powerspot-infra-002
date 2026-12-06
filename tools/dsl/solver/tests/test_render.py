@@ -9,7 +9,9 @@ from fizol_solver.cli import main
 from conftest import MOTIONS
 
 SVG_BUDGET = 15 * 1024  # bytes: any illustration may take this much
-SVG_PER_SECOND = 1.7 * 1024  # bytes per second of animation: a long motion (a get-up) may take more
+# bytes per second of animation: a long motion (a get-up) may take more; a weapon drill moves the whole
+# figure and the weapon in every frame (about 3 KiB/s)
+SVG_PER_SECOND = 3.8 * 1024
 
 
 def test_our_motions_build_without_errors_into_a_gallery(tmp_path):

@@ -52,7 +52,7 @@ def render_sheet(keys: list[dict], cam: Camera, path: Path, title: str = "") -> 
                 d.line(pts, fill=SUPPORT_COLOUR, width=6)
         ss, centre, radius = strokes(key, cam)
         for s in ss:
-            colour = FAR_COLOUR if s.far else EMERALD + (255,)
+            colour = (FAR_COLOUR if s.colour is None else s.colour + (FAR_COLOUR[3],)) if s.far else s.rgb + (255,)
             pts = [px(p) for p in s.points]
             if s.closed:
                 pts = pts + pts[:1]

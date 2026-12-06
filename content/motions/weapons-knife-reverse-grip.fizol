@@ -1,0 +1,115 @@
+fizol exercise "Knife in reverse grip"
+  version 0.4
+  rig humanoid
+  prop blade = knife
+
+  # The five angles of attack of the Filipino blade and stick arts: 1 and 2 the high diagonals down
+  # (forehand from the right, backhand from the left), 3 and 4 the horizontals at the waist, 5 the thrust.
+  # Each strike flows on into the chamber of the next (no stop): the weapon is aimed (`aim:`), the arm
+  # Reverse grip: the same hand path, the blade out of the little-finger side, so it points the
+  # other way; the fifth angle is a stab down from high.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulder_left: flex 45
+    shoulder_left: adduct 20
+    elbow_left: flex 110
+    carry: hand_right blade reverse
+    aim: blade at forward-right-down 0.4 tip down-forward
+    ground-lock: feet
+
+  step "1: chamber high right" 0.5s flow:
+    aim: blade at up-right 0.4 tip forward-down edge up
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "1: cut" 0.25s snap:
+    aim: blade at forward 0.68 tip back-down-right edge down
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "1: through to the low left" 0.25s settle:
+    aim: blade at forward-down-left 0.64 tip up-right
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "2: chamber high left" 0.5s flow:
+    aim: blade at up-left 0.32 tip forward-down edge up
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "2: cut" 0.25s snap:
+    aim: blade at forward 0.68 tip back-down-left edge down
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "2: through to the low right" 0.25s settle:
+    aim: blade at forward-down-right 0.64 tip up-left
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: chamber right" 0.5s flow:
+    aim: blade at right 0.4 tip forward edge forward
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: cut" 0.25s snap:
+    aim: blade at forward-right-down 0.68 tip back-right edge left
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "3: through to the left" 0.25s settle:
+    aim: blade at left-forward-down 0.6 tip up-right
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "4: chamber left" 0.4s flow:
+    aim: blade at left 0.36 tip right edge forward
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "4: cut" 0.25s snap:
+    aim: blade at forward-down 0.68 tip back-left edge right
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "4: through to the right" 0.25s settle:
+    aim: blade at right-forward-down 0.6 tip left
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "5: chamber high" 0.5s flow:
+    aim: blade at up-right 0.36 tip forward-down edge forward
+    pelvis: twist-right 15
+    spine: twist-right 10
+    ground-lock: feet
+
+  step "5: stab down" 0.3s snap:
+    aim: blade at forward-down 0.64 tip down-forward edge forward
+    pelvis: twist-left 20
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "Back to guard" 0.6s settle:
+    aim: blade at forward-right-down 0.36 tip down-forward edge forward
+    pelvis: twist-left 0
+    spine: twist-left 0
+    ground-lock: feet
+
+  repeat 2

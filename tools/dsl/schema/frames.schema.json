@@ -8,9 +8,9 @@
   "additionalProperties": false,
   "properties": {
     "version": {
-      "description": "Version of this contract (FRAMES_VERSION in the solver). 0.2 adds props.",
+      "description": "Version of this contract (FRAMES_VERSION in the solver). 0.2 adds props; 0.3 adds a prop's `role` (weapons drawn in their own colour).",
       "type": "string",
-      "pattern": "^0\\.2\\.\\d+$"
+      "pattern": "^0\\.[23]\\.\\d+$"
     },
     "rig": { "description": "Rig registry id, e.g. `humanoid@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
     "height": { "description": "Figure height, metres.", "type": "number", "exclusiveMinimum": 0 },
@@ -118,6 +118,7 @@
         "name": { "description": "The instance named in the document (`kb`).", "type": "string" },
         "prop": { "description": "Registry id, e.g. `kettlebell@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
         "held": { "description": "The hand holding it (`hand_right`), `hands` when both hold it, or null on the floor.", "type": ["string", "null"] },
+        "role": { "description": "What the prop is for, from the prop registry (`apparatus`, `weapon`): renderers colour by it. Absent: `apparatus`.", "type": "string", "pattern": "^[a-z][a-z-]*$" },
         "spheres": {
           "type": "array",
           "items": {

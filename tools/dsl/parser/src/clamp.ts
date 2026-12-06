@@ -14,6 +14,7 @@
 
 import type {
   Axis,
+  Aim,
   Carry,
   PropInstance,
   EulerDeg,
@@ -28,7 +29,7 @@ import type {
   Warning,
 } from "./types.js";
 import { FIZOL_VERSION } from "./types.js";
-import type { AstCarry, AstDoc, AstJointTarget, AstStep } from "./parser.js";
+import type { AstAim, AstCarry, AstDoc, AstJointTarget, AstStep } from "./parser.js";
 import {
   BONES,
   actionAxis,
@@ -81,6 +82,7 @@ export function resolve(ast: AstDoc): ResolveResult {
     carries: [],
     releases: [],
     lockouts: [],
+    aims: [],
     line: 1,
   };
   const basePhase = resolveStep(baseStep, declaredAnchors, instances, warnings, errors);
@@ -98,6 +100,7 @@ export function resolve(ast: AstDoc): ResolveResult {
     carries: [],
     releases: [],
     lockouts: [],
+    aims: [],
     line: ast.startPoseOverrides[0]?.line ?? 1,
   };
   const startOverridePhase = resolveStep(
@@ -115,6 +118,7 @@ export function resolve(ast: AstDoc): ResolveResult {
   );
   applyPhaseToState(semanticState, startOverridePhase);
   const startCarries = resolveCarries(ast.startCarries, instances, errors);
+  const startAims = resolveAims(ast.startAims, instances, errors);
   const held = new Set(startCarries.map((carry) => carry.prop));
   const phases: Phase[] = [];
 
@@ -149,6 +153,7 @@ export function resolve(ast: AstDoc): ResolveResult {
     props: ast.props,
     ...(propInstances.length > 0 ? { propInstances } : {}),
     ...(startCarries.length > 0 ? { startCarries } : {}),
+    ...(startAims.length > 0 ? { startAims } : {}),
     ...(ast.clip ? { clip: ast.clip } : {}),
     repeat: ast.repeat,
     phases,
@@ -405,7 +410,7 @@ function fizolProps(
   step: AstStep,
   instances: Instances,
   errors: ParseError[],
-): Pick<Phase, "carries" | "releases" | "lockouts"> {
+): Pick<Phase, "carries" | "releases" | "lockouts" | "aims"> {
   const carries = resolveCarries(step.carries, instances, errors);
   const releases: string[] = [];
   for (const release of step.releases) {
@@ -429,11 +434,30 @@ function fizolProps(
     }
     for (const limb of limbs) if (!lockouts.includes(limb)) lockouts.push(limb);
   }
+  const aims = resolveAims(step.aims, instances, errors);
   return {
     ...(carries.length > 0 ? { carries } : {}),
     ...(releases.length > 0 ? { releases } : {}),
     ...(lockouts.length > 0 ? { lockouts } : {}),
+    ...(aims.length > 0 ? { aims } : {}),
   };
+}
+
+/** Fizol 0.4: `aim:` names a declared prop, once per step; whether a hand holds it is the solver's (state). */
+function resolveAims(written: AstAim[], instances: Instances, errors: ParseError[]): Aim[] {
+  const aims: Aim[] = [];
+  for (const a of written) {
+    if (!instances.has(a.prop)) {
+      errors.push({ line: a.line, message: undeclaredProp(a.prop, instances) });
+      continue;
+    }
+    if (aims.some((other) => other.prop === a.prop)) {
+      errors.push({ line: a.line, message: `\`${a.prop}\` is aimed twice in one step: put the clauses on one line` });
+      continue;
+    }
+    aims.push({ prop: a.prop, ...(a.at ? { at: { toward: [...a.at.toward], reach: a.at.reach } } : {}), ...(a.tip ? { tip: [...a.tip] } : {}), ...(a.edge ? { edge: [...a.edge] } : {}) });
+  }
+  return aims;
 }
 
 /** `prop <name> = <type> [<mass>kg]` → instances; the registry gives the type, the default mass and its range. */

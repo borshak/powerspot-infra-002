@@ -150,6 +150,26 @@
           "description": "`weight:` could not bring the centre of mass over the named contacts within the legs' range (`data.miss_m`)."
         },
         {
+          "const": "aim.free",
+          "description": "`aim:` names a prop no hand holds at that step: add `carry:`."
+        },
+        {
+          "const": "aim.hands",
+          "description": "`aim:` names a prop held in both hands: the solver aims a weapon in one hand."
+        },
+        {
+          "const": "aim.reach",
+          "description": "`aim: … at`: the grip stays off its place, the arm cannot get there (`data.miss_m`)."
+        },
+        {
+          "const": "aim.path",
+          "description": "Between two keys the weapon leaves its way or leaps (the hand cannot carry it smoothly along that turn): add a key in between (`data.off_deg`)."
+        },
+        {
+          "const": "aim.tip",
+          "description": "`aim: … tip`: the weapon points off its way, the forearm and the wrist cannot turn it further (`data.off_deg`)."
+        },
+        {
           "const": "balance.zmp",
           "description": "`balance: dynamic`: the zero moment point over the step (error when it leaves the support, info with the worst margin otherwise)."
         },

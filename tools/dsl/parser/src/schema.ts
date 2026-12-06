@@ -76,6 +76,16 @@ const carrySchema = z.object({
 
 const nameSchema = z.object({ name: z.string().min(1), line: z.number() });
 
+const waySchema = z.array(z.string().min(1)).min(1);
+
+const aimSchema = z.object({
+  prop: z.string().min(1),
+  at: z.object({ toward: waySchema, reach: z.number().positive().max(1) }).optional(),
+  tip: waySchema.optional(),
+  edge: waySchema.optional(),
+  line: z.number(),
+});
+
 const stepSchema = z.object({
   name: z.string(),
   durationSec: z.number().positive(),
@@ -94,6 +104,7 @@ const stepSchema = z.object({
   carries: z.array(carrySchema),
   releases: z.array(nameSchema),
   lockouts: z.array(nameSchema),
+  aims: z.array(aimSchema),
   line: z.number(),
 });
 
@@ -109,6 +120,7 @@ const docSchema = z.object({
     z.object({ name: z.string().min(1), type: z.string().min(1), massKg: z.number().nullable(), line: z.number() }),
   ),
   startCarries: z.array(carrySchema),
+  startAims: z.array(aimSchema),
   startGroundLock: z.array(z.string().min(1)).min(1).optional(),
   version: z.string().regex(/^\d+\.\d+$/).optional(),
   repeat: z.number().int().positive(),

@@ -1,0 +1,116 @@
+id: 01a24bc5-f093-725d-b9f9-68ef3bc3c790
+slug: weapons-knife-reverse-grip
+status: active
+discipline: weapons
+difficulty: 3
+equipment:
+- training-knife
+title:
+  uk-UA: Ніж у зворотному хваті
+  ru-RU: Нож в обратном хвате
+  en-US: Knife in reverse grip
+  es-ES: Cuchillo en agarre invertido
+summary:
+  uk-UA: 'Клинок виходить з боку мізинця: ті самі траєкторії руки, укол згори вниз.'
+  ru-RU: 'Клинок выходит со стороны мизинца: те же траектории руки, укол сверху вниз.'
+  en-US: 'The blade comes out of the little-finger side: the same hand paths, a stab from above.'
+  es-ES: 'La hoja sale por el lado del meñique: las mismas trayectorias de la mano y una puñalada desde arriba.'
+description:
+  uk-UA: |-
+    1. Станьте в стійку: ліва нога попереду, коліна м'які. Ніж у правій руці перед грудьми, ліва рука біля грудей.
+
+    2. Кут 1: замах над правим плечем — удар навскіс згори донизу вліво.
+
+    3. Кут 2: замах над лівим плечем — удар навскіс згори донизу вправо.
+
+    4. Кут 3: замах праворуч — горизонтальний удар на рівні пояса справа наліво.
+
+    5. Кут 4: з лівого боку — горизонтальний удар назад зліва направо.
+
+    6. Кут 5: замах угору — укол згори вниз уперед.
+
+    7. Поверніться в стійку й почніть знову.
+
+    Не зупиняйтеся між ударами: кожен удар переходить у замах наступного. Таз і плечі повертаються разом з ударом.
+
+    Зворотний хват: клинок виходить з боку мізинця, лезо дивиться від вас. Рука йде тим самим шляхом, що й у прямому хваті.
+
+    > Лише тренувальна зброя: ротангова палиця, дерев'яний чи пластиковий клинок. Навколо — вільне місце на довжину руки зі зброєю. Робота в парі — тільки з тренером.
+  ru-RU: |-
+    1. Встаньте в стойку: левая нога впереди, колени мягкие. Нож в правой руке перед грудью, левая рука у груди.
+
+    2. Угол 1: замах над правым плечом — удар наискось сверху вниз влево.
+
+    3. Угол 2: замах над левым плечом — удар наискось сверху вниз вправо.
+
+    4. Угол 3: замах справа — горизонтальный удар на уровне пояса справа налево.
+
+    5. Угол 4: с левой стороны — горизонтальный удар обратно слева направо.
+
+    6. Угол 5: замах вверх — укол сверху вниз вперёд.
+
+    7. Вернитесь в стойку и начните снова.
+
+    Не останавливайтесь между ударами: каждый удар переходит в замах следующего. Таз и плечи поворачиваются вместе с ударом.
+
+    Обратный хват: клинок выходит со стороны мизинца, лезвие смотрит от вас. Рука идёт тем же путём, что и в прямом хвате.
+
+    > Только тренировочное оружие: ротанговая палка, деревянный или пластиковый клинок. Вокруг — свободное место на длину руки с оружием. Работа в паре — только с тренером.
+  en-US: |-
+    1. Take the stance: left foot forward, knees soft. The knife in the right hand in front of the chest, the left hand at the chest.
+
+    2. Angle 1: chamber over the right shoulder, strike diagonally down to the left.
+
+    3. Angle 2: chamber over the left shoulder, strike diagonally down to the right.
+
+    4. Angle 3: chamber on the right, a horizontal strike at waist height from right to left.
+
+    5. Angle 4: from the left side, a horizontal strike back from left to right.
+
+    6. Angle 5: chamber high, stab down and forward.
+
+    7. Return to the stance and start again.
+
+    Do not stop between strikes: each one flows into the chamber of the next. Turn the hips and shoulders with every strike.
+
+    Reverse grip: the blade comes out of the little-finger side, the edge facing away from you. The hand takes the same paths as in the forward grip.
+
+    > Training weapons only: a rattan stick, a wooden or plastic blade. Keep an arm-and-weapon's length of clear space around you. Partner drills only with a coach.
+  es-ES: |-
+    1. Ponte en guardia: pie izquierdo delante, rodillas flexionadas. El cuchillo en la mano derecha delante del pecho, la izquierda junto al pecho.
+
+    2. Ángulo 1: preparación sobre el hombro derecho, golpe en diagonal hacia abajo a la izquierda.
+
+    3. Ángulo 2: preparación sobre el hombro izquierdo, golpe en diagonal hacia abajo a la derecha.
+
+    4. Ángulo 3: preparación a la derecha, golpe horizontal a la altura de la cintura de derecha a izquierda.
+
+    5. Ángulo 4: desde la izquierda, golpe horizontal de vuelta de izquierda a derecha.
+
+    6. Ángulo 5: preparación arriba, puñalada hacia abajo y al frente.
+
+    7. Vuelve a la guardia y empieza de nuevo.
+
+    No te detengas entre golpes: cada uno fluye hacia la preparación del siguiente. Gira la cadera y los hombros con cada golpe.
+
+    Agarre invertido: la hoja sale por el lado del meñique, el filo hacia fuera. La mano sigue los mismos caminos que en el agarre directo.
+
+    > Solo armas de entrenamiento: bastón de ratán, hoja de madera o plástico. Deja libre a tu alrededor la longitud del brazo con el arma. El trabajo en pareja, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 45
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 15
+    min: 30
+    max: 180
+media:
+- file: weapons-knife-reverse-grip.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура з ножем у зворотному хваті наносить п'ять ударів
+    ru-RU: Фигура с ножом в обратном хвате наносит пять ударов
+    en-US: The figure strikes the five angles with a knife in reverse grip
+    es-ES: La figura golpea los cinco ángulos con un cuchillo en agarre invertido
+defaultPhase: main

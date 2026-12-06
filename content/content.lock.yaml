@@ -289,3 +289,63 @@ items:
     slug: yoga-triangle
     revision: 1
     hash: da91d678723d4759c16b01fac7d38c1a2bed5f2108cb225075e5e1bf4bb77b3b
+  01a24bc5-e69d-71a4-996f-46f2aa948348:
+    kind: disciplines
+    slug: weapons
+    revision: 1
+    hash: 62ab8fb559bbdfae63ade044c0c02e01d923a0e7f3318bf4ca75858489bf7282
+  01a24bc5-e7a7-729a-ad16-f2670921ab54:
+    kind: equipment
+    slug: training-stick
+    revision: 1
+    hash: 278cf7c5900116e63b57ec0969355d7e03cf539a573c28282be9ace84d255175
+  01a24bc5-e8ee-77c6-8ea2-7a6ec33bd413:
+    kind: equipment
+    slug: training-machete
+    revision: 1
+    hash: 648ae2331bbe75d4097a5c04b4b8c993fb12186aa0d0ed5829b31153080f1359
+  01a24bc5-ead1-712f-9ec6-e893dec05cfb:
+    kind: equipment
+    slug: training-knife
+    revision: 1
+    hash: fcbbdf139f7a817c012987982bf206e4bad6d4010c905543c8f856717b3e9a1d
+  01a24bc5-ec48-70ab-9619-bd9aefdac8bf:
+    kind: equipment
+    slug: training-karambit
+    revision: 1
+    hash: 2004c02fbd4fd334f16a934fc31120f92cb192f8619e328d9ccc1d5030284189
+  01a24bc5-edf0-7681-a2d6-c0d5acf7c729:
+    kind: exercises
+    slug: weapons-stick-five-angles
+    revision: 3
+    hash: 6d9804bd139b5c76e99967f29354cff83a8df58744d89ae3961bffd1a2717d66
+  01a24bc5-eecf-704d-b3da-3bd999cff9fb:
+    kind: exercises
+    slug: weapons-machete-five-angles
+    revision: 3
+    hash: 771606e225f14775526581b04c52fac21b76b71066df2454cfae864fe11aae6b
+  01a24bc5-efb7-72f5-aea1-cdd8e2df1cb4:
+    kind: exercises
+    slug: weapons-knife-five-angles
+    revision: 3
+    hash: 011563e73d5dcbaf7e5d1ef25e514fc37c36964facb9352276d3b8e66d2a8bbf
+  01a24bc5-f093-725d-b9f9-68ef3bc3c790:
+    kind: exercises
+    slug: weapons-knife-reverse-grip
+    revision: 3
+    hash: c198d79f3abc82880cf06311a717ae01b18fec277cd5ab19c63fc986565045b8
+  01a24bc5-f221-73e4-ac61-3bdeb2064657:
+    kind: exercises
+    slug: weapons-karambit
+    revision: 4
+    hash: a725d496e89280c440f6535b85ac2eff8455264c8404194de48353fbdd28b52c
+  01a24bc5-f341-75d8-9a3c-3b8410dfccb4:
+    kind: sessions
+    slug: weapons-basics
+    revision: 1
+    hash: 156620c59318cdca6b52825138b0eeb18f253bee6641be6fc55eb4946be11874
+  01a24bc5-f438-770d-b131-9a723c5728ba:
+    kind: courses
+    slug: weapons-foundations
+    revision: 1
+    hash: 6f4b0e51cd7d20d7026a4439efb38b16b7c68b07cb6e0b8dc4e1f99658375dac
