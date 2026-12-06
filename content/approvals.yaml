@@ -1130,27 +1130,27 @@ approvals:
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: en-US
-  hash: 1553e9d98a0be13ae7b8418ab56fd128e29be0632c602e56e67fce604a6e2f32
+  hash: fea9b8a02c168d67d96fb7ded44117f4131fef43e1b846bb61f2f103b42230b8
   by: borshak
-  at: '2026-12-05T23:34:10Z'
+  at: '2026-12-06T12:48:32Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: es-ES
-  hash: 126f9747e031e0f2acfcdf45f89057860048e2a02429f9ba807216fa6a17e8f3
+  hash: bf53daccee5daae4d4781378a21ced0c830e6e5f2f9de2918e365def368869aa
   by: borshak
-  at: '2026-12-05T23:34:10Z'
+  at: '2026-12-06T12:48:32Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: ru-RU
-  hash: 43d7e719e8af383663782daf65938e6d408d2b142651478d1dfde991f9b273a7
+  hash: ab4ed3944874a562811f20990efb81adc079846199a5a6c4987d03c611abf6b3
   by: borshak
-  at: '2026-12-05T23:34:10Z'
+  at: '2026-12-06T12:48:32Z'
 - id: 01a24857-ecd1-745e-8e62-95debdfc22f2
   slug: yoga-basics
   locale: uk-UA
-  hash: ac9fd1dfee3588a524bdd484d76c4cc06091250917a3f2c9c05c4f3ca6e9a598
+  hash: 5d9b49be453333b01974d332e2279d793ba079a935171b9c7b53ffaa6cd8ba4e
   by: borshak
-  at: '2026-12-05T23:34:10Z'
+  at: '2026-12-06T12:48:32Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: en-US
@@ -1319,6 +1319,54 @@ approvals:
   hash: b7650aa8fba544791e97d2aa209e5e84eef5abf83721b034083d65dbe524a70b
   by: borshak
   at: '2026-12-06T12:13:57Z'
+- id: 01a24b4a-68ab-71b3-8014-d930b7906b30
+  slug: yoga-triangle
+  locale: en-US
+  hash: f3cc94001aa2e11ed01298d20d4b446a159f2cff195a1edd57f3fad701ca8f1a
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-68ab-71b3-8014-d930b7906b30
+  slug: yoga-triangle
+  locale: es-ES
+  hash: b847bc9b05079d9aa171671831da99becd9827d1b67962372770997ba274cd64
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-68ab-71b3-8014-d930b7906b30
+  slug: yoga-triangle
+  locale: ru-RU
+  hash: ba308a41ea361b5e0b4e3ad93727011eeffaeb186ed07121c68ba526d0f2e610
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-68ab-71b3-8014-d930b7906b30
+  slug: yoga-triangle
+  locale: uk-UA
+  hash: 14bb5164dd382f11a4a078cd4cc6a0ba9b688820d69d512bbb633fa05c6cc149
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
+  slug: yoga-warrior-1
+  locale: en-US
+  hash: f478c79ae6edbf527b9f1d1a17f6cce07313d806967427bd6011bb2fd0c91c61
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
+  slug: yoga-warrior-1
+  locale: es-ES
+  hash: 65a4d83ccad6346f99a56b5e85aad186cfd5f7e62b6347dda88589639390d9a8
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
+  slug: yoga-warrior-1
+  locale: ru-RU
+  hash: 0e7f16f49b151730080f518c03eed8cbd6c3c02b7033682e064dcfb25f41d9e2
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
+- id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
+  slug: yoga-warrior-1
+  locale: uk-UA
+  hash: 20f34721555a043521c162bc07c679c0a206a444496bb14bd99fe125b7f7b732
+  by: borshak
+  at: '2026-12-06T12:48:32Z'
 - id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
   slug: yoga-warrior-2
   locale: en-US
