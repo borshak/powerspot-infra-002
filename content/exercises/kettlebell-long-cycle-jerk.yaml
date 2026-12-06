@@ -89,7 +89,7 @@ dosage:
     min: 4
     max: 20
 media:
-- file: kettlebell-long-cycle-jerk.svg
+- file: kettlebell-long-cycle-jerk.webm
   kind: animation
   alt:
     uk-UA: Фігура піднімає гирю на груди, виштовхує її ногами вгору, фіксує і опускає між ніг

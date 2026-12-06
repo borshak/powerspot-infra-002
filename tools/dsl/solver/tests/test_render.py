@@ -57,6 +57,26 @@ def test_media_follows_the_render_config_and_apng_stays_available(tmp_path, doc)
     assert [p.name for p in (tmp_path / "b").iterdir()] == ["nod.png"]
 
 
+def test_media_is_a_transparent_webm_by_default(tmp_path, doc):
+    """The app's media format: VP9 WebM with its alpha channel (the figure lies over the theme), small."""
+    import json as json_
+    import subprocess
+
+    from fizol_solver.render.webm import ffmpeg
+
+    motion = doc('  step "Nod" 1s flow:\n    neck: flex 20\n    ground-lock: feet\n', name="nod.fizol")
+    out = tmp_path / "out"
+    assert main([str(motion), "--out", str(out), "--styles", "media"]) == 0
+    video = out / "nod.webm"
+    assert [p.name for p in out.iterdir()] == ["nod.webm"]
+    assert video.read_bytes()[:4] == b"\x1a\x45\xdf\xa3"  # EBML: a Matroska/WebM file
+    probe = subprocess.run([ffmpeg().replace("ffmpeg", "ffprobe"), "-v", "error", "-print_format", "json", "-show_streams", str(video)], capture_output=True, text=True, check=True)
+    stream = json_.loads(probe.stdout)["streams"][0]
+    assert stream["codec_name"] == "vp9" and (stream["width"], stream["height"]) == (640, 480)
+    assert stream.get("tags", {}).get("alpha_mode") == "1"  # transparent
+    assert video.stat().st_size < 60 * 1024
+
+
 def test_close_up_frames_the_region_larger_than_the_full_figure(doc):
     from fizol_solver import solve_document
     from fizol_solver.render.common import camera_from, fit

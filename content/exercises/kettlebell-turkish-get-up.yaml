@@ -90,7 +90,7 @@ dosage:
     min: 1
     max: 5
 media:
-- file: kettlebell-turkish-get-up.svg
+- file: kettlebell-turkish-get-up.webm
   kind: animation
   alt:
     uk-UA: Фігура лежачи вижимає гирю і встає з нею над головою, потім лягає назад

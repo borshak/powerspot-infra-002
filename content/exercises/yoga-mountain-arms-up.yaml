@@ -65,7 +65,7 @@ dosage:
     min: 3
     max: 12
 media:
-- file: yoga-mountain-arms-up.svg
+- file: yoga-mountain-arms-up.webm
   kind: animation
   alt:
     uk-UA: Фігура стоїть рівно й піднімає руки над головою

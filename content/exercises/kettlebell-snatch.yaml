@@ -83,7 +83,7 @@ dosage:
     min: 6
     max: 20
 media:
-- file: kettlebell-snatch.svg
+- file: kettlebell-snatch.webm
   kind: animation
   alt:
     uk-UA: Фігура з маху між ніг піднімає гирю на пряму руку над головою і опускає її

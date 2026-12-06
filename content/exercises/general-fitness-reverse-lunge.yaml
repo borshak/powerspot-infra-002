@@ -74,7 +74,7 @@ dosage:
     min: 5
     max: 15
 media:
-- file: general-fitness-reverse-lunge.svg
+- file: general-fitness-reverse-lunge.webm
   kind: animation
   alt:
     uk-UA: Фігура робить крок правою ногою назад і опускається у випад

@@ -25,6 +25,7 @@ from .render.gallery import entry_from, render_gallery
 from .render.sheet import render_sheet
 from .render.stick import render_apng
 from .render.svg import render_svg
+from .render.webm import render_webm
 
 
 def _stick(result: Result, cam: Camera, out: Path, slug: str) -> Path:
@@ -39,6 +40,12 @@ def _svg(result: Result, cam: Camera, out: Path, slug: str) -> Path:
     return path
 
 
+def _webm(result: Result, cam: Camera, out: Path, slug: str) -> Path:
+    path = out / f"{slug}.webm"
+    render_webm(result.frames, cam, path)
+    return path
+
+
 def _sheet(result: Result, cam: Camera, out: Path, slug: str) -> Path:
     path = out / f"{slug}.sheet.png"
     render_sheet(result.keys, cam, path, title=f"{slug} - {result.name}")
@@ -46,12 +53,13 @@ def _sheet(result: Result, cam: Camera, out: Path, slug: str) -> Path:
 
 
 # Renderer registry (ADR-0009 D5): a new style is a new entry; external renderers (Blender…) are a seam.
-RENDERERS = {"stick-2d": _stick, "svg-anim": _svg, "sheet": _sheet}
+RENDERERS = {"stick-2d": _stick, "svg-anim": _svg, "webm": _webm, "sheet": _sheet}
 
-# The illustration a motion ships as (`media` in the render config): SVG by default; animated PNG
-# stays a first-class format — it is also what processed photos will arrive as (a seam).
-MEDIA_STYLES = {"svg": "svg-anim", "apng": "stick-2d"}
-DEFAULT_MEDIA = "svg"
+# The illustration a motion ships as (`media` in the render config): WebM by default — the app's
+# media format, the one filmed people will arrive in (owner's decision 2026-12-06); SVG and animated
+# PNG stay available (other publishers, the review gallery).
+MEDIA_STYLES = {"webm": "webm", "svg": "svg-anim", "apng": "stick-2d"}
+DEFAULT_MEDIA = "webm"
 
 
 def _media(result: Result, cam: Camera, out: Path, slug: str, config: dict) -> Path:

@@ -106,7 +106,7 @@ dosage:
     min: 30
     max: 180
 media:
-- file: weapons-machete-five-angles.svg
+- file: weapons-machete-five-angles.webm
   kind: animation
   alt:
     uk-UA: Фігура з мачете рубає п'ять кутів і колить

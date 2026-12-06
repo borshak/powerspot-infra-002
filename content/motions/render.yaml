@@ -2,14 +2,14 @@
 #   camera: side | front | oblique (three-quarter, slightly from above); facing: right | left;
 #           yaw / pitch (degrees) override the camera's angles
 #   focus: a close-up region from the rig — head | upper-body | hands | feet (omit: full figure)
-#   media: the format the illustration ships as — svg (default) | apng
-#          (animated PNG stays first-class: processed photos will arrive in it)
-#   fps: frames per second of the illustration (default 10). SVG interpolates between frames, so a
-#        slow, long motion reads as smoothly at 5 and stays small
+#   media: the format the illustration ships as — webm (default: VP9 with alpha, the app's media
+#          format, the one filmed people will arrive in) | svg | apng
+#   fps: frames per second of the illustration (default 10); a video shows its frames as they are
+#        (SVG interpolated between them), so slow motions keep 10 too
 defaults:
   camera: side
   facing: right
-  media: svg
+  media: webm
 motions:
   neck-rolls:
     camera: front
@@ -20,7 +20,6 @@ motions:
     camera: front
   kettlebell-turkish-get-up:
     camera: oblique
-    fps: 5
   # punches and elbows turn the trunk: three-quarter view shows it, a profile hides it
   boxing-jab-cross:
     camera: oblique
@@ -32,31 +31,20 @@ motions:
     camera: oblique
   kickboxing-roundhouse-kick:
     camera: oblique
-  # yoga: slow holds, 5 frames a second are enough (SVG interpolates)
   yoga-mountain-arms-up:
     camera: front
-    fps: 5
   yoga-tree:
     camera: front
-    fps: 5
-  yoga-chair:
-    fps: 5
-  yoga-downward-dog:
-    fps: 5
-  yoga-seated-forward-bend:
-    fps: 5
-  yoga-cobra:
-    fps: 5
-  general-fitness-forearm-plank:
-    fps: 5
+  yoga-chair: {}
+  yoga-downward-dog: {}
+  yoga-seated-forward-bend: {}
+  yoga-cobra: {}
+  general-fitness-forearm-plank: {}
   yoga-warrior-2:
     camera: front
-    fps: 5
-  yoga-warrior-1:
-    fps: 5
+  yoga-warrior-1: {}
   yoga-triangle:
     camera: front
-    fps: 5
   weapons-stick-five-angles:
     camera: front
   weapons-machete-five-angles:

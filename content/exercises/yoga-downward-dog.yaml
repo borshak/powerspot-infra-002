@@ -73,7 +73,7 @@ dosage:
     min: 3
     max: 12
 media:
-- file: yoga-downward-dog.svg
+- file: yoga-downward-dog.webm
   kind: animation
   alt:
     uk-UA: Фігура з упору на колінах піднімає таз у позу перевернутої V

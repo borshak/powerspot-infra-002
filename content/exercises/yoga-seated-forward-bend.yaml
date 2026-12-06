@@ -81,7 +81,7 @@ dosage:
     min: 3
     max: 12
 media:
-- file: yoga-seated-forward-bend.svg
+- file: yoga-seated-forward-bend.webm
   kind: animation
   alt:
     uk-UA: Фігура сидить із прямими ногами й нахиляється вперед

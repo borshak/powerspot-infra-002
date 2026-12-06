@@ -106,7 +106,7 @@ dosage:
     min: 30
     max: 180
 media:
-- file: weapons-knife-reverse-grip.svg
+- file: weapons-knife-reverse-grip.webm
   kind: animation
   alt:
     uk-UA: Фігура з ножем у зворотному хваті наносить п'ять ударів

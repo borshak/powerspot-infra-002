@@ -65,7 +65,7 @@ dosage:
     min: 20
     max: 90
 media:
-- file: boxing-lead-hook.svg
+- file: boxing-lead-hook.webm
   kind: animation
   alt:
     uk-UA: Фігура в бойовій стійці б'є бічним лівою рукою з поворотом корпусу

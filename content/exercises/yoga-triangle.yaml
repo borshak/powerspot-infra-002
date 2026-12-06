@@ -90,7 +90,7 @@ dosage:
     min: 3
     max: 10
 media:
-- file: yoga-triangle.svg
+- file: yoga-triangle.webm
   kind: animation
   alt:
     uk-UA: Фігура в широкій стійці нахиляє корпус над лівою ногою, руки в одну лінію

@@ -106,7 +106,7 @@ dosage:
     min: 30
     max: 180
 media:
-- file: weapons-knife-five-angles.svg
+- file: weapons-knife-five-angles.webm
   kind: animation
   alt:
     uk-UA: Фігура з ножем у прямому хваті наносить п'ять ударів

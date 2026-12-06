@@ -73,7 +73,7 @@ dosage:
     min: 20
     max: 90
 media:
-- file: boxing-rear-uppercut.svg
+- file: boxing-rear-uppercut.webm
   kind: animation
   alt:
     uk-UA: Фігура в бойовій стійці б'є правою рукою знизу вгору

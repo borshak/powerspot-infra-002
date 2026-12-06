@@ -15,7 +15,8 @@ from .common import EMERALD, FAR_ALPHA, GROUND_COLOUR, ROLE_COLOURS, H, W, Camer
 S = 3  # supersampling
 
 
-def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
+def _draw_frame(frame: dict, cam: Camera, f, size: tuple[int, int] = (W, H)) -> Image.Image:
+    """One frame, transparent, at `size` (drawn supersampled at the base size, then scaled)."""
     img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     near = ImageDraw.Draw(img)
     if f.ground_visible():
@@ -52,7 +53,7 @@ def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
     cx, cy = f.px(centre)
     r = radius * f.scale * S
     near.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=EMERALD + (255,))
-    return img.resize((W, H), Image.LANCZOS)
+    return img.resize(size, Image.LANCZOS)
 
 
 COLOURS_PER_HUE = 8  # palette entries one accent colour needs (its edge shades, the far limbs, the floor)

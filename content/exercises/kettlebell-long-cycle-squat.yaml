@@ -61,7 +61,7 @@ dosage:
     min: 4
     max: 16
 media:
-- file: kettlebell-long-cycle-squat.svg
+- file: kettlebell-long-cycle-squat.webm
   kind: animation
   alt:
     uk-UA: Фігура піднімає гирю на груди, присідає з нею і опускає гирю між ніг

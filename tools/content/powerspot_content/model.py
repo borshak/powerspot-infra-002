@@ -35,6 +35,7 @@ MEDIA_TYPES = {
     ".webp": "image/webp",
     ".avif": "image/avif",
     ".svg": "image/svg+xml",
+    ".webm": "video/webm",  # schema 1.2.0: the app's media format (WebM/VP9, may carry alpha)
 }
 
 # An SVG reaches people through <img> (no scripts run there), but a file opened on its own is a
@@ -126,7 +127,51 @@ def image_size(data: bytes, suffix: str) -> tuple[int | None, int | None]:
         return struct.unpack(">II", data[16:24])
     if suffix == ".svg" and (m := SVG_SIZE_RE.search(data)):
         return int(m.group(1)), int(m.group(2))
+    if suffix == ".webm":
+        return _webm_size(data)
     return None, None
+
+
+# EBML (Matroska/WebM): Segment → Tracks → TrackEntry → Video → PixelWidth / PixelHeight
+_EBML_PATH = (0x18538067, 0x1654AE6B, 0xAE, 0xE0)
+_PIXEL_WIDTH, _PIXEL_HEIGHT = 0xB0, 0xBA
+
+
+def _vint(data: bytes, at: int, keep_marker: bool) -> tuple[int, int]:
+    """An EBML variable-length integer at `at`: (value, length). IDs keep their marker bit."""
+    first = data[at]
+    length = 1
+    while length <= 8 and not first & (0x80 >> (length - 1)):
+        length += 1
+    if length > 8 or at + length > len(data):
+        raise ValueError("bad EBML")
+    value = first if keep_marker else first & (0xFF >> length)
+    for b in data[at + 1:at + length]:
+        value = (value << 8) | b
+    return value, length
+
+
+def _webm_size(data: bytes) -> tuple[int | None, int | None]:
+    """The first video track's frame size, read from the container (no decoding)."""
+    def children(start: int, end: int):
+        at = start
+        while at < end:
+            eid, n = _vint(data, at, True)
+            size, m = _vint(data, at + n, False)
+            body = at + n + m
+            yield eid, body, min(body + size, end)
+            at = body + size
+
+    try:
+        span = [(0, len(data))]
+        for wanted in _EBML_PATH:
+            span = [(b, e) for s, t in span for eid, b, e in children(s, t) if eid == wanted]
+            if not span:
+                return None, None
+        found = {eid: int.from_bytes(data[b:e], "big") for eid, b, e in children(*span[0]) if eid in (_PIXEL_WIDTH, _PIXEL_HEIGHT)}
+        return found.get(_PIXEL_WIDTH), found.get(_PIXEL_HEIGHT)
+    except (ValueError, IndexError):
+        return None, None
 
 
 def _strip_empty_texts(obj: Any) -> Any:

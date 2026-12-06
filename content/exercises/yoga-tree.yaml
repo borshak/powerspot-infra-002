@@ -82,7 +82,7 @@ dosage:
     max: 12
   sides: each
 media:
-- file: yoga-tree.svg
+- file: yoga-tree.webm
   kind: animation
   alt:
     uk-UA: Фігура стоїть на лівій нозі, права стопа на стегні, руки вгору

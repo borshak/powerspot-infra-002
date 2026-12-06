@@ -64,7 +64,7 @@ dosage:
     min: 30
     max: 120
 media:
-- file: general-fitness-high-knee-march.svg
+- file: general-fitness-high-knee-march.webm
   kind: animation
   alt:
     uk-UA: Фігура крокує на місці, по черзі піднімаючи коліна до рівня стегна

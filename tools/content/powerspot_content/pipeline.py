@@ -18,7 +18,7 @@ from .hashing import item_hash, locale_hash, localized_texts, map_localized
 from .markdown_subset import disallowed
 from .model import KINDS, Content, Problem, load, read_yaml, singular
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 DEFAULT_SCHEMA = Path(__file__).resolve().parents[3] / "contracts" / "content" / "content.schema.json"
 REQUIRED_TEXT = {"disciplines": ["title"], "equipment": ["title"], "exercises": ["title", "summary"], "sessions": ["title"], "courses": ["title"]}
 DESCRIPTION_FIELDS = ("description",)

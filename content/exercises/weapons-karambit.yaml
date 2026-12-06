@@ -106,7 +106,7 @@ dosage:
     min: 30
     max: 180
 media:
-- file: weapons-karambit.svg
+- file: weapons-karambit.webm
   kind: animation
   alt:
     uk-UA: Фігура з керамбітом у зворотному хваті наносить п'ять ударів

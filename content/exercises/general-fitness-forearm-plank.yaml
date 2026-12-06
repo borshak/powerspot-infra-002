@@ -72,7 +72,7 @@ dosage:
     min: 15
     max: 90
 media:
-- file: general-fitness-forearm-plank.svg
+- file: general-fitness-forearm-plank.webm
   kind: animation
   alt:
     uk-UA: Фігура з упору на колінах переходить у планку на передпліччях і тримає її

@@ -113,7 +113,7 @@ def test_markdown_outside_the_subset_is_rejected(content_dir):
 def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
     gif = b"GIF89a" + struct.pack("<HH", 320, 240) + b"\x00" * 20
     (content_dir / "media/neck.gif").write_bytes(gif)
-    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.svg", "file: neck.gif")
+    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.webm", "file: neck.gif")
     pipeline.lock(load(content_dir))
     out = tmp_path / "out"
     assert pipeline.build(load(content_dir), out, drafts=True, version="2026-11-29.1") == []
@@ -126,7 +126,20 @@ def test_media_gets_a_content_hash_key_and_dimensions(content_dir, tmp_path):
     assert (out / "media" / asset["key"]).read_bytes() == gif
 
 
+def test_webm_media_is_typed_and_sized_from_the_container(content_dir, tmp_path):
+    pipeline.lock(load(content_dir))
+    out = tmp_path / "out"
+    assert pipeline.build(load(content_dir), out, drafts=True, version="2026-12-06.1") == []
+    bundle = json.loads((out / "bundle.json").read_text(encoding="utf-8"))
+    assert bundle["bundle"]["schemaVersion"] == "1.2.0"
+    webm = [a for a in bundle["media"] if a["key"].endswith(".webm")]
+    assert webm and all(a["contentType"] == "video/webm" and (a["width"], a["height"]) == (640, 480) for a in webm)
+
+
 def test_svg_media_is_typed_sized_and_checked_for_active_content(content_dir, tmp_path):
+    # another publisher's SVG illustration: typed, sized, and refused when it carries anything active
+    (content_dir / "media/neck-rolls.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240"><path d="M0 0L1 1"/></svg>')
+    edit(content_dir / "exercises/neck-rolls.yaml", "file: neck-rolls.webm", "file: neck-rolls.svg")
     pipeline.lock(load(content_dir))
     out = tmp_path / "out"
     assert pipeline.build(load(content_dir), out, drafts=True, version="2026-12-05.1") == []
@@ -155,7 +168,7 @@ def test_every_demo_exercise_has_an_illustration_with_alt_in_all_locales():
     for e in c.items["exercises"]:
         assert e.get("media"), e["slug"]
         assert set(e["media"][0]["alt"]) == set(c.locales), e["slug"]
-        assert c.media[e["media"][0]["key"]].width == 320
+        assert c.media[e["media"][0]["key"]].width == 640  # the app's WebM
 
 
 def test_contract_example_bundle_satisfies_the_schema():

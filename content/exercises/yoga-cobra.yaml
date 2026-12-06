@@ -73,7 +73,7 @@ dosage:
     min: 3
     max: 10
 media:
-- file: yoga-cobra.svg
+- file: yoga-cobra.webm
   kind: animation
   alt:
     uk-UA: Фігура лежить на животі й піднімає груди, спираючись на руки

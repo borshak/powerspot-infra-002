@@ -65,7 +65,7 @@ dosage:
     min: 8
     max: 25
 media:
-- file: general-fitness-squat.svg
+- file: general-fitness-squat.webm
   kind: animation
   alt:
     uk-UA: Фігура присідає й встає, руки витягнуті вперед

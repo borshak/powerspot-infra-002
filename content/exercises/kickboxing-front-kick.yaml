@@ -90,7 +90,7 @@ dosage:
     min: 4
     max: 15
 media:
-- file: kickboxing-front-kick.svg
+- file: kickboxing-front-kick.webm
   kind: animation
   alt:
     uk-UA: Фігура в бойовій стійці переносить вагу вперед і б'є задньою ногою прямо вперед

@@ -81,7 +81,7 @@ dosage:
     min: 20
     max: 90
 media:
-- file: muay-thai-horizontal-elbow.svg
+- file: muay-thai-horizontal-elbow.webm
   kind: animation
   alt:
     uk-UA: Фігура в бойовій стійці б'є правим ліктем по дузі перед обличчям

@@ -90,7 +90,7 @@ dosage:
     min: 4
     max: 15
 media:
-- file: kickboxing-roundhouse-kick.svg
+- file: kickboxing-roundhouse-kick.webm
   kind: animation
   alt:
     uk-UA: Фігура переносить вагу вперед, розвертається на передній стопі й б'є задньою ногою по дузі

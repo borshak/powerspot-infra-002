@@ -90,7 +90,7 @@ dosage:
     min: 3
     max: 10
 media:
-- file: yoga-warrior-1.svg
+- file: yoga-warrior-1.webm
   kind: animation
   alt:
     uk-UA: Фігура робить крок назад, випрямляє задню ногу й піднімає руки

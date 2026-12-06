@@ -67,6 +67,7 @@ cd tools/dsl/parser && npm ci && npm run build && npm test
 # решатель: отдельное окружение на Python 3.14 (Pinocchio и др. пока без колёс под 3.15)
 python3.14 -m venv tools/dsl/solver/.venv
 tools/dsl/solver/.venv/bin/pip install -e "tools/dsl/solver[test]"
+# медиа — WebM: нужен ffmpeg с libvpx (brew install ffmpeg; в CI — apt), иначе FIZOL_FFMPEG
 # тесты идут параллельно (pytest-xdist, `-n auto` в pyproject): ~40 с; `-n 0` — в одном процессе
 tools/dsl/solver/.venv/bin/pytest tools/dsl/solver
 

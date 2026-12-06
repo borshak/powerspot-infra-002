@@ -65,7 +65,7 @@ dosage:
     min: 5
     max: 20
 media:
-- file: general-fitness-knee-push-up.svg
+- file: general-fitness-knee-push-up.webm
   kind: animation
   alt:
     uk-UA: Фігура в упорі на долонях і колінах опускає груди до підлоги й піднімається

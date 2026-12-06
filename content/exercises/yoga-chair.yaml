@@ -73,7 +73,7 @@ dosage:
     min: 3
     max: 12
 media:
-- file: yoga-chair.svg
+- file: yoga-chair.webm
   kind: animation
   alt:
     uk-UA: Фігура присідає з руками вгору й тримає позу

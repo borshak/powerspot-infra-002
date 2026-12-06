@@ -65,7 +65,7 @@ dosage:
     min: 10
     max: 30
 media:
-- file: general-fitness-calf-raise.svg
+- file: general-fitness-calf-raise.webm
   kind: animation
   alt:
     uk-UA: Фігура піднімається на носки й опускається

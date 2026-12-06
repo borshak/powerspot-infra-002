@@ -65,7 +65,7 @@ dosage:
     min: 5
     max: 25
 media:
-- file: general-fitness-push-up.svg
+- file: general-fitness-push-up.webm
   kind: animation
   alt:
     uk-UA: Фігура в упорі лежачи опускає груди до підлоги й піднімається

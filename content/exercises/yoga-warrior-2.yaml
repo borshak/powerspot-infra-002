@@ -74,7 +74,7 @@ dosage:
     min: 3
     max: 10
 media:
-- file: yoga-warrior-2.svg
+- file: yoga-warrior-2.webm
   kind: animation
   alt:
     uk-UA: Фігура кроком ставить ноги широко, згинає ліве коліно й розводить руки в сторони

@@ -65,7 +65,7 @@ dosage:
     min: 8
     max: 25
 media:
-- file: general-fitness-glute-bridge.svg
+- file: general-fitness-glute-bridge.webm
   kind: animation
   alt:
     uk-UA: Фігура лежить на спині й піднімає таз, спираючись на лопатки й стопи

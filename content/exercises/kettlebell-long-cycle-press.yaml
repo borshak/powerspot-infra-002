@@ -73,7 +73,7 @@ dosage:
     min: 3
     max: 12
 media:
-- file: kettlebell-long-cycle-press.svg
+- file: kettlebell-long-cycle-press.webm
   kind: animation
   alt:
     uk-UA: Фігура піднімає гирю на груди, вижимає її вгору і опускає між ніг

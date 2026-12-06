@@ -82,7 +82,7 @@ dosage:
     min: 6
     max: 20
 media:
-- file: muay-thai-knee-strike.svg
+- file: muay-thai-knee-strike.webm
   kind: animation
   alt:
     uk-UA: Фігура тримає руки перед собою й б'є правим коліном угору

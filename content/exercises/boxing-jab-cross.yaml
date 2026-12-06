@@ -64,7 +64,7 @@ dosage:
     min: 30
     max: 180
 media:
-- file: boxing-jab-cross.svg
+- file: boxing-jab-cross.webm
   kind: animation
   alt:
     uk-UA: Фігура в бойовій стійці по черзі б'є прямими лівою і правою рукою

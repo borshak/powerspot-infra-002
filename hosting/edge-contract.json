@@ -31,6 +31,7 @@
     "webp": "image/webp",
     "avif": "image/avif",
     "gif": "image/gif",
+    "webm": "video/webm",
     "woff2": "font/woff2",
     "txt": "text/plain; charset=utf-8"
   },

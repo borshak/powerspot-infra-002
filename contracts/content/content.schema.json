@@ -624,7 +624,8 @@
             "image/apng",
             "image/webp",
             "image/avif",
-            "image/svg+xml"
+            "image/svg+xml",
+            "video/webm"
           ]
         },
         "bytes": {
