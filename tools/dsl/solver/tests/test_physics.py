@@ -75,13 +75,10 @@ def _motions():
     return sorted(MOTIONS.glob("*.fizol"))
 
 
-@pytest.mark.parametrize("path", _motions(), ids=lambda p: p.stem)
-def test_a_planted_foot_does_not_slide(path):
+def _slide(r) -> tuple[float, str]:
     """In every frame where a sole stays on the floor, the ball of the foot stays where it is (the heel may
-    swing round it in a pivot, nothing else moves it). (A frame
-    between two keys lists the contacts of the nearer key: a foot that is leaving the floor is told
-    apart by its height.)"""
-    r = solve_document(path)
+    swing round it in a pivot, nothing else moves it). (A frame between two keys lists the contacts of
+    the nearer key: a foot that is leaving the floor is told apart by its height.)"""
     frames = r.frames["frames"]
     worst, where = 0.0, ""
     for a, b in zip(frames, frames[1:]):
@@ -93,20 +90,33 @@ def test_a_planted_foot_does_not_slide(path):
                 d = float(np.linalg.norm((ball(a, side) - ball(b, side))[[0, 2]]))
                 if d > worst:
                     worst, where = d, f"{b['label']} ({side})"
-    assert worst < SLIDE_TOL, f"{path.stem}: a planted foot moves {worst * 100:.1f} cm between frames at {where}"
+    return worst, where
 
 
-@pytest.mark.parametrize("path", _motions(), ids=lambda p: p.stem)
-def test_contacts_lie_on_the_floor(path):
+def _off_the_floor(r) -> tuple[float, str]:
     """Every point of every declared contact touches the floor at every key pose (a palm flat, a sole
-    flat; the toes and heels are lines and points)."""
-    r = solve_document(path)
+    flat; the toes and heels are lines and points). In units of GAP_TOL."""
     worst, where = 0.0, ""
     for sk in r.solved:
         for s in sk.key.surfaces:
             # the trunk is not flat: its contacts (back, buttocks, chest, belly) are rough outlines
             tol = GAP_TOL if plant.plantable(r.rig, s) else TRUNK_GAP_TOL
-            h = float(np.abs(sk.placement.fk.surface(s)[:, 1]).max()) / tol * GAP_TOL
+            h = float(np.abs(sk.placement.fk.surface(s)[:, 1]).max()) / tol
             if h > worst:
                 worst, where = h, f"{sk.key.name} ({s})"
-    assert worst < GAP_TOL, f"{path.stem}: a contact is off the floor at {where} ({worst / GAP_TOL:.1f}× its tolerance)"
+    return worst, where
+
+
+# One test per motion, both checks on one solve: solving is the slow part of the suite (the motions run
+# in parallel under pytest-xdist).
+@pytest.mark.parametrize("path", _motions(), ids=lambda p: p.stem)
+def test_planted_contacts_stay_and_lie_on_the_floor(path):
+    r = solve_document(path)
+    slide, at = _slide(r)
+    gap, gap_at = _off_the_floor(r)
+    problems = []
+    if slide >= SLIDE_TOL:
+        problems.append(f"a planted foot moves {slide * 100:.1f} cm between frames at {at}")
+    if gap >= 1.0:
+        problems.append(f"a contact is off the floor at {gap_at} ({gap:.1f}× its tolerance)")
+    assert not problems, f"{path.stem}: " + "; ".join(problems)

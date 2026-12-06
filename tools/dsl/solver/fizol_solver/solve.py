@@ -606,7 +606,7 @@ def _reach(rig: Rig, pose: Pose, placement: Placement, effector: str, where: str
         return pose
 
     def to_floor(p: Pose) -> np.ndarray:
-        fk = flat_on(forward(rig, p, placement.R, placement.t), list(placement.fk.flat))
+        fk = flat_on(forward(rig, p, placement.R, placement.t, fingers=False), list(placement.fk.flat))
         _, body = fk.body_points()
         # every point of the palm on the floor (the hand lies flat), nothing of the body below it
         return np.concatenate([200.0 * fk.surface(surface)[:, 1], 200.0 * np.minimum(0.0, body[:, 1])])
@@ -702,7 +702,7 @@ def _reach_prop(rig: Rig, pose: Pose, placement: Placement, key: Key, instance: 
     chain = _arms(sides) if len(sides) == 2 else [Var([(f"shoulder_{sides[0]}", 0)]), Var([(f"elbow_{sides[0]}", 0)], weight=2.0), Var([(f"wrist_{sides[0]}", 0)], weight=0.5)]
 
     def to_floor(p: Pose) -> np.ndarray:
-        fk = flat_on(forward(rig, p, placement.R, placement.t), list(placement.fk.flat))
+        fk = flat_on(forward(rig, p, placement.R, placement.t, fingers=False), list(placement.fk.flat))
         _, body = fk.body_points()
         parts = [[200.0 * held(fk, instance, carry).bottom], 200.0 * np.minimum(0.0, body[:, 1])]
         if len(sides) == 2:

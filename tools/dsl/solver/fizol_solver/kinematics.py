@@ -92,8 +92,9 @@ class Fk:
 
     def com(self, loads: list[tuple[float, np.ndarray]] = ()) -> np.ndarray:
         """Centre of mass of the body and of `loads`: held props as (fraction of body mass, point)."""
-        body = sum(seg.mass for seg in self.rig.segments)
-        acc = sum(seg.mass * self.point(seg.bone, seg.com) for seg in self.rig.segments)
+        body, segments = _mass_plan(self.rig)
+        R, p = self.R, self.p
+        acc = sum(mass * (p[bone] + R[bone] @ local) for bone, mass, local in segments)
         total = body
         for fraction, point in loads:
             acc = acc + fraction * body * point
@@ -118,37 +119,61 @@ class Fk:
 
     def body_points(self) -> tuple[list[str], np.ndarray]:
         """Every point that must stay above the floor, with names: joints, limb tips, the head."""
-        names = [b for b in self.rig.order if not _is_finger(b)]
-        pts = [self.p[b] for b in names]
-        for bone in self.rig.tips:
-            names.append(f"{bone.split('_')[0] == 'wrist' and 'fingertips' or 'toes'}_{bone.split('_')[1]}")
-            pts.append(self.tip(bone))
+        joints, tips = _point_names(self.rig)
+        names = joints + [name for _, name in tips]
+        pts = [self.p[b] for b in joints] + [self.tip(bone) for bone, _ in tips]
         centre, radius = self.head_centre()
         names.append("head")
         pts.append(centre - np.array([0.0, radius, 0.0]))
         return names, np.array(pts)
 
 
+def _point_names(rig: Rig) -> tuple[list[str], list[tuple[str, str]]]:
+    """The joints that must stay above the floor and the limb tips with their names: cached on the rig."""
+    names = getattr(rig, "_point_names", None)
+    if names is None:
+        joints = [b for b in rig.order if not _is_finger(b)]
+        tips = [(bone, f"{bone.split('_')[0] == 'wrist' and 'fingertips' or 'toes'}_{bone.split('_')[1]}") for bone in rig.tips]
+        names = (joints, tips)
+        object.__setattr__(rig, "_point_names", names)
+    return names
+
+
 def _is_finger(bone: str) -> bool:
     return bone.split("_")[0] in {"thumb", "index", "middle", "ring", "pinky"}
 
 
-def _plan(rig: Rig) -> list[tuple[str, str | None, int, np.ndarray]]:
+def _plan(rig: Rig, fingers: bool = True) -> list[tuple[str, str | None, int, np.ndarray]]:
     """Per bone, in order: (bone, parent, how its local turn is taken (0 plain, 1 hip under a turned
-    pelvis, 2 arm under a scapula), offset from the parent's head). Cached on the rig: the hot path."""
-    plan = getattr(rig, "_fk_plan", None)
+    pelvis, 2 arm under a scapula), offset from the parent's head). Cached on the rig: the hot path.
+    Without `fingers`: the bones that carry no mass and no contact are left out."""
+    key = "_fk_plan" if fingers else "_fk_plan_body"
+    plan = getattr(rig, key, None)
     if plan is None:
         plan = []
         for bone in rig.order:
+            if not fingers and _is_finger(bone):
+                continue
             parent = rig.parent[bone]
             kind = 0 if parent is None else 1 if (parent == "pelvis" and bone.startswith("hip_")) else 2 if parent.startswith("scapula_") else 0
             offset = None if parent is None else rig.head[bone] - rig.head[parent]
             plan.append((bone, parent, kind, offset))
-        object.__setattr__(rig, "_fk_plan", plan)
+        object.__setattr__(rig, key, plan)
     return plan
 
 
-def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.ndarray | None = None) -> Fk:
+def _mass_plan(rig: Rig) -> tuple[float, list[tuple[str, float, np.ndarray]]]:
+    """(body mass, per segment (bone, mass, its centre from the bone's head)): cached on the rig."""
+    plan = getattr(rig, "_com_plan", None)
+    if plan is None:
+        plan = (float(sum(seg.mass for seg in rig.segments)), [(seg.bone, float(seg.mass), np.asarray(seg.com) - rig.head[seg.bone]) for seg in rig.segments])
+        object.__setattr__(rig, "_com_plan", plan)
+    return plan
+
+
+def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.ndarray | None = None, fingers: bool = True) -> Fk:
+    """The world turn and place of every bone. `fingers=False` leaves the fingers out (inverse
+    kinematics and balance: they bear no mass and no contact)."""
     root_R = np.eye(3) if root_R is None else root_R
     root_t = rig.head["pelvis"].copy() if root_t is None else root_t
     zero = _ZERO
@@ -157,7 +182,7 @@ def forward(rig: Rig, pose: Pose, root_R: np.ndarray | None = None, root_t: np.n
     turned = bool(np.any(pelvis_e))
     R: dict[str, np.ndarray] = {}
     p: dict[str, np.ndarray] = {}
-    for bone, parent, kind, offset in _plan(rig):
+    for bone, parent, kind, offset in _plan(rig, fingers):
         local = euler_matrix(pose.get(bone, zero))
         if parent is None:
             R[bone] = root_R @ local

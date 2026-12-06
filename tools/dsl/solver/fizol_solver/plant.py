@@ -76,7 +76,7 @@ def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str,
             return p
 
         def residual(x: np.ndarray, surfaces=surfaces, apply=apply, x0=x0) -> np.ndarray:
-            fk = forward(rig, apply(x), R, t)
+            fk = forward(rig, apply(x), R, t, fingers=False)
             off = np.concatenate([gap(fk.surface(s), targets[s]).ravel() for s in surfaces])
             return np.concatenate([REACH_WEIGHT * off, np.sqrt(STAY) * (x - x0) / 10.0])
 
@@ -128,12 +128,14 @@ def solve_body(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict
         return p, Rotation.from_rotvec(x[:3]).as_matrix() @ R, t + x[3:6]
 
     standing_on = frozenset(s for s in list(targets) + list(resting) if rig.surfaces[s].spread)
+    # the targets once, as filled points and per-coordinate weights (0 where a coordinate is free)
+    aims = [(s, np.nan_to_num(p), np.where(np.isnan(p), 0.0, 1.0) * np.array([1.0, FLOOR_FIRST, 1.0])) for s, p in targets.items()]
 
     def residual(x: np.ndarray) -> np.ndarray:
         p, Rx, tx = unpack(x)
-        fk = forward(rig, p, Rx, tx)
+        fk = forward(rig, p, Rx, tx, fingers=False)
         fk.flat = standing_on  # on the balls of the feet the toes lie flat ahead (no toe joint in the rig)
-        reach_ = np.concatenate([weighted_gap(fk.surface(s), targets[s]).ravel() for s in targets] + [FLOOR_FIRST * TRUNK_WEIGHT / REACH_WEIGHT * fk.surface(s)[:, 1] for s in resting]) * REACH_WEIGHT
+        reach_ = np.concatenate([((fk.surface(s) - aim) * w).ravel() for s, aim, w in aims] + [FLOOR_FIRST * TRUNK_WEIGHT / REACH_WEIGHT * fk.surface(s)[:, 1] for s in resting]) * REACH_WEIGHT
         stay = np.concatenate([(x[:6] - start[:6]) * ROOT_STAY, (x[6:] - start[6:]) / 10.0 * np.sqrt(STAY)])
         _, body = fk.body_points()
         floor = REACH_WEIGHT * np.minimum(0.0, body[:, 1])  # nothing of the body below the floor

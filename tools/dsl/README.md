@@ -67,11 +67,13 @@ cd tools/dsl/parser && npm ci && npm run build && npm test
 # решатель: отдельное окружение на Python 3.14 (Pinocchio и др. пока без колёс под 3.15)
 python3.14 -m venv tools/dsl/solver/.venv
 tools/dsl/solver/.venv/bin/pip install -e "tools/dsl/solver[test]"
+# тесты идут параллельно (pytest-xdist, `-n auto` в pyproject): ~40 с; `-n 0` — в одном процессе
 tools/dsl/solver/.venv/bin/pytest tools/dsl/solver
 
 # наши движения → картинки и контактные листы для просмотра (out/ не в git);
 # --gallery добавляет out/index.html: все анимации на одной странице — пауза, перемотка,
 # замедление, список шагов с переходом к ключевой позе, диагностика, контактные листы
+# движения собираются параллельно, по процессу на ядро (`--jobs N` — меньше, `--jobs 1` — по одному)
 tools/dsl/solver/.venv/bin/fizol-build content/motions --out tools/dsl/out \
   --config content/motions/render.yaml --gallery
 

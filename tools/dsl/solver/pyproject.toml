@@ -11,7 +11,7 @@ requires-python = ">=3.14"
 dependencies = ["numpy>=2.2", "scipy>=1.15", "pillow>=11", "pyyaml>=6", "jsonschema>=4.23"]
 
 [project.optional-dependencies]
-test = ["pytest>=8"]
+test = ["pytest>=8", "pytest-xdist>=3"]
 
 [project.scripts]
 fizol-build = "fizol_solver.cli:main"
@@ -21,3 +21,5 @@ include = ["fizol_solver*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# the content motions are solved in parallel (pytest-xdist)
+addopts = "-n auto"

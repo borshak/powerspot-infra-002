@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+
 from fizol_solver.cli import main
 
 from conftest import MOTIONS
@@ -11,8 +12,9 @@ SVG_BUDGET = 15 * 1024  # bytes: any illustration may take this much
 SVG_PER_SECOND = 1.7 * 1024  # bytes per second of animation: a long motion (a get-up) may take more
 
 
-def test_our_motions_build_without_errors(tmp_path):
-    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "stick-2d,svg-anim,sheet", "--frames"])
+def test_our_motions_build_without_errors_into_a_gallery(tmp_path):
+    """Every style, the frames and the gallery in one build: solving our motions is the slow part."""
+    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "stick-2d,svg-anim,sheet", "--frames", "--gallery"])
     assert code == 0
     slugs = sorted(p.stem for p in MOTIONS.glob("*.fizol"))
     assert slugs
@@ -26,6 +28,14 @@ def test_our_motions_build_without_errors(tmp_path):
         budget = max(SVG_BUDGET, SVG_PER_SECOND * seconds)
         assert svg.stat().st_size <= budget, f"{slug}.svg is {svg.stat().st_size} bytes for {seconds:.1f} s (budget {budget:.0f})"
         assert (tmp_path / f"{slug}.sheet.png").exists()
+    # the gallery: every motion with its steps
+    page = (tmp_path / "index.html").read_text()
+    for path in MOTIONS.glob("*.fizol"):
+        assert f'id="{path.stem}"' in page
+        assert f'src="{path.stem}.sheet.png"' in page
+        assert f'href="#{path.stem}"' in page  # in the contents, a link to its card
+    assert page.count("<svg") == len(list(MOTIONS.glob("*.fizol")))  # inlined: the page works as one file
+    assert page.count('class="scrub"') == page.count("<svg")
 
 
 def test_failing_document_exits_with_1(tmp_path, doc):
@@ -65,15 +75,3 @@ def test_close_up_of_the_hands_draws_palms(doc):
     frame = r.frames["frames"][-1]
     ss, _, _ = strokes(frame, camera_from({"camera": "oblique", "focus": "hands"}, r.rig.raw))
     assert sum(s.fill for s in ss) == 2  # a palm per hand
-
-
-def test_the_gallery_shows_every_motion_with_its_steps(tmp_path):
-    code = main([str(MOTIONS), "--out", str(tmp_path), "--config", str(MOTIONS / "render.yaml"), "--styles", "svg-anim,sheet", "--gallery"])
-    assert code == 0
-    page = (tmp_path / "index.html").read_text()
-    for path in MOTIONS.glob("*.fizol"):
-        assert f'id="{path.stem}"' in page
-        assert f'src="{path.stem}.sheet.png"' in page
-        assert f'href="#{path.stem}"' in page  # in the contents, a link to its card
-    assert page.count("<svg") == len(list(MOTIONS.glob("*.fizol")))  # inlined: the page works as one file
-    assert page.count('class="scrub"') == page.count("<svg")

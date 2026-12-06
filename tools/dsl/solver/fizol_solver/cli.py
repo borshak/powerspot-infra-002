@@ -1,7 +1,7 @@
 """`fizol-build`: motion descriptions → illustrations, with diagnostics for the authoring loop.
 
     fizol-build content/motions --out build/fizol [--config content/motions/render.yaml]
-                [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json] [--gallery]
+                [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json] [--gallery] [--jobs N]
     fizol-build content/motions --out content/media --config content/motions/render.yaml --styles media
 
 Exit code 1 when any document has errors (a falling pose, a parse error, an unsupported feature).
@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import yaml
@@ -70,6 +72,27 @@ def collect(inputs: list[str]) -> list[Path]:
     return files
 
 
+def _build(work: tuple) -> tuple[dict, dict | None, bool]:
+    """One motion: solve, render, report (a process of its own when building in parallel)."""
+    path, motion_config, styles, out_dir, frames, gallery = work
+    slug = path.stem
+    result = solve_document(path, fps=float(motion_config["fps"]))
+    cam = camera_from(motion_config, result.rig.raw)
+    written, files = [], {}
+    if result.frames is not None:
+        for style in styles:
+            out = _media(result, cam, out_dir, slug, motion_config) if style == "media" else RENDERERS[style](result, cam, out_dir, slug)
+            written.append({"style": style, "file": str(out), "bytes": out.stat().st_size})
+            files[MEDIA_STYLES[motion_config.get("media", DEFAULT_MEDIA)] if style == "media" else style] = out
+        if frames:
+            check("frames", result.frames)  # the contract with any renderer, ours or external
+            (out_dir / f"{slug}.frames.json").write_text(json.dumps(result.frames))
+    diagnostics = result.diagnostics.as_json()
+    doc = {"slug": slug, "ok": result.ok, **({"fizol": result.fizol} if result.fizol else {}), "diagnostics": diagnostics, "files": written, "text": result.diagnostics.render()}
+    entry = entry_from(slug, result.name, result.ok, diagnostics, result.frames, files) if gallery else None
+    return doc, entry, result.ok
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="fizol-build", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inputs", nargs="+")
@@ -80,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--json", action="store_true", help="print the report as JSON (schema/report.schema.json)")
     ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json (schema/frames.schema.json)")
     ap.add_argument("--gallery", action="store_true", help="also write <out>/index.html: every motion on one page, with playback controls")
+    ap.add_argument("--jobs", type=int, default=0, help="motions built in parallel (default: one per CPU)")
     args = ap.parse_args(argv)
 
     config = yaml.safe_load(args.config.read_text()) if args.config else {}
@@ -91,31 +115,27 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown style(s): {', '.join(unknown)}; known: {', '.join(RENDERERS)}", file=sys.stderr)
         return 2
 
+    paths = collect(args.inputs)
+    jobs = max(1, min(args.jobs or os.cpu_count() or 1, len(paths)))
+    work = [(path, {"fps": args.fps, **defaults, **per_slug.get(path.stem, {})}, styles, args.out, args.frames, args.gallery) for path in paths]
+    if jobs > 1:  # motions are independent: one process each, results in input order
+        with ProcessPoolExecutor(jobs) as pool:
+            built = list(pool.map(_build, work))
+    else:
+        built = [_build(w) for w in work]
+
     report, failed, entries = [], 0, []
-    for path in collect(args.inputs):
-        slug = path.stem
-        motion_config = {**defaults, **per_slug.get(slug, {})}
-        result = solve_document(path, fps=float(motion_config.get("fps", args.fps)))
-        cam = camera_from(motion_config, result.rig.raw)
-        written, files = [], {}
-        if result.frames is not None:
-            for style in styles:
-                out = _media(result, cam, args.out, slug, motion_config) if style == "media" else RENDERERS[style](result, cam, args.out, slug)
-                written.append({"style": style, "file": str(out), "bytes": out.stat().st_size})
-                files[MEDIA_STYLES[motion_config.get("media", DEFAULT_MEDIA)] if style == "media" else style] = out
-            if args.frames:
-                check("frames", result.frames)  # the contract with any renderer, ours or external
-                (args.out / f"{slug}.frames.json").write_text(json.dumps(result.frames))
-        failed += not result.ok
-        report.append({"slug": slug, "ok": result.ok, **({"fizol": result.fizol} if result.fizol else {}), "diagnostics": result.diagnostics.as_json(), "files": written})
-        if args.gallery:
-            entries.append(entry_from(slug, result.name, result.ok, result.diagnostics.as_json(), result.frames, files))
+    for doc, entry, ok in built:
+        failed += not ok
+        report.append(doc)
+        if entry is not None:
+            entries.append(entry)
         if not args.json:
-            status = "ok" if result.ok else "FAILED"
-            sizes = ", ".join(f"{w['style']} {w['bytes'] // 1024} KiB" for w in written)
-            print(f"{slug}: {status}  ({sizes})")
-            for line in result.diagnostics.render().splitlines():
+            sizes = ", ".join(f"{w['style']} {w['bytes'] // 1024} KiB" for w in doc["files"])
+            print(f"{doc['slug']}: {'ok' if ok else 'FAILED'}  ({sizes})")
+            for line in doc["text"].splitlines():
                 print(f"  {line}")
+        del doc["text"]
     if args.gallery:
         page = args.out / "index.html"
         size = render_gallery(entries, page)
