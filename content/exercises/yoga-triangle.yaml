@@ -1,0 +1,100 @@
+id: 01a24b4a-68ab-71b3-8014-d930b7906b30
+slug: yoga-triangle
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Трикутник (тріконасана)
+  ru-RU: Треугольник (триконасана)
+  en-US: Triangle pose (Trikonasana)
+  es-ES: Triángulo (Trikonasana)
+summary:
+  uk-UA: Широка стійка, ноги прямі, корпус нахиляється над передньою ногою, руки в одну лінію.
+  ru-RU: Широкая стойка, ноги прямые, корпус наклоняется над передней ногой, руки в одну линию.
+  en-US: A wide stance, legs straight, the trunk tilts over the front leg, arms in one line.
+  es-ES: Postura amplia, piernas rectas, el tronco se inclina sobre la pierna delantera, brazos en línea.
+description:
+  uk-UA: |-
+    1. Зробіть широкий крок лівою ногою вбік, ліву стопу розверніть назовні.
+
+    2. Розведіть руки в сторони на рівні плечей.
+
+    3. На видиху нахиліть корпус над лівою ногою: ліва рука тягнеться до гомілки, права — вгору. Ноги прямі.
+
+    4. Утримуйте кілька спокійних вдихів і видихів.
+
+    5. На вдиху підніміться й поверніть ногу.
+
+    Потім на інший бік.
+
+    Обидва боки тулуба довгі; рука на гомілці, не на коліні.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Сделайте широкий шаг левой ногой в сторону, левую стопу разверните наружу.
+
+    2. Разведите руки в стороны на уровне плеч.
+
+    3. На выдохе наклоните корпус над левой ногой: левая рука тянется к голени, правая — вверх. Ноги прямые.
+
+    4. Удерживайте несколько спокойных вдохов и выдохов.
+
+    5. На вдохе поднимитесь и верните ногу.
+
+    Затем на другую сторону.
+
+    Обе стороны корпуса длинные; рука на голени, не на колене.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Take a wide step to the left and turn the left foot out.
+
+    2. Open the arms to the sides at shoulder height.
+
+    3. On the exhale, tilt the trunk over the left leg: the left hand reaches for the shin, the right one up. Legs straight.
+
+    4. Hold for a few calm breaths.
+
+    5. On the inhale, come up and step the foot back in.
+
+    Then the other side.
+
+    Both sides of the trunk long; the hand on the shin, not the knee.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Da un paso amplio a la izquierda y gira el pie izquierdo hacia fuera.
+
+    2. Abre los brazos a la altura de los hombros.
+
+    3. Al exhalar, inclina el tronco sobre la pierna izquierda: la mano izquierda hacia la espinilla, la derecha hacia arriba. Piernas rectas.
+
+    4. Mantén unas cuantas respiraciones tranquilas.
+
+    5. Al inhalar, sube y recoge el pie.
+
+    Después al otro lado.
+
+    Ambos lados del tronco largos; la mano en la espinilla, no en la rodilla.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sides: each
+  sets: 1
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 10
+media:
+- file: yoga-triangle.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура в широкій стійці нахиляє корпус над лівою ногою, руки в одну лінію
+    ru-RU: Фигура в широкой стойке наклоняет корпус над левой ногой, руки в одну линию
+    en-US: In a wide stance the figure tilts over the left leg, arms in one line
+    es-ES: En postura amplia, la figura se inclina sobre la pierna izquierda con los brazos en línea
+defaultPhase: main

@@ -1,0 +1,73 @@
+fizol exercise "Warrior I"
+  version 0.3
+  rig humanoid
+
+  # Virabhadrasana I on the left leg: a step back with the right leg as in a reverse lunge, then the
+  # back leg straightens and its heel comes down, the foot turned out; the front knee bends, the arms
+  # rise. Feet stay where they stand (Fizol 0.3.3 plants them); the way out is the lunge's.
+
+  pose start = standing:
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+
+  step "Right leg back, on the left foot" 1s flow:
+    hip_right: abduct 0
+    ankle_right: invert 0
+    hip_right: extend 20
+    knee_right: flex 40
+    ankle_right: plantarflex 30
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Down: the back knee towards the floor" 1.4s settle:
+    knee_right: flex 90
+    hip_left: flex 80
+    knee_left: flex 85
+    ground-lock: foot_left, toes_right
+    weight: foot_left, toes_right
+    balance: dynamic
+
+  step "Back leg straight, heel down, arms up" 3s flow:
+    hip_right: rotate-out 45
+    knee_right: flex 0
+    hip_left: flex 40
+    knee_left: flex 70
+    shoulders: flex 170
+    ground-lock: feet
+    weight: feet
+
+  step "Hold" 5s linear:
+    ground-lock: feet
+    weight: feet
+
+  step "Back onto the ball of the foot, arms down" 2.5s settle:
+    hip_right: rotate-out 0
+    knee_right: flex 90
+    hip_left: flex 80
+    knee_left: flex 85
+    shoulders: flex 0
+    ground-lock: foot_left, toes_right
+    weight: foot_left, toes_right
+
+  step "Up onto the left foot, leg forward" 1.4s drive:
+    hip_left: flex 0
+    knee_left: flex 0
+    hip_right: extend 20
+    knee_right: flex 40
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Foot down beside" 1s settle:
+    hip_right: extend 0
+    knee_right: flex 0
+    ankle_right: plantarflex 0
+    hip_right: abduct 6
+    ankle_right: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 1

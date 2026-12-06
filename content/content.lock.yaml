@@ -247,8 +247,8 @@ items:
   01a24857-ecd1-745e-8e62-95debdfc22f2:
     kind: sessions
     slug: yoga-basics
-    revision: 3
-    hash: d7f433670b6935991b19d5ef039a5bb4a7c27322012a9513f8c5ae151c4c541f
+    revision: 4
+    hash: b4e505e9dca63c474e42401213863bd7e4983ca07eef9402b3b283e176e30fca
   01a24857-ed46-7037-80c9-2337276e812d:
     kind: courses
     slug: yoga-foundations
@@ -279,3 +279,13 @@ items:
     slug: yoga-warrior-2
     revision: 2
     hash: 53ff2d32a69c99b7175be9fae9b3bc3695771a046377be831fbe4ad5acb67350
+  01a24b4a-682f-752f-94fc-5ae6b1456d55:
+    kind: exercises
+    slug: yoga-warrior-1
+    revision: 1
+    hash: 09b5849dcf1fa31eafc789f433038122a2f597d8f2343fdc320866980e854dd6
+  01a24b4a-68ab-71b3-8014-d930b7906b30:
+    kind: exercises
+    slug: yoga-triangle
+    revision: 1
+    hash: da91d678723d4759c16b01fac7d38c1a2bed5f2108cb225075e5e1bf4bb77b3b

@@ -52,3 +52,8 @@ motions:
   yoga-warrior-2:
     camera: front
     fps: 5
+  yoga-warrior-1:
+    fps: 5
+  yoga-triangle:
+    camera: front
+    fps: 5

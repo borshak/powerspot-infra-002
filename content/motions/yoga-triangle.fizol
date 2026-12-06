@@ -1,0 +1,77 @@
+fizol exercise "Triangle pose"
+  version 0.3
+  rig humanoid
+
+  # Trikonasana on the left side: the same side step into a wide stance as warrior II, legs straight.
+  # The trunk tilts over the front leg — the pelvis half-open and hinged, the spine bent sideways
+  # (`spine: abduct`) — the arms in one line, the lower one towards the shin, the upper one up.
+
+  pose start = standing:
+    hip_right: adduct 6
+    ankle_right: evert 6
+    hip_left: abduct 6
+    ankle_left: invert 6
+
+  step "Left leg out to the side, on the right foot" 1.2s flow:
+    hip_left: abduct 25
+    hip_left: rotate-out 45
+    ankle_left: invert 0
+    knee_left: flex 20
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Step down wide" 1.2s settle:
+    knee_left: flex 0
+    ground-lock: feet
+    weight: feet
+    balance: dynamic
+
+  step "Arms out, open the hips" 2s flow:
+    pelvis: twist-left 40
+    spine: twist-right 30
+    shoulders: abduct 90
+    ground-lock: feet
+    weight: feet
+
+  step "Tilt over the front leg" 3s flow:
+    pelvis: hinge 45
+    spine: abduct 35
+    ground-lock: feet
+    weight: feet
+
+  step "Hold" 5s linear:
+    ground-lock: feet
+    weight: feet
+
+  step "Come up, arms down" 3s settle:
+    pelvis: hinge 0
+    spine: abduct 0
+    pelvis: twist-left 0
+    spine: twist-right 0
+    shoulders: abduct 0
+    ground-lock: feet
+    weight: feet
+
+  step "Weight onto the right foot" 1.2s flow:
+    ground-lock: feet
+    weight: foot_right
+    balance: dynamic
+
+  step "Left leg back in, on the right foot" 1.5s flow:
+    hip_left: abduct 6
+    hip_left: rotate-out 0
+    hip_left: flex 25
+    ankle_left: invert 6
+    knee_left: flex 60
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Foot down beside" 1.5s settle:
+    hip_left: flex 0
+    knee_left: flex 0
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 1

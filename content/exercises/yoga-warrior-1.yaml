@@ -1,0 +1,100 @@
+id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
+slug: yoga-warrior-1
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Воїн I (вірабхадрасана I)
+  ru-RU: Воин I (вирабхадрасана I)
+  en-US: Warrior I (Virabhadrasana I)
+  es-ES: Guerrero I (Virabhadrasana I)
+summary:
+  uk-UA: Довгий крок назад, задня нога пряма, переднє коліно зігнуте, руки вгору.
+  ru-RU: Длинный шаг назад, задняя нога прямая, переднее колено согнуто, руки вверх.
+  en-US: A long step back, back leg straight, front knee bent, arms up.
+  es-ES: Un paso largo atrás, pierna trasera recta, rodilla delantera flexionada, brazos arriba.
+description:
+  uk-UA: |-
+    1. Зробіть довгий крок правою ногою назад.
+
+    2. Опустіть праву п'яту, стопу розверніть назовні; права нога пряма.
+
+    3. Зігніть ліве коліно над стопою, підніміть руки вгору.
+
+    4. Утримуйте кілька спокійних вдихів і видихів.
+
+    5. Опустіть руки й поверніть праву ногу до лівої.
+
+    Потім на інший бік.
+
+    Таз дивиться вперед, спина довга.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Сделайте длинный шаг правой ногой назад.
+
+    2. Опустите правую пятку, стопу разверните наружу; правая нога прямая.
+
+    3. Согните левое колено над стопой, поднимите руки вверх.
+
+    4. Удерживайте несколько спокойных вдохов и выдохов.
+
+    5. Опустите руки и верните правую ногу к левой.
+
+    Затем на другую сторону.
+
+    Таз смотрит вперёд, спина длинная.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Take a long step back with the right foot.
+
+    2. Lower the right heel with the foot turned out; the right leg straight.
+
+    3. Bend the left knee over the foot and raise the arms.
+
+    4. Hold for a few calm breaths.
+
+    5. Lower the arms and bring the right foot back beside the left.
+
+    Then the other side.
+
+    Hips face forward, long back.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Da un paso largo atrás con el pie derecho.
+
+    2. Baja el talón derecho con el pie girado hacia fuera; la pierna derecha recta.
+
+    3. Flexiona la rodilla izquierda sobre el pie y sube los brazos.
+
+    4. Mantén unas cuantas respiraciones tranquilas.
+
+    5. Baja los brazos y devuelve el pie derecho junto al izquierdo.
+
+    Después al otro lado.
+
+    La cadera mira al frente, espalda larga.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sides: each
+  sets: 1
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 10
+media:
+- file: yoga-warrior-1.svg
+  kind: animation
+  alt:
+    uk-UA: Фігура робить крок назад, випрямляє задню ногу й піднімає руки
+    ru-RU: Фигура делает шаг назад, выпрямляет заднюю ногу и поднимает руки
+    en-US: The figure steps back, straightens the back leg and raises the arms
+    es-ES: La figura da un paso atrás, estira la pierna trasera y sube los brazos
+defaultPhase: main
