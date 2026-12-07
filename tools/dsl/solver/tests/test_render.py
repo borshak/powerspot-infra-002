@@ -57,8 +57,8 @@ def test_media_follows_the_render_config_and_apng_stays_available(tmp_path, doc)
     assert [p.name for p in (tmp_path / "b").iterdir()] == ["nod.png"]
 
 
-def test_media_is_a_transparent_webm_by_default(tmp_path, doc):
-    """The app's media format: VP9 WebM with its alpha channel (the figure lies over the theme), small."""
+def test_media_is_a_webm_on_the_dark_card_by_default(tmp_path, doc):
+    """The app's media format: VP9 WebM, opaque on the dark card (iPhone Safari drops WebM alpha), small."""
     import json as json_
     import subprocess
 
@@ -73,8 +73,8 @@ def test_media_is_a_transparent_webm_by_default(tmp_path, doc):
     probe = subprocess.run([ffmpeg().replace("ffmpeg", "ffprobe"), "-v", "error", "-print_format", "json", "-show_streams", str(video)], capture_output=True, text=True, check=True)
     stream = json_.loads(probe.stdout)["streams"][0]
     assert stream["codec_name"] == "vp9" and (stream["width"], stream["height"]) == (640, 480)
-    assert stream.get("tags", {}).get("alpha_mode") == "1"  # transparent
-    assert video.stat().st_size < 60 * 1024
+    assert "alpha_mode" not in stream.get("tags", {})  # opaque: the same on every browser
+    assert video.stat().st_size < 30 * 1024
 
 
 def test_close_up_frames_the_region_larger_than_the_full_figure(doc):
@@ -97,3 +97,18 @@ def test_close_up_of_the_hands_draws_palms(doc):
     frame = r.frames["frames"][-1]
     ss, _, _ = strokes(frame, camera_from({"camera": "oblique", "focus": "hands"}, r.rig.raw))
     assert sum(s.fill for s in ss) == 2  # a palm per hand
+
+
+def test_webm_keeps_the_alpha_channel_without_a_background(tmp_path, doc):
+    import json as json_
+    import subprocess
+
+    from fizol_solver import solve_document
+    from fizol_solver.render.common import camera_from
+    from fizol_solver.render.webm import ffmpeg, render_webm
+
+    r = solve_document(doc('  step "Nod" 1s flow:\n    neck: flex 20\n    ground-lock: feet\n'))
+    video = tmp_path / "nod.webm"
+    render_webm(r.frames, camera_from({}), video, background=None)
+    probe = subprocess.run([ffmpeg().replace("ffmpeg", "ffprobe"), "-v", "error", "-print_format", "json", "-show_streams", str(video)], capture_output=True, text=True, check=True)
+    assert json_.loads(probe.stdout)["streams"][0].get("tags", {}).get("alpha_mode") == "1"
