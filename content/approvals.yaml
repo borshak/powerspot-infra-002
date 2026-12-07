@@ -2,147 +2,147 @@ approvals:
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: en-US
-  hash: 3df9f5def7fca8211fdcca4f98ecb2fc0f7be6194d77a7b39f91314cc683c877
+  hash: daeeecb4bb5a8b336a01787806ef3febb1d40d3296569130eb2290af27a8790a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: es-ES
-  hash: dd706a4b45f272b66b4345dafc6f0bb9ccf78e61817540440bea9b715a10f9a0
+  hash: bd061db3ee9b0efd06887f258f5c3e62c1ee05b0bb428dbcd029251e29de1a00
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: ru-RU
-  hash: 9241ee51f86198433bf01dc066bec578663697884770b5020754d01c4943c161
+  hash: 50d87e3166cfb6fde392eeaee20b9f58c94151b5ecec6da72a94e4193950dfc4
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:00:54Z'
 - id: 01a247fa-3556-721d-9922-0b635921887b
   slug: boxing-jab-cross
   locale: uk-UA
-  hash: 9af978bc19e68c26830dc56cc5bca6afd2eb468e40dede133f58324489bea55e
+  hash: e68bb78a95a78235dafd497a81e382c121a797464d7a0afa09779ff13b001e42
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:00:41Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: en-US
-  hash: 3e1de29ca77c60b8d783a9cc252ce2f37a40c6b22509a90c9b93539a212e26f1
+  hash: b7afee3e892d00eac4652194cac6c1a817160965044b836c412862669ecf89bb
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: es-ES
-  hash: ab17a6eadcb63d320e3817984a50f7468725e7dbfa7d7e2e99c3d1642091a0b1
+  hash: 1cd2fe48d93cc6900464a792b3d3f591bec19fde51601a6bfc2a2a586178ef8a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: ru-RU
-  hash: 736b6bc3ed28f8544ec3f7b2b0d1dc956c3e984d8d528f4c50feca61aef4c7d5
+  hash: b6c4aba543e707027b5630fe36b3a935358d2957fe2255286116cdb5619c173b
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:00:54Z'
 - id: 01a247fa-35d1-71a3-86df-3b2bf8baa129
   slug: boxing-lead-hook
   locale: uk-UA
-  hash: 10e3683b5c9a341e6ae0e911f71a37bc0854782ba8c7e8d8dfffcc086df6aabc
+  hash: 2ff67ffdd9603539feb9bd3a7af7e02a4ec7d52c5b82c2fa295e54b2de3bf90d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: en-US
-  hash: 8ffacd159a00881e3bdcabe803e22b0df058a863fe53ee2ab52aacbb61fd9b86
+  hash: 0227d75871b5cc99cb1f85946a9888dd2fa384eff9ef912f1a2246491fd696c8
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: es-ES
-  hash: 71f2129dd82f6085108fd5171f3990dac3a6c43bd214f8f7092dfd39be4228e9
+  hash: d9733aa3f3d5c02e33cad32b54f91b51c6a371ff164b1375c6fc6e5c9972074d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: ru-RU
-  hash: 127be78290c6069f73cc96a10e1c353b7b6c1df08186a07888ab495074a47add
+  hash: 11a4d933a5715e4d17b379a61d7bf7d8181a422ff497ec0a412d9c5ab8d4eaf6
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-364a-735f-bb7c-0a36bc00abae
   slug: boxing-rear-uppercut
   locale: uk-UA
-  hash: fce866c08070a89700ee2ae588b511da9fb1dff54ac55df3110b2f27448a88bc
+  hash: 97ddc96c4dff3c9037753423ca2f3431ea2437737ca9d5d93b565d3fd7c43b96
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: en-US
-  hash: e6878ce528c0e2c4344f654351d9f4a9047df9f8d47af488f4f905c447d57b2d
+  hash: fe7c2c6fba442c3631e91e272014e041ceb72552a1b15caf53ac557bdd808889
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: es-ES
-  hash: 5481a4ccbbf69380c3af12dac1b5e3a0fe5267fab596c0534650695e54bcc961
+  hash: 7d6fec77c3af3377fc2294358cb73ccf8a84b691a653054636b60c13e020cf87
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: ru-RU
-  hash: 7198e7f96593f07031c9f54f7b7c7a47a9235d1c1e8fd7051651d50cab499692
+  hash: b89d4365f13382da0dfdeaa5bfa46f7c568c33f98c9eca360232820c015a3b1d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-9099d494fd8f
   slug: cat-cow
   locale: uk-UA
-  hash: ac5d6227621ac77e304daaddbc1b2b7f216a1eccac931cb1d9942dc9ce9f8715
+  hash: 5d76168652ae2cbf667ae31c6109269dd72bc358d84968346dae1c8a36868735
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: en-US
-  hash: 8f4f580ed2ad2fbc6358ec8017300069be38898d2f9620a4eeeadc664ccfb84a
+  hash: 0c1ef33863a5f0e290aaf6a9e66f323b52ff94d578fe1c50a68a825b3bd8f843
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: es-ES
-  hash: 6d81cf2bfadadb1f43a30e05fb44cad45ec32d50b05f927f19449305add17d59
+  hash: 40a57c6f08b01cacf389e27c76716b28c6663226d62dceac4c51a03fef7539f4
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: ru-RU
-  hash: 1912cca085513461a54c1d44dcbed53e4cfc0752a0ee5dd21d55451436b9de25
+  hash: b9bef261dca430c3d94d62765d8e0d28b409d7af7272fcc0b42ce723a6317f2e
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909bbcf13801
   slug: childs-pose
   locale: uk-UA
-  hash: 69ee274661dee4a4ffcb50f74955cf317ebfa24557a0dc11965fce454ce8b298
+  hash: 3d4bcac5e2a3be7a17e400c822c949973c8bd3a4d561701851c40aaf450f97ae
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: en-US
-  hash: e8b3cee101a9617d0f9af060f71fa9fa4d9c8f374189063406e0e1eb97ef4984
+  hash: 08db582e9df80228e95335b5cdb0ea919660daf57a440febdbc33b7074225398
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: es-ES
-  hash: de1f76325c97d7a499bf49f66cc27726835e7dd77a9f209a93a5b42b9a9140e5
+  hash: 9051b2d12a8ca5a69e4a5db8183123128cb80bd7c534053a92805ad2dfd3d926
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: ru-RU
-  hash: b994f1cf0884fe6fcd27866b98896ef69e593ae4903489cb2f92573ce399fbbb
+  hash: 1992efa61bdaae961970dd9fe498f7cb5fbec4e7e683ca744d384c492b87015a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909af3b525f1
   slug: deep-squat-hold
   locale: uk-UA
-  hash: bf7523709b4c86b80a21b77f289d9404fa5ff09fed3a5289e9ea3b655492b368
+  hash: 7edef14e93b0b6aa09ebfdc0ee14e1d87ba185a7a9e1edf28418fb29e79e3eff
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7da0a4758f
   slug: desk-break
   locale: en-US
@@ -170,27 +170,27 @@ approvals:
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: en-US
-  hash: afca2a88f4bcd1d846c83fd1ac7385ac0efdd84f5d2cded7f71f526ddd0e8423
+  hash: 566fe570f9aa2793fdea0c78b911d6f5c5fd026e0bfb6b74ecd8c2839a9b0161
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: es-ES
-  hash: 4ae6c031c48e47b6d7dda16fab7771344000482bf240cf7247fb43f48d825205
+  hash: 0838ac163c89a2c2c22e5dd5f45ca67b1d2ba903f0854d013aa033e533619351
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: ru-RU
-  hash: a18ff0f986055d66b4e936cdc26cc9e6369c253b677898e328c9c95165abcd09
+  hash: 794fc75e6074fdb266ac038bd5eea637c733d25d4976f15a717948222524b783
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-9097f302577e
   slug: forward-fold
   locale: uk-UA
-  hash: 69f5ea9304e96da03239951911ca441a40fd65065b6ff6eb00f6b3f6d1a6c061
+  hash: a9487855497ba268d705e3fc7ae871fe212ae396bd7f04d18e1cd1666b76c690
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7f1d558c56
   slug: foundations
   locale: en-US
@@ -266,51 +266,51 @@ approvals:
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: en-US
-  hash: 1325dd9433d3469e62a1e5229f83ebca6cad1d20e764ceab8c5dbacd5109e067
+  hash: 8ab8f36d2601939898c29a1f19c331077c78454e228554b12f81038c56756fbd
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: es-ES
-  hash: 7f209a6df9735a3d0da5470a0b7f44416f20e074703843ae6c87a777753378b5
+  hash: 40c47b447134c157f51c7d122f3d1099598a181595becea19768a7ac29c93217
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: ru-RU
-  hash: e19fac23497c4079713ee2b31f2c9355de42066bfbe8f25860884109e1a3bddd
+  hash: ff3b0059e20f168e84a2f08717b9835048b37b05bf1a78953c81c2dd64e0e5bc
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-234e-7730-92d7-60302c5d9504
   slug: general-fitness-calf-raise
   locale: uk-UA
-  hash: 1e3b87285f3d2fbf6804e99e49c271ed7d332ab51e11e838bd099f150e613619
+  hash: 8147628aafa26e550a89b2fafeac1691fb3f4d6d7e706a8b7adc1cb74f8837c0
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: en-US
-  hash: 9ca04eb3c089fbb84444b2f5d8f5897e362837e7b33d70b496350933d4a69b8b
+  hash: 95cddb8c7280cadbf4abae2e61898e9dba8863df6c3518295e02ab603cc4238f
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: es-ES
-  hash: c3782c4d1c820a279ce2b53bbae4f0b4ffe309a677a8d9204ecd639168cfd5c4
+  hash: 4b03a3b8d9e2aa7b14fa19736fe29ef7b34bc8dde0dca89f2d51b7730d7c2cef
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: ru-RU
-  hash: d4ae45f3f5435333cfe7a387d8157075a63e54d9b94da5a7e9469b5282f8e3a3
+  hash: 21a6bc923ff3b49e9f73cb87554d687578c763421c967cf83883710858e0894a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
   slug: general-fitness-forearm-plank
   locale: uk-UA
-  hash: 535ea808bbd0de8fe4b0c89032f140b7e5a936458aef031fde7f77b71028f9cd
+  hash: c8847e175521a39c7762b855cb34be016bd02a2c1210f1b83185b130c6615e44
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-24d4-70e4-9f4b-eb31f8763528
   slug: general-fitness-foundations
   locale: en-US
@@ -338,195 +338,195 @@ approvals:
 - id: 01a24878-be82-700f-8e29-317030b07196
   slug: general-fitness-glute-bridge
   locale: en-US
-  hash: 609b9677b2ee73862a5481480a4e8de1cfaa0d9862b2501acec276d2c20ca48d
+  hash: 505331ca1e4113446f0933c1e9ff8065dc7163af9dc66646207662e2580e21c1
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24878-be82-700f-8e29-317030b07196
   slug: general-fitness-glute-bridge
   locale: es-ES
-  hash: 329a21289db6a4c6aa60a2a67c3918c36d533d85c6983af989cf02c0cdfc792b
+  hash: 0b999e4ae8ecb5725d70b3cc333fe786a965e791ee5d71d6069622458e5b9067
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24878-be82-700f-8e29-317030b07196
   slug: general-fitness-glute-bridge
   locale: ru-RU
-  hash: 7de9513ae0e17afaa700f9ddda8c499fb80b8d331bea4b151c46729d022bf4bf
+  hash: 14f295708189fc56914d9a7570564fce8c47363bfa22b2279c291893563063ee
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24878-be82-700f-8e29-317030b07196
   slug: general-fitness-glute-bridge
   locale: uk-UA
-  hash: 811a0e7fbe5bea4820831dda7bd2ee1defdd92214c813f7d13e4a261ff168930
+  hash: ddf1c2d539de0a8b071520b00c10c1392102a5188cabc20d3ee52f33e1a8c45e
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
   slug: general-fitness-high-knee-march
   locale: en-US
-  hash: 78f028fdb0003795e161270ad2d8ba596feea94e4ebd331ea9306debca7af30b
+  hash: 62e169e4402c296d73771cd46749771f1807fa1906a4192160c51a724fe0ebfa
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
   slug: general-fitness-high-knee-march
   locale: es-ES
-  hash: d4409c30dd5ae9f92312bece739d2882937a28105420e593bf328baff489d897
+  hash: c5035a075605c7845ac81151c05b2c55e173d84ff80d09b4a0932cd79301912d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
   slug: general-fitness-high-knee-march
   locale: ru-RU
-  hash: 4b3be42f166b554e07a22adf457d3c4ef1063e2a79cb900d37f29427af6b4143
+  hash: 575d583526781c8420598e30acb8a6528728c262dfd3180dfbf1241416c6da53
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
   slug: general-fitness-high-knee-march
   locale: uk-UA
-  hash: c76a77419191099c298b6448b4472aefa80044f34609e65d082aad58f045e646
+  hash: 40bf699ffba649f1f732c412848fbe6d3544426d369b140141b2bbf7f5a14b35
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: en-US
-  hash: b33e1802b93f4ed2abbcc46bdb1d3296266b885a5bf56a6be490ed3374e7bdf6
+  hash: dd69c466fe3389a12ede6544230a8704fa6e66af72a288c7e8a9bfbf4e1e3fea
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: es-ES
-  hash: 64027c39e8b1c475861f2a92c7bf3d65bd59e3c6d0af20dc937f66642c2ba42b
+  hash: 58e9c055bef1e0e93b030bce0f6c3a5e9bdc37a3c1aeeae829c894b6dbe98629
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: ru-RU
-  hash: 34415e1184aa11306fa1d838afae62fd163f9b13050eddc9e9697d06f1d77992
+  hash: eeb44e19ed202233f311f0e71b69b8763599cab246c181636d26a82e59e0c732
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-22cb-76db-a88a-40300026d589
   slug: general-fitness-knee-push-up
   locale: uk-UA
-  hash: 414b3a62addd4cbba3f6374b987193ec864af2f9da68d971d3f5f8805e46754b
+  hash: fdf40fc97263129aca346cd83cc1b043ba7083e7b5ba9ecc99d90cfc68aae875
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24864-a9c5-7207-bc61-e7611008a6b3
   slug: general-fitness-push-up
   locale: en-US
-  hash: 84e2c985a06172182aa428ab9176a309369fa51b83e4e46e949d314cf8f3e94e
+  hash: 2593b378f46cbccd728d9d678f1b32ecf5ea1c1d6e64f60d0a7d541013a3f14f
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24864-a9c5-7207-bc61-e7611008a6b3
   slug: general-fitness-push-up
   locale: es-ES
-  hash: 39aaf61a70548d033a619f26432f75a9ffc6b8bab98db10bb5324d466b27eb7c
+  hash: ae7ab608a2cd957b218479244db5b9cf5d964ba2b18693c6fa7fe7e4ab08a0a6
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24864-a9c5-7207-bc61-e7611008a6b3
   slug: general-fitness-push-up
   locale: ru-RU
-  hash: 05b53d1011c3d66b44136800349b10c4b457ed92198c18cb0b3f96f57231304e
+  hash: 5e3ca10ea1f16b283a80711f39e8195daa4f733e217386dc69d3e72aff3777d7
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24864-a9c5-7207-bc61-e7611008a6b3
   slug: general-fitness-push-up
   locale: uk-UA
-  hash: 34335cf9b0fcc4fe63c4c3983fc514c24e82666d80f418810bf1135055f83585
+  hash: 9911c29613b2a5cd92cfffc89640c9d9c5e3b1916a8bd412a673d9d883c84c1d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
   slug: general-fitness-reverse-lunge
   locale: en-US
-  hash: ffb062c54e752603befbab12a76a9d6e245e766f0c1a9ef2fbf5757e69f70407
+  hash: adc0cfe5bf1452a6324f8885380f763f762160524bbe1b598974d946cd3594e9
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
   slug: general-fitness-reverse-lunge
   locale: es-ES
-  hash: f08bb38c00412ee1ba70a99fe85f736a98efcea5736dd9a201e7360981bbd00c
+  hash: bb62a5f7480e46e57c496b5127061515ccb7adf7b1b485ce59c5d57b1b547f7d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
   slug: general-fitness-reverse-lunge
   locale: ru-RU
-  hash: 4f9d3d383365ce8e675a905fd33584bc420bc23fe54d231000cd192c4e945cbd
+  hash: 32453b290c1ccaeaa0c9f381d278a7fb0fa5cb7fa9f5c50500c9c8bd3b89c504
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a2486e-cd27-70f0-b5a9-3167a9173dc1
   slug: general-fitness-reverse-lunge
   locale: uk-UA
-  hash: 873ff205ca9fdda19431d4da2b73eeb8670aefd9850ec9a9a6cd59feda8293be
+  hash: b8fc260814cbb561c38b2c4863f785c950a027cb47ce4f9a45bcfb8ddc916f24
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: en-US
-  hash: dffc3bee961286feec403371a5e9f74a2a24a40297b008693a11c5fcda3b5880
+  hash: 39b7593da98f239ca1cab00f3bd0f23e7a453acde29071ae983f2876a39b591a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: es-ES
-  hash: c5335a4608b439a081bd0e180e5e76a59761cd754056e71d40b464d063fb3c9e
+  hash: 4d23d490962d2893ff90a06f22f1b38f3376b6584a1fd2f4df1d4eaa47f32abf
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: ru-RU
-  hash: 3853ee75053e5e1dc9e7007798ceeb555387c138e021c6c99e667984c9dace97
+  hash: 43b02ca6ccd084a2b688541b4e8dfab6bb82cb805e527f9a3a20e95160fdfb47
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
   slug: general-fitness-squat
   locale: uk-UA
-  hash: bb9949b5f70d2f8daf6c176599c0d0ca0173fbf6e55ba85c646a4aae78bcc55a
+  hash: 250a688959af17a30b10b22c9950720baffc0241f0f4b979e89b28925a1b358e
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: en-US
-  hash: 2677fd0d1f46a51f42de52121fbebb5c79c3e6c4e49196231ff2c2ab8b2bfaef
+  hash: 186485f6cbbd056340e3eb1b7c448620032e5ede192fea39000ef9acbabb65ba
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: es-ES
-  hash: ad1e44f855a233e04f7108ea54fd593738369f7cec66678a345a68aea4d40256
+  hash: 3b7dc173a363c20ea00b7651bc94e9aa2571a2384653fd39a59f673d18c45614
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: ru-RU
-  hash: a8598e8e00e7c8795d42df0f48e5a6624948f0664a2f0ffd0ecbaca3f0c27b6f
+  hash: bb486259c28993078f4f474f777f8cd6601258f50967179a286016479c5109f1
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90981c2406b1
   slug: half-forward-fold
   locale: uk-UA
-  hash: 3ca3e78ad645a6c89ccec61e7fc79b1188d0526bff80b3a435a6c9fc76d617bf
+  hash: 2cf27172aefb1aeec10adba351da2a7daa00bc8600f355c031a7f5b205cc3990
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: en-US
-  hash: a102762f3f8d674d49dc8fff18021698d1e39ed31e4f2589183669a27d2dd9f7
+  hash: ae4d3b3eb7582e58e357367d9929674df045dd452f74433668fef0d21b3c98d2
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: es-ES
-  hash: fca3fbf6f489fb8e9c8adf3fedcbf1f6cbd10bae2e9d7db9690dae03a11618df
+  hash: c4eca4967f2afdbdc29bbdc6918f4fb2ea904bea3519fe94bd2eebfa3acb309e
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: ru-RU
-  hash: 52947598593c802e426cdb3809811f5c7340b50f07303d4e7c51699aad48f3ae
+  hash: 4b9ea0d7de2b798808c52d6d0bf9c0a6dcb36ecdb399c5b9b983ecb8221dedd3
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90969ca47877
   slug: hip-circles
   locale: uk-UA
-  hash: 7c9d6951bcb4096ad34954ee4c69cc727174c12d4895abe8401a0d845de3a738
+  hash: 7f7a4d0976430a711d499f75cb177fe7f322c90850b7c8110d58241c1ad471eb
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc87-71e1-8cfe-ea7e80105923
   slug: hips-break
   locale: en-US
@@ -626,147 +626,147 @@ approvals:
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: en-US
-  hash: 4019808066f9ad5c6aae27141f23b69429d2110e6d820ba3198273499e7d4e48
+  hash: 52c2405d085bf4f3f0969e59c84899db6acbea38f38052e1c218f9b7ebb69b1a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: es-ES
-  hash: cc8dbe36a712cedf2836611fb4cc897f37ba7de92869568e00b8730fa7272c21
+  hash: ee89e822b6651e8db94978d53466621637e9331db24304b93f5961a21115f625
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: ru-RU
-  hash: d88cf5915bfc62208b2b9cfe83a764964a1dc14683fc965b03c74665079173cd
+  hash: 315ceac5df68cc5a7e1f43805c55b406e337a7d1e839100389070dd112a47aad
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0c44-7274-99ba-c380df359a68
   slug: kettlebell-long-cycle-jerk
   locale: uk-UA
-  hash: a0c9b101d1d5fa0000f71d888148d80285c544835f99ff88952db3f5f662a8b5
+  hash: 5dff0ba6ba0cb355c710bae2a5fdb5ba0facf49db0f95335d31a63dc85c8bf05
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: en-US
-  hash: f05b660d7ba0a89b79ec3dcad7802b1e245fa1e0b66119e711e9dbe8f0a47f79
+  hash: 1774c6457a2e72e907f146f8f2d0bb03c3b2664a76a176e5a9b8b8163b36ea43
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: es-ES
-  hash: dbe73159b8223c39d6a2f636618d2c767eb8b1d5903d04d79982f5648ea5eb88
+  hash: 7b5b399e240ab8cb7fce03edd90ec4125fe0703e9a1410ce97553bd5ed51f86c
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: ru-RU
-  hash: 96737e4354d8a458fa707c9d50a425bccba832c98b9b774b419b7d0f8f684034
+  hash: 74b31957b5d74717c875c8418cee3938149e1288b46b5321fc09df426f42dd5d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0bce-7340-9596-5dff859d86a0
   slug: kettlebell-long-cycle-press
   locale: uk-UA
-  hash: b5071a9e64c07870042bca4ace4edf3016244d60727a51647e2175923cfa870f
+  hash: aab80d63ec8d26bac49f481375ade57434cccb9bd142dc118f8d118dbc4c3188
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: en-US
-  hash: 10a9cbec6a27abefe4f321e696ee5046040f3c78cc653e7be329c094ac1695bb
+  hash: 8a9ae55874b5061a76fe1fb42b7f0dad47733bc1b504048e99c504445afda948
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: es-ES
-  hash: e8e573d0c71dcb5e7b9cbec8b83418b80e25e0e048d793e73428473b829b9ac7
+  hash: d1236f84a3e62b1a4ff6e74c99850ada790fb685760531c2a619b90512a3ab21
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: ru-RU
-  hash: 0216aa03fec2f45c26f1986a50ca77591874aae42a40c729933d97fd54389d2f
+  hash: 82ac8eeb9821f12b70a889f1e81f672688981e1eb19209d325a90e2f74263cac
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
   slug: kettlebell-long-cycle-squat
   locale: uk-UA
-  hash: eb13108645b580aacb8089d623f0dd712a07026bd52771fcbe210c0632213771
+  hash: 65a6879c62d039b1473c45b3d11c66f6b2759e9919d8581f0538b991bf5b2ec3
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: en-US
-  hash: e1029c0e811996cbfd171dc271c91081e97984f6949a31818580e6f63e1085ef
+  hash: e15725b56e4ebf008e36d7075d5c7d861e314cfbf62f93ebb403a826640b8a3a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: es-ES
-  hash: b3718e0e2a65358ed5a51baf5e4eb4747deaea19c88015d27cfb38ec1f01190f
+  hash: 3aec096c89d007eb7e4bcdedd3e6200160af9871350e99accdb212fee7624912
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: ru-RU
-  hash: 20d9f52f4a8c46342ed329a70100ccc3b08dc408c1658a561b9fb6edccc8551f
+  hash: 728e924df409f731031295b01e48e7fe6742723b21bcef26fe7138f60467e4aa
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0cc7-75f5-a11e-0c6070a17d0b
   slug: kettlebell-snatch
   locale: uk-UA
-  hash: 13d62966dd326e9d16fcd304e2e0e452605d74854e0d8c9e0eec1fb9a395c604
+  hash: 8d743d9840f21d94ac840f8925ff6e9d208ccab46cc85f263c57e9c53de49289
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: en-US
-  hash: cd1ab096c138797990287b9279180b518ec1cbbc21e13beac60fd43084defa4b
+  hash: 793b4ef8ec658c5b0dca139847882f4b9e75e82cb7b56e0c58ebc17ba7608e79
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: es-ES
-  hash: c83a2be75787d4b88e3d34d142d5aa7f91e7d018fc26021cd8461e35273071ff
+  hash: 1ae9b099348cfcc339ab87e897628aeca3e6e669eb68a759742fff1c4de26b21
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: ru-RU
-  hash: 21c4be036dcf75e1acb1335c8d9d0c82d8924a5d5f32974359fe9f01c1a16856
+  hash: 4dab11942f11b948efbd186c5b7804deef749f2afea55b5f2336bff25f536f80
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24776-2819-72ae-8a78-1b200186b4a5
   slug: kettlebell-swing
   locale: uk-UA
-  hash: 579b777f99e7f70b0d63ad92c892d68312e5f8abb9ec7bac3f67386d7d7feeae
+  hash: 030bce501056fd4ff231c428285587652b41f33c08caf79a9e39ed221dd91658
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: en-US
-  hash: d4ab5e0903afca6c03d7339d402c93ed1b929d9e2655a4c24b8e96b414e92c28
+  hash: 7f975b85d244d34fff4d2c8d15d5b98604beddb7495a6de6f3e79e0a529f1249
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: es-ES
-  hash: d0e8e92c2df99420a6d418dcfcb65765a7e742e3632c281bd5c44669643e4d55
+  hash: 34ad25e37f57a40a6fbe5a434b7b6c1db4027f1cbd8a8d39300a02544634b129
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: ru-RU
-  hash: 84a76b83c6f2ab2997acba2c5682582100db78e24f41374afe2fe72993236a52
+  hash: 778e888b4ea24ef4ec67fdcfe1aa2b1d48cb1b4b6abe215cfd4700a9a9b57058
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0adf-701d-8f90-33f7c087f580
   slug: kettlebell-turkish-get-up
   locale: uk-UA
-  hash: 541153a4e91a2704ad996c544bcec3fd0aa9c35a966978fb64a0988d59cbd3ae
+  hash: f27dc168a74d593efe25aa4dd58cc4035d1337e2fc266fe684a7dfd5fff521e0
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24756-0a69-76eb-a448-6fbe095c128f
   slug: kettlebells
   locale: en-US
@@ -842,51 +842,51 @@ approvals:
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: en-US
-  hash: 46eccfff3ae7da2f5aaa093338eb294684f9bc82bc53204e13f2e3ecda993ce6
+  hash: 52461ad4463c37cd8faccd27a2c0f62c92c280ee9d92484e36a08f9fef109251
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: es-ES
-  hash: 65c16ba4cccc0ea167591e52001eb79d48e76e1aba124f3db5cac0be1436ff8c
+  hash: 42598da949fa477525c4b442aedcd36b763325a13151837032fb83540a9dd9db
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: ru-RU
-  hash: 73d34ce7d8ebc9ba54aa22a1fce61754e0c3051480e8054dc9f763161f74da41
+  hash: f6ddb45d7578254a3ae13192d01189a074b2a6644fd7391762bc50814d5867f6
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-36c6-73c3-9f27-75ca76fb6096
   slug: kickboxing-front-kick
   locale: uk-UA
-  hash: f33d78769cdca724aab7ea79318ad6efa0c268d40728d3eb23b8fe4f26da599d
+  hash: 69d5f34c3a04d8d390bc2726b849f92c7af0390beee0c4f4e38413ba6922e347
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: en-US
-  hash: 2e6abbc5ed314c9e21e095153a3c65c8a0868058ffe5dfb4975892c576fbeedf
+  hash: 6e73497d715f4eab0ce33088794c6a53f9f28a8ed295204eb192d39a3e77e0b3
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: es-ES
-  hash: cd59c858835438640b520738a2d452dac74c4ff1d312ae792fd80735b48ac610
+  hash: 34576da1cec70c08581981cc4507d175b0c0082ef928a7e29d145198730b843a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: ru-RU
-  hash: 4cd48c5502df842602235819cef8a5393c238244b17d7c193bec3c960d04799e
+  hash: 91fa088fb59f0c78119da143ca3d9dd9a3342efd3340f8a13612b72585ad3ed2
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24822-4957-7751-b060-144d811a29b8
   slug: kickboxing-roundhouse-kick
   locale: uk-UA
-  hash: 3f69db4482d3ca47a881ad7dbcf111bff504d38f40480b785c93c40806f279d4
+  hash: 28e8e99f8e8bc0155f0b4268d5d9ecadbfad520bae5a024527666a509b6e13d3
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-34d9-7295-b423-aa52b2608b16
   slug: martial-arts
   locale: en-US
@@ -986,99 +986,99 @@ approvals:
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: en-US
-  hash: 82583aca87f6c2fe5e46d5842d23f775db1fdd9027c106d8df6431b460a438c6
+  hash: 16ceac2ee2e494668573c1e01df4f44680533f95a960005ea3d9d68977153c7a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: es-ES
-  hash: 44d1f31a2348fef9cb25287a855148ddf6224934c2f8ce0af3d3409b92b87145
+  hash: af7a7f9ec2cd439be26d26bfc7ccc1a079fac1a0104322483688d055da7eda82
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: ru-RU
-  hash: 00368265b2653a7aa8f3c610df6492596d3c757674b3f74219f7d39549c3cc84
+  hash: 745286ea6f6cd679691936bc3a9c6899cddd2464366361227427388b89357ffd
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-37c0-7662-b8db-d84ea00508a7
   slug: muay-thai-horizontal-elbow
   locale: uk-UA
-  hash: 38697dc117cd34849286cd63e986e672ca84cad985cf6936981e13b5d96c64dc
+  hash: 9b8cc2c582184f14a1c9c1230369cb73ce41439544a8eedd1d996b2ae6f1c055
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: en-US
-  hash: 99c3c957f3cc1ef9766ce7067ff1788980c7b353365dc9cacb4654a5433d92e4
+  hash: b062efea57e6830b71939c9f3ed779a7807f1d08c50dca7491c5dad942720532
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: es-ES
-  hash: bdbed30307e918822ee7e5b7487c0ab484dba219a2ff060c14099e4c8aceec7b
+  hash: 893f1ec2bbee6385e511a64ac6a65dc3565a9e06a89ee541fc22523ff4bacebe
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: ru-RU
-  hash: 8e2d3cdde5f0f54a59e548f7983321aea17aba2f948905e0aab1ea534e76898c
+  hash: a7ea01bf0876dc53965872bb4298828cbd48cdb6e8561e33761088f1e93984f8
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a247fa-3742-7755-a43d-3e44c01ed721
   slug: muay-thai-knee-strike
   locale: uk-UA
-  hash: b283114b46159e6a71983f4d70a12225a3afe1e3c381e9f41cadc7f8c6bf8970
+  hash: 9845a8ccb477365e47cd69c89f7bda98c8b310547facde940c7fc0d7cc97042f
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: en-US
-  hash: 89fbe72cd85a63135a04669c0e6e4e55b04fb336d7c32e5d84765b518ea85516
+  hash: b50a74ed883d21e088983dcaf2145f6514eb6c241027d99932269b193690f5f2
   by: borshak
-  at: '2026-12-05T13:58:25Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: es-ES
-  hash: 4d8a7ec635cd3877d23a5a537b20e724a1373f9e16ace935f829a0d7f94b89a3
+  hash: 7ca923ed778809bf559c133fa483c96334d10c7c9e98cedcd54022efacef9f46
   by: borshak
-  at: '2026-12-05T13:58:25Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: ru-RU
-  hash: 45dbae5627392233291708ca143f6049436a584dd85d27c97efa6867329f87b6
+  hash: eaf75e39274703c5ac039491c90c4424c6f59f6cd426c08f7075805ff2ead393
   by: borshak
-  at: '2026-12-05T13:58:24Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909413001ff3
   slug: neck-rolls
   locale: uk-UA
-  hash: 4096868b1eaf536787d26667e3adce01a8376c0c865b0634b31845c10ca7412f
+  hash: b7e8c37b28564f2df85212d4e238ed7b42144c97fbc6659dabf3441f72118513
   by: borshak
-  at: '2026-12-05T13:58:24Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: en-US
-  hash: 82e0f85e1012818b49d8e8fe6ebea36c826bd66c56946269a6ba0de7fe04bb13
+  hash: 0ab352fd4b790a2ee0642df3c1c8104497f9b41fb13e1871b244bde3d73f7a02
   by: borshak
-  at: '2026-12-05T13:58:25Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: es-ES
-  hash: 137c6c2b10e9955fa335449b8bd7aa1c320c134e955dfba37b91a8459c53ea7e
+  hash: af8692cc6d0d7050f91eed5cc9f51f9fad4e69d3b29273667b95e1d45759d4e4
   by: borshak
-  at: '2026-12-05T13:58:25Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: ru-RU
-  hash: 2e5ad846ceba2113af1e17d0e3541857dd3a702961bdcd7987fb7e491ffebc52
+  hash: 6afb7202bbe4140ce3d768a0ff0b9a29622e5feb239cf4831ce320cf840d51f7
   by: borshak
-  at: '2026-12-05T13:58:24Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-90956b4cf191
   slug: shoulder-circles
   locale: uk-UA
-  hash: 185bd1c05b4fdcb60492c4008073fab6881dffb25ee2fd04695bc532729b94aa
+  hash: 55dfe4eef47de2feae909238bc3511837628a917c3d1b74dd4e17b8c54ad9d91
   by: borshak
-  at: '2026-12-05T13:58:24Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a227b5-dc86-75ea-92fa-909304798efd
   slug: stretching
   locale: en-US
@@ -1274,123 +1274,123 @@ approvals:
 - id: 01a24bc5-f221-73e4-ac61-3bdeb2064657
   slug: weapons-karambit
   locale: en-US
-  hash: ab763e4ec294d2b10838be7b4e178d1862b39dea391ed89ecc834e38c20220b2
+  hash: bd3b1f0260a096b79084fa7fc502cf6a1afd21a8e04b184067f8082ed6a5c03a
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-f221-73e4-ac61-3bdeb2064657
   slug: weapons-karambit
   locale: es-ES
-  hash: 7d6c3e6a4e6f73497c6ec78edfccd560ac86b76eb91e1fc4da26b3575cb813eb
+  hash: 449dbf0d280f571b16b5b08bf0c24a5107ecb9eb386abc0c711727e67930a1f5
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-f221-73e4-ac61-3bdeb2064657
   slug: weapons-karambit
   locale: ru-RU
-  hash: 6262a22f2e373d5afb67f207d7be06acd9ef57b96efc43bb1c4b21c498813485
+  hash: 9a72e58583943583c1fed48686593380fb89328e0a03fed9c4cdd7252aef2d48
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-f221-73e4-ac61-3bdeb2064657
   slug: weapons-karambit
   locale: uk-UA
-  hash: 71e09f2b4a92802f1413377f6b4ea71d5caf2a6375df9635886a0d558b2bb5b0
+  hash: a88326bbb713b936022759a177a61c7d33883b67ba2a2c1d16c05705b5a348d4
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-efb7-72f5-aea1-cdd8e2df1cb4
   slug: weapons-knife-five-angles
   locale: en-US
-  hash: 51121f1f64ea1dc42d0d63eafb6fe3fc429d238dca8ad37f03c97da62004b27a
+  hash: 08496f7bb53a335a64624cbff5c12d94d35743725983b662e6d901b555596178
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-efb7-72f5-aea1-cdd8e2df1cb4
   slug: weapons-knife-five-angles
   locale: es-ES
-  hash: c06fe5651c850137d7f53902fd31745c3c3f806d1f7cfaf2d4582d61f6948c75
+  hash: 9bce6755ab14ed1d7a4e551b4784937289175d2ec2419b8f26be6b458861a332
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-efb7-72f5-aea1-cdd8e2df1cb4
   slug: weapons-knife-five-angles
   locale: ru-RU
-  hash: 690706cf018540fbc2c7c4eef58d0d849721e94fe7720897fde6f2e94863a920
+  hash: eae6382b6f8eb7d9d1d6dd638fa1022e4a33daf83effa8dd8ef3bb5fc99bd411
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-efb7-72f5-aea1-cdd8e2df1cb4
   slug: weapons-knife-five-angles
   locale: uk-UA
-  hash: 51df160c494dcd1b085c0b645480187ac000fb072514780469b529f61ad7be49
+  hash: 8c0dcc738b5c7b4d2bd4e28bf36cc8359b961c24d988a738cee9863ab366e8f0
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-f093-725d-b9f9-68ef3bc3c790
   slug: weapons-knife-reverse-grip
   locale: en-US
-  hash: 7e8e1ed26838eb9fb692542ae325bcc6bcc212f3e89d635b14f94e591afe49cb
+  hash: fc111492ac1943ba1069a2924ebac651c1c1c7d8331a5e032818cb931576b988
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-f093-725d-b9f9-68ef3bc3c790
   slug: weapons-knife-reverse-grip
   locale: es-ES
-  hash: 321aeecefdae1c0c862ee63e5461073d1153bc015a9fd893a32f8d85c4079c8e
+  hash: 2b08164413b50d93b3358004da6e8a181b06f4132b2cf467ba564d06309f2f07
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-f093-725d-b9f9-68ef3bc3c790
   slug: weapons-knife-reverse-grip
   locale: ru-RU
-  hash: 1e6b4afe27423ef0ca44855ed4e0f1c051135c7ba1bfb6bda0c58d6a4ff7ed06
+  hash: 0f0fbc710e4a78940ef1819118afa437448e35eb5008b5589c4ebd3174ecf5be
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-f093-725d-b9f9-68ef3bc3c790
   slug: weapons-knife-reverse-grip
   locale: uk-UA
-  hash: c5d46ce6932ef48f5c9cc5fd06964593f35671d07fe0a2543883392749359528
+  hash: 5a20c46182662c55e2e200673d9fa15c3c94bc0811897322a96a3bd34303c7bb
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-eecf-704d-b3da-3bd999cff9fb
   slug: weapons-machete-five-angles
   locale: en-US
-  hash: 3addcb46c48780a3131e4a3a8a99989e7e7f5c1e133b5b5bb98af3ccc7a90327
+  hash: eda9ab089937cd8ee58a404799d11597be677295ccf47d42ebf2eec279a5ec56
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-eecf-704d-b3da-3bd999cff9fb
   slug: weapons-machete-five-angles
   locale: es-ES
-  hash: 1566f055781a63352214176d0b0597e9ff2b7907cb847f786053244716a957e4
+  hash: 25cfd3adac21c45eff611082d97da22d3e8e94aad99ec9ea0f69c807f1f2c0b5
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-eecf-704d-b3da-3bd999cff9fb
   slug: weapons-machete-five-angles
   locale: ru-RU
-  hash: bd9a370e59a74f9b92fdddab2d1924b8bf684c9fd05e768873382288672ad0a9
+  hash: 326afd4299611d5a4e5df65e9fe9fb46cb377abb60982ae5823eb764fb49827b
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-eecf-704d-b3da-3bd999cff9fb
   slug: weapons-machete-five-angles
   locale: uk-UA
-  hash: 53c994b9d84341d43f4388f2d6c2dda9ff072debf3dbabc62dbee67f8517e8e7
+  hash: a858d5f433528376dbbfbe60ad4c63455326d7edd3f3ea022ed54b0dd414c281
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-edf0-7681-a2d6-c0d5acf7c729
   slug: weapons-stick-five-angles
   locale: en-US
-  hash: e5db35b32cb6f8b64b4d1ce389d6d43a46390da8c6963309e00d332b0646ffe1
+  hash: 7bb9057e6d4987efa84dc8f61495904bc550deaf750969c55ae8035f4f9cd156
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-edf0-7681-a2d6-c0d5acf7c729
   slug: weapons-stick-five-angles
   locale: es-ES
-  hash: 648fb95c7847abe839998d7df6396c151062a79c4ad976ed0413de3af9001cb9
+  hash: 8d143af630e711c811df37969cc3e0a1416f40f1bcccb4cddaf4aa3665f4ebea
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24bc5-edf0-7681-a2d6-c0d5acf7c729
   slug: weapons-stick-five-angles
   locale: ru-RU
-  hash: 8c5da49d3c3e8396b37d2ba62d3fb2993f1bda6cfc3d63ac20066cb286057da7
+  hash: 8f56e7bed35033122ff2b98a69745d69f51f6d1e4cf69a9be6052b8e91ab2580
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24bc5-edf0-7681-a2d6-c0d5acf7c729
   slug: weapons-stick-five-angles
   locale: uk-UA
-  hash: b0a694b7536636ed1e575110256ba47be45f8c79931a890fede21999f7864a8d
+  hash: 00981abd354f27f14c9ed2475a7330cb5f881045bdf44fb7e97c75d936ac38c1
   by: borshak
-  at: '2026-12-06T14:48:53Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ea05-741a-a3cc-bd30253215c9
   slug: yoga
   locale: en-US
@@ -1442,75 +1442,75 @@ approvals:
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: en-US
-  hash: 5f18b248a98a85cc0a80f2076009a6c4aad3b0bd283c15ce4600dca114e28b9f
+  hash: 89e28bf8d3853b66facad0ef41fe542212445dace38cae668799a79a87054e30
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: es-ES
-  hash: 75a771680ba7334212b655931a2a23cc923a609032bb4b0a7f8f8a7d8e5bad59
+  hash: aff84d170bf21ee862b2af53f48a4144a7586a3a416b69ee5be367ba55760626
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: ru-RU
-  hash: 8c456b54eb5fe079669a797d17deddd420e371593c0dd4c3f67ad354036949bd
+  hash: be7f18853c95dbc5b018b65ee0ff071d39f7b79a62b4be0aff13d996927b80dd
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-eaf4-7641-97b7-b1a5858b805a
   slug: yoga-chair
   locale: uk-UA
-  hash: edfe4c611ec063d1ae5ebfeffe96b0e6fd2be198233351870bcd077e8b02f203
+  hash: 70bf374bd4d174dd103b9598ffe0bb46a1240aa450a94a86be8a289b3149919f
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24864-a925-7059-9a37-eea2040a9f8a
   slug: yoga-cobra
   locale: en-US
-  hash: ae4afb1b7f3217b055f8fa26b2a7a1f80aace430032848924710ec04bc33f97f
+  hash: 378990f5985055b4011bfe9787a5c054f25c33b554e1c38d89c4dc55181be7f7
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24864-a925-7059-9a37-eea2040a9f8a
   slug: yoga-cobra
   locale: es-ES
-  hash: 17d0655a5f8c93f5d85d38622f7ab2f08119d59a8952fbcb2397ec04de9cb146
+  hash: 0edf460f43a7b0234ff1bf7ec8591afcaf5fb5991d0801700c5f71ccc9bfbbdb
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24864-a925-7059-9a37-eea2040a9f8a
   slug: yoga-cobra
   locale: ru-RU
-  hash: 2ebe7b16e1fb0c550b13afe1a5befd98179fe99db0f787aa3433d0c7d4007ebf
+  hash: d17691f56cf79406becbdc542c5f17cbca2d07e0f8283ecc729726454b8eb7b7
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24864-a925-7059-9a37-eea2040a9f8a
   slug: yoga-cobra
   locale: uk-UA
-  hash: 7128f862342000dfd2147d8fbaf4ee7f568fed4cc2d2ab2cad0da3205cf009e6
+  hash: 2855ae60a9d99997040114036e084055ea4c0fc994fa025d95fb6e50e538fe32
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
   slug: yoga-downward-dog
   locale: en-US
-  hash: 5cfa6b016c6d76041e83a307745f6b81866284bb420a2b190dc4e0e2e8ed7917
+  hash: 6c96ac6fb0378f31477a771db4cc93cb1246a9fd553471aefd6f8331dc1f02ed
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
   slug: yoga-downward-dog
   locale: es-ES
-  hash: ba732a400b92ed471337cf93f21c45870c6e8f203dc05223d45157107488415c
+  hash: bec4cca5f742c54bfbc26bb7db80d3e79f59191c9db5f80d3dec8b013d49bee9
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
   slug: yoga-downward-dog
   locale: ru-RU
-  hash: f873d84acdfaae9cb0d1f418e968c6946d1d113d8f38ee59efe01db130d787b7
+  hash: 2a14d41c369a047003a62e9309f18cbcea8fd86a3bc85198179838af8b248b1d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ebe4-7205-9cc2-17ab21a99c1c
   slug: yoga-downward-dog
   locale: uk-UA
-  hash: 22231ff049d9c305f1ca69267d07b97ae5527b74ed839890bb17dc4e605d6c1a
+  hash: e8e806a5f1571a0f769666a1ff2516d3a06f5ee0288f05852b93f6f9832f6c45
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ed46-7037-80c9-2337276e812d
   slug: yoga-foundations
   locale: en-US
@@ -1538,144 +1538,144 @@ approvals:
 - id: 01a24857-ea7d-7465-b670-0c33686ea0ae
   slug: yoga-mountain-arms-up
   locale: en-US
-  hash: 69576b94a175d19d2ce6efe66fe962c6d605e5256c3ea05fb15daf991e064a4a
+  hash: a01718f3395c54600171535f0415441c44de69e542a1135868098548e71e5e63
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ea7d-7465-b670-0c33686ea0ae
   slug: yoga-mountain-arms-up
   locale: es-ES
-  hash: 6eef5ee6d7db78a7d768cf10768ad408831acfbf3d52221f70b484bbb852d683
+  hash: 93197a87c70e216bb0d77c0462ef71f03c87e3b1cd181f6baeb032bf1324562e
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ea7d-7465-b670-0c33686ea0ae
   slug: yoga-mountain-arms-up
   locale: ru-RU
-  hash: 7a51e41a901368920ff4feb35a0d0332a2a7fedf8c240ee6dbd40c9fc2a731dd
+  hash: 3efc6ebafcc9b68db704b04b21961c46148eebce4f138fefe3e97d8b213b6931
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ea7d-7465-b670-0c33686ea0ae
   slug: yoga-mountain-arms-up
   locale: uk-UA
-  hash: 0c06a563a1ffd35f50c1f73ef4327daa33760fddcb20b4ee404f27f1d9ee26a0
+  hash: ee9b5fca189caca247b0322abcab918def522edc68d8f4fa2e25f0158415489c
   by: borshak
-  at: '2026-12-05T22:39:50Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ec5b-7292-9850-b10b3b9e9022
   slug: yoga-seated-forward-bend
   locale: en-US
-  hash: f1fae3cbd3f6c63ccc4d6c542fd58f8ab9f7ba896aa66e2002537999d30d7565
+  hash: c42b4fa2d46f898ff292849c84e40a14116e035a77d65ec19b62e7d2ade61974
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ec5b-7292-9850-b10b3b9e9022
   slug: yoga-seated-forward-bend
   locale: es-ES
-  hash: 3c036078ae11412fc9db8b10e70b640ac9ad4d2d92cfdc2cac84bf3c7f453730
+  hash: 21463d82d2c0214056368776e86a972cfacbfd65b6e403d34e7f538d1190ab85
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-ec5b-7292-9850-b10b3b9e9022
   slug: yoga-seated-forward-bend
   locale: ru-RU
-  hash: 36b3f374e159b9d2939075d96151110cd5189d4125519d0c1e6e458389417533
+  hash: 8b2c07e2ede274dae4e1ceb4fec88ad2ff51169e301c337382d97019409e0efc
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-ec5b-7292-9850-b10b3b9e9022
   slug: yoga-seated-forward-bend
   locale: uk-UA
-  hash: 4fbbe21a6f8c779bb57795b2764ea6661e4dd52dc37878a4d6bfe1d4768001a6
+  hash: 507f49049b40c79d03507c773884315c29836e0f09c6fff3a8053deed816ff0d
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-eb6b-76aa-be10-6b774552dbbe
   slug: yoga-tree
   locale: en-US
-  hash: 3d1dd0f9d03b6ea74735a09b29779496b61a132a5725963f7e009477de70ec50
+  hash: 633b45296754aecce9ef609ee695582ee1ec11c96eb7ad5672371b47d3df6bd0
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-eb6b-76aa-be10-6b774552dbbe
   slug: yoga-tree
   locale: es-ES
-  hash: 8ccd3425412f65425002ce1a5eedebf5e0b0ae2d18e17ef67d39c63368c43ca8
+  hash: 3b68235cdeda580586b0dc26ed416dedc286c785cb44435a0340e2be55d003b4
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24857-eb6b-76aa-be10-6b774552dbbe
   slug: yoga-tree
   locale: ru-RU
-  hash: da1742bb71ea44e90cd446bc4b827795d3f8b9102a45fbc2043fb7215ffbba7c
+  hash: 7f6436590834b80c37a591e2bf7c99c8d6c3a916e0b69b9c925126dd97134dd5
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24857-eb6b-76aa-be10-6b774552dbbe
   slug: yoga-tree
   locale: uk-UA
-  hash: b7650aa8fba544791e97d2aa209e5e84eef5abf83721b034083d65dbe524a70b
+  hash: 50d33531bb0c9fac4f5280a5f6cbb1e8a23d359ee6ec82e8ce27fa1c57802a5a
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24b4a-68ab-71b3-8014-d930b7906b30
   slug: yoga-triangle
   locale: en-US
-  hash: f3cc94001aa2e11ed01298d20d4b446a159f2cff195a1edd57f3fad701ca8f1a
+  hash: af5d54927d079ae037e0dfdcc6b8062cb77bb2db5f38b472224e706efeb90a4d
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24b4a-68ab-71b3-8014-d930b7906b30
   slug: yoga-triangle
   locale: es-ES
-  hash: b847bc9b05079d9aa171671831da99becd9827d1b67962372770997ba274cd64
+  hash: 2a72af21c1cca52b0fee289636c88cd955d435dbb977f1c1ca10428d56f4f55e
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24b4a-68ab-71b3-8014-d930b7906b30
   slug: yoga-triangle
   locale: ru-RU
-  hash: ba308a41ea361b5e0b4e3ad93727011eeffaeb186ed07121c68ba526d0f2e610
+  hash: 380097d86b8f8705c610ba826e00cdafb95413edd0a13d8dd4f80a46a61e970c
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24b4a-68ab-71b3-8014-d930b7906b30
   slug: yoga-triangle
   locale: uk-UA
-  hash: 14bb5164dd382f11a4a078cd4cc6a0ba9b688820d69d512bbb633fa05c6cc149
+  hash: adf893739c81492d2b09f6438babaf9663e4ca39f4cf566910466a9a7680dae3
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
   slug: yoga-warrior-1
   locale: en-US
-  hash: f478c79ae6edbf527b9f1d1a17f6cce07313d806967427bd6011bb2fd0c91c61
+  hash: e5db3afb4ad229c5b728662c2e8d49ffb7c5f5028edb9ddb1c4f9b39e718b770
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
   slug: yoga-warrior-1
   locale: es-ES
-  hash: 65a4d83ccad6346f99a56b5e85aad186cfd5f7e62b6347dda88589639390d9a8
+  hash: 4a449c20a40bd8aadcd1429b600f05be206a8e9e3f6d9252451b47b8b4fbb4c5
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
   slug: yoga-warrior-1
   locale: ru-RU
-  hash: 0e7f16f49b151730080f518c03eed8cbd6c3c02b7033682e064dcfb25f41d9e2
+  hash: b644a824d5dd5b90f4393bba265fb4aeb97944a18b42a05210348afc75691725
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a24b4a-682f-752f-94fc-5ae6b1456d55
   slug: yoga-warrior-1
   locale: uk-UA
-  hash: 20f34721555a043521c162bc07c679c0a206a444496bb14bd99fe125b7f7b732
+  hash: 78c01bb3550653f688d7296127d3e5818b9ed8a2e975402c39dc9bb253ccd32c
   by: borshak
-  at: '2026-12-06T12:48:32Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
   slug: yoga-warrior-2
   locale: en-US
-  hash: c209eeffeba1f96a08e8c207ab083938f97d4183ac868b60c360cd7c1f9647aa
+  hash: 86f7deae528a0d0d0b4a384af9f8b16b18a06463e30399995b47a92b9246dd5c
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
   slug: yoga-warrior-2
   locale: es-ES
-  hash: f2f725a423f88cebf57e00b990d5d52abadbcce4aa69f5cdf8e7893e4b6212b2
+  hash: 457fd4a9722a0e9e5a4f26f5da74c115fa0d1ba5b79135231772039d97d0b903
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:01Z'
 - id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
   slug: yoga-warrior-2
   locale: ru-RU
-  hash: 137aed4815eb1379ba11e1c93d598e3036633aaf69fcd833d4a3f9478fca26f6
+  hash: 5f055a2d1c66f50ea213b1e3355a76e49c6e54ce73750035073f5ee65897f3c4
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
 - id: 01a2487f-8943-704a-aff3-59fe3b4cd3b9
   slug: yoga-warrior-2
   locale: uk-UA
-  hash: 83c8a4758bab6cc82c9e1ada8723858515caadd5b2f822574f35992bc403646a
+  hash: 38a91301f60907a5065cf489e21f7303c20dfe2f074aebcb4f7fed84c253074b
   by: borshak
-  at: '2026-12-06T12:13:57Z'
+  at: '2026-12-07T20:01:00Z'
