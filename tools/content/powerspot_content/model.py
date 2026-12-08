@@ -2,8 +2,10 @@
 
 Layout of a content directory (any publisher, not only ours):
 
-    bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?
+    bundle.yaml            id, publisher {id, name}, license, locales, dependsOn?,
+                           order? {kind: [slug, …]} — the publisher's order (ADR-0005 D5)
     disciplines/*.yaml     one item per file
+    equipment/*.yaml       what exercises need besides the body (optional)
     exercises/*.yaml
     sessions/*.yaml
     courses/*.yaml
@@ -25,7 +27,7 @@ import yaml
 from .hashing import is_localized, map_localized, sha256
 
 UUID7_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
-KINDS = ("disciplines", "exercises", "sessions", "courses")
+KINDS = ("disciplines", "equipment", "exercises", "sessions", "courses")
 MEDIA_TYPES = {
     ".gif": "image/gif",
     ".png": "image/png",
@@ -33,6 +35,7 @@ MEDIA_TYPES = {
     ".webp": "image/webp",
     ".avif": "image/avif",
     ".svg": "image/svg+xml",
+    ".webm": "video/webm",  # schema 1.2.0: the app's media format (WebM/VP9, may carry alpha)
 }
 
 # An SVG reaches people through <img> (no scripts run there), but a file opened on its own is a
@@ -54,6 +57,10 @@ def svg_problems(data: bytes) -> list[str]:
     if not data.lstrip().startswith(b"<svg"):
         return ["not an SVG document (must start with <svg)"]
     return [f"SVG contains {what}" for rx, what in SVG_FORBIDDEN if rx.search(data)]
+
+
+def singular(kind: str) -> str:
+    return kind if kind == "equipment" else kind[:-1]
 
 
 class ContentError(Exception):
@@ -120,7 +127,51 @@ def image_size(data: bytes, suffix: str) -> tuple[int | None, int | None]:
         return struct.unpack(">II", data[16:24])
     if suffix == ".svg" and (m := SVG_SIZE_RE.search(data)):
         return int(m.group(1)), int(m.group(2))
+    if suffix == ".webm":
+        return _webm_size(data)
     return None, None
+
+
+# EBML (Matroska/WebM): Segment → Tracks → TrackEntry → Video → PixelWidth / PixelHeight
+_EBML_PATH = (0x18538067, 0x1654AE6B, 0xAE, 0xE0)
+_PIXEL_WIDTH, _PIXEL_HEIGHT = 0xB0, 0xBA
+
+
+def _vint(data: bytes, at: int, keep_marker: bool) -> tuple[int, int]:
+    """An EBML variable-length integer at `at`: (value, length). IDs keep their marker bit."""
+    first = data[at]
+    length = 1
+    while length <= 8 and not first & (0x80 >> (length - 1)):
+        length += 1
+    if length > 8 or at + length > len(data):
+        raise ValueError("bad EBML")
+    value = first if keep_marker else first & (0xFF >> length)
+    for b in data[at + 1:at + length]:
+        value = (value << 8) | b
+    return value, length
+
+
+def _webm_size(data: bytes) -> tuple[int | None, int | None]:
+    """The first video track's frame size, read from the container (no decoding)."""
+    def children(start: int, end: int):
+        at = start
+        while at < end:
+            eid, n = _vint(data, at, True)
+            size, m = _vint(data, at + n, False)
+            body = at + n + m
+            yield eid, body, min(body + size, end)
+            at = body + size
+
+    try:
+        span = [(0, len(data))]
+        for wanted in _EBML_PATH:
+            span = [(b, e) for s, t in span for eid, b, e in children(s, t) if eid == wanted]
+            if not span:
+                return None, None
+        found = {eid: int.from_bytes(data[b:e], "big") for eid, b, e in children(*span[0]) if eid in (_PIXEL_WIDTH, _PIXEL_HEIGHT)}
+        return found.get(_PIXEL_WIDTH), found.get(_PIXEL_HEIGHT)
+    except (ValueError, IndexError):
+        return None, None
 
 
 def _strip_empty_texts(obj: Any) -> Any:
@@ -188,7 +239,7 @@ def load(root: Path) -> Content:
             return value
         if isinstance(value, str) and value in slug_to_id[kind]:
             return slug_to_id[kind][value]
-        problems.append(Problem("error", where, f"unknown {kind[:-1]} {value!r}"))
+        problems.append(Problem("error", where, f"unknown {singular(kind)} {value!r}"))
         return value
 
     media: dict[str, Media] = {}
@@ -227,6 +278,8 @@ def load(root: Path) -> Content:
                 for k in ("easierVariant", "harderVariant"):
                     if k in item:
                         item[k] = ref("exercises", item[k], f"{where}: {k}")
+                if "equipment" in item:
+                    item["equipment"] = [ref("equipment", v, f"{where}: equipment") for v in item["equipment"]]
                 if "leadsInto" in item:
                     item["leadsInto"] = [ref("exercises", v, f"{where}: leadsInto") for v in item["leadsInto"]]
                 if "media" in item:
@@ -238,11 +291,33 @@ def load(root: Path) -> Content:
                 item["sessions"] = [ref("sessions", v, f"{where}: sessions") for v in item.get("sessions", [])]
             items[kind].append(item)
 
+    _apply_order(manifest.get("order"), items, problems)
+
     for key in ("id", "publisher", "license", "locales"):
         if key not in manifest:
             problems.append(Problem("error", "bundle.yaml", f"{key} is required"))
 
     return Content(root, manifest, items, files, kinds, media, problems)
+
+
+def _apply_order(order: Any, items: dict[str, list[dict]], problems: list[Problem]) -> None:
+    """`order` in bundle.yaml: per kind, the slugs that come first, in this order; the rest follow by
+    slug. Clients show and offer items in the bundle's array order (a newcomer's first session)."""
+    if order is None:
+        return
+    if not isinstance(order, dict):
+        problems.append(Problem("error", "bundle.yaml", "order must map a kind to a list of slugs"))
+        return
+    for kind, slugs in order.items():
+        if kind not in KINDS or not isinstance(slugs, list):
+            problems.append(Problem("error", "bundle.yaml", f"order.{kind}: expected one of {', '.join(KINDS)} with a list of slugs"))
+            continue
+        known = {i["slug"]: i for i in items[kind]}
+        for slug in slugs:
+            if slug not in known:
+                problems.append(Problem("error", "bundle.yaml", f"order.{kind}: unknown {singular(kind)} {slug!r}"))
+        first = [known[s] for s in dict.fromkeys(slugs) if s in known]
+        items[kind] = first + [i for i in items[kind] if i["slug"] not in slugs]
 
 
 def localized_fields(item: dict) -> list[tuple[str, dict]]:

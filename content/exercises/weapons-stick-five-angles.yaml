@@ -1,0 +1,116 @@
+id: 01a24bc5-edf0-7681-a2d6-c0d5acf7c729
+slug: weapons-stick-five-angles
+status: active
+discipline: weapons
+difficulty: 2
+equipment:
+- training-stick
+title:
+  uk-UA: 'Палиця: п''ять кутів атаки'
+  ru-RU: 'Палка: пять углов атаки'
+  en-US: 'Stick: five angles of attack'
+  es-ES: 'Bastón: cinco ángulos de ataque'
+summary:
+  uk-UA: Дві діагоналі, дві горизонталі й укол — палицею, безперервно.
+  ru-RU: Две диагонали, две горизонтали и укол — палкой, непрерывно.
+  en-US: Two diagonals, two horizontals and a thrust with the stick, without stopping.
+  es-ES: Dos diagonales, dos horizontales y una estocada con el bastón, sin parar.
+description:
+  uk-UA: |-
+    1. Станьте в стійку: ліва нога попереду, коліна м'які. Палиця у правій руці перед грудьми, ліва рука біля грудей.
+
+    2. Кут 1: замах над правим плечем — удар навскіс згори донизу вліво.
+
+    3. Кут 2: замах над лівим плечем — удар навскіс згори донизу вправо.
+
+    4. Кут 3: замах праворуч — горизонтальний удар на рівні пояса справа наліво.
+
+    5. Кут 4: з лівого боку — горизонтальний удар назад зліва направо.
+
+    6. Кут 5: від правого стегна — укол уперед, в центр.
+
+    7. Поверніться в стійку й почніть знову.
+
+    Не зупиняйтеся між ударами: кожен удар переходить у замах наступного. Таз і плечі повертаються разом з ударом.
+
+    Тримайте палицю в кулаці, відступивши від кінця на ширину долоні: цей кінець теж б'є.
+
+    > Лише тренувальна зброя: ротангова палиця, дерев'яний чи пластиковий клинок. Навколо — вільне місце на довжину руки зі зброєю. Робота в парі — тільки з тренером.
+  ru-RU: |-
+    1. Встаньте в стойку: левая нога впереди, колени мягкие. Палка в правой руке перед грудью, левая рука у груди.
+
+    2. Угол 1: замах над правым плечом — удар наискось сверху вниз влево.
+
+    3. Угол 2: замах над левым плечом — удар наискось сверху вниз вправо.
+
+    4. Угол 3: замах справа — горизонтальный удар на уровне пояса справа налево.
+
+    5. Угол 4: с левой стороны — горизонтальный удар обратно слева направо.
+
+    6. Угол 5: от правого бедра — укол вперёд, в центр.
+
+    7. Вернитесь в стойку и начните снова.
+
+    Не останавливайтесь между ударами: каждый удар переходит в замах следующего. Таз и плечи поворачиваются вместе с ударом.
+
+    Держите палку в кулаке, отступив от конца на ширину ладони: этот конец тоже бьёт.
+
+    > Только тренировочное оружие: ротанговая палка, деревянный или пластиковый клинок. Вокруг — свободное место на длину руки с оружием. Работа в паре — только с тренером.
+  en-US: |-
+    1. Take the stance: left foot forward, knees soft. The stick in the right hand in front of the chest, the left hand at the chest.
+
+    2. Angle 1: chamber over the right shoulder, strike diagonally down to the left.
+
+    3. Angle 2: chamber over the left shoulder, strike diagonally down to the right.
+
+    4. Angle 3: chamber on the right, a horizontal strike at waist height from right to left.
+
+    5. Angle 4: from the left side, a horizontal strike back from left to right.
+
+    6. Angle 5: from the right hip, a thrust forward to the centre.
+
+    7. Return to the stance and start again.
+
+    Do not stop between strikes: each one flows into the chamber of the next. Turn the hips and shoulders with every strike.
+
+    Hold the stick a palm's width from its butt: that end strikes too.
+
+    > Training weapons only: a rattan stick, a wooden or plastic blade. Keep an arm-and-weapon's length of clear space around you. Partner drills only with a coach.
+  es-ES: |-
+    1. Ponte en guardia: pie izquierdo delante, rodillas flexionadas. El bastón en la mano derecha delante del pecho, la izquierda junto al pecho.
+
+    2. Ángulo 1: preparación sobre el hombro derecho, golpe en diagonal hacia abajo a la izquierda.
+
+    3. Ángulo 2: preparación sobre el hombro izquierdo, golpe en diagonal hacia abajo a la derecha.
+
+    4. Ángulo 3: preparación a la derecha, golpe horizontal a la altura de la cintura de derecha a izquierda.
+
+    5. Ángulo 4: desde la izquierda, golpe horizontal de vuelta de izquierda a derecha.
+
+    6. Ángulo 5: desde la cadera derecha, estocada al frente, al centro.
+
+    7. Vuelve a la guardia y empieza de nuevo.
+
+    No te detengas entre golpes: cada uno fluye hacia la preparación del siguiente. Gira la cadera y los hombros con cada golpe.
+
+    Sujeta el bastón a un palmo de su extremo: ese extremo también golpea.
+
+    > Solo armas de entrenamiento: bastón de ratán, hoja de madera o plástico. Deja libre a tu alrededor la longitud del brazo con el arma. El trabajo en pareja, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 45
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 15
+    min: 30
+    max: 180
+media:
+- file: weapons-stick-five-angles.webm
+  kind: animation
+  alt:
+    uk-UA: 'Фігура з палицею наносить п''ять ударів: дві діагоналі, дві горизонталі й укол'
+    ru-RU: 'Фигура с палкой наносит пять ударов: две диагонали, две горизонтали и укол'
+    en-US: 'The figure strikes with a stick: two diagonals, two horizontals and a thrust'
+    es-ES: 'La figura golpea con un bastón: dos diagonales, dos horizontales y una estocada'
+defaultPhase: main

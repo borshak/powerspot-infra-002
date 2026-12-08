@@ -27,9 +27,9 @@
       "additionalProperties": false,
       "properties": {
         "version": {
-          "description": "Fizol language version the IR was produced for (FIZOL_VERSION). The minor part changes with this schema.",
+          "description": "Fizol language version the IR was produced for (FIZOL_VERSION). The minor part changes with this schema: 0.2 adds props in the hands, `release` and `lockout`; 0.3 adds `weightOver`; 0.4 adds `aims` and `startAims`.",
           "type": "string",
-          "pattern": "^0\\.1\\.\\d+$"
+          "pattern": "^0\\.[234]\\.\\d+$"
         },
         "kind": { "$ref": "#/$defs/name" },
         "name": { "type": "string", "minLength": 1 },
@@ -56,7 +56,35 @@
           "type": "array",
           "items": { "$ref": "#/$defs/jointTarget" }
         },
-        "props": { "type": "array", "items": { "$ref": "#/$defs/name" } },
+        "props": {
+          "description": "Posecode scene props declared with `prop <type>` (chair, bar…); the solver does not place them yet.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "propInstances": {
+          "description": "Named instances of registry props (`prop kb = kettlebell 16kg`): the mass is resolved, the default comes from the prop registry.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "prop", "massKg"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/name" },
+              "prop": { "description": "Registry id, e.g. `kettlebell@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
+              "massKg": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          }
+        },
+        "startCarries": {
+          "description": "Props already in the hands in the start pose. Declared props not listed here start on the floor, where the hand first takes them.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/carry" }
+        },
+        "startAims": {
+          "description": "Fizol 0.4: weapons placed and pointed in the start pose.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/aim" }
+        },
         "clip": { "type": "string", "minLength": 1 },
         "repeat": { "type": "integer", "minimum": 1 },
         "phases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phase" } }
@@ -100,7 +128,71 @@
         "balance": {
           "description": "Balance handling for this step (ADR-0009 D4); omitted means `check`.",
           "enum": ["off", "check", "auto", "dynamic"]
+        },
+        "weightOver": {
+          "description": "Fizol 0.3: the contacts (ground-lock names) the centre of mass stands over at the end of the step; the solver moves the legs, not the planted contacts.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "carries": {
+          "description": "Props taken or re-gripped by the end of this step; props not named keep their state.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/carry" }
+        },
+        "releases": {
+          "description": "Props put down in this step: they stay where they are.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "lockouts": {
+          "description": "Per-side limbs held straight up in the world this step (`arm_right`); the solver sets their joints.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/name" }
+        },
+        "aims": {
+          "description": "Fizol 0.4: held weapons placed and pointed at the end of this step; kept until aimed again. The solver turns the holding arm.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/aim" }
         }
+      }
+    },
+    "aim": {
+      "description": "A held weapon: its grip from the holding arm's shoulder (`at`: a way and a share of the arm's reach), the way it points (`tip`), the way its edge looks (`edge`). Ways are words in the figure's stance: its facing, up, its right.",
+      "type": "object",
+      "required": ["prop"],
+      "additionalProperties": false,
+      "properties": {
+        "prop": { "$ref": "#/$defs/name" },
+        "at": {
+          "type": "object",
+          "required": ["toward", "reach"],
+          "additionalProperties": false,
+          "properties": {
+            "toward": { "$ref": "#/$defs/way" },
+            "reach": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+          }
+        },
+        "tip": { "$ref": "#/$defs/way" },
+        "edge": { "$ref": "#/$defs/way" }
+      }
+    },
+    "way": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "enum": ["up", "down", "forward", "back", "left", "right"] }
+    },
+    "carry": {
+      "description": "A prop held in one or both hands, the way the prop's registry names (`rack`, `hang`).",
+      "type": "object",
+      "required": ["prop", "hands", "hold"],
+      "additionalProperties": false,
+      "properties": {
+        "prop": { "$ref": "#/$defs/name" },
+        "hands": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "$ref": "#/$defs/name" } },
+        "hold": { "$ref": "#/$defs/name" }
       }
     },
     "jointTarget": {

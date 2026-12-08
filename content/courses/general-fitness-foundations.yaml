@@ -1,0 +1,15 @@
+id: 01a24849-24d4-70e4-9f4b-eb31f8763528
+slug: general-fitness-foundations
+status: active
+title:
+  uk-UA: ЗФП з нуля
+  ru-RU: ОФП с нуля
+  en-US: General fitness from scratch
+  es-ES: Preparación física desde cero
+summary:
+  uk-UA: 'Основа для всіх напрямів: ноги, корпус і руки з власною вагою.'
+  ru-RU: 'Основа для всех направлений: ноги, корпус и руки с собственным весом.'
+  en-US: 'The base for every discipline: legs, core and arms with your own body weight.'
+  es-ES: 'La base de todas las disciplinas: piernas, tronco y brazos con tu propio peso.'
+sessions:
+- general-fitness-basics

@@ -1,0 +1,738 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "e12b3b92ca633896",
+   "pose": {
+    "ankle_right": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     25.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ]
+   },
+   "R": [
+    0.999999248,
+    -0.001226294,
+    -2.15e-07,
+    0.001226294,
+    0.999999187,
+    0.00035046,
+    -2.15e-07,
+    -0.00035046,
+    0.999999939
+   ],
+   "t": [
+    -0.001087875,
+    0.887213741,
+    -0.027955522
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Weight onto the lead leg, rear heel up",
+   "fingerprint": "31d7ed69d66d1fbf",
+   "pose": {
+    "ankle_left": [
+     -12.004453769,
+     0.0,
+     6.128456078
+    ],
+    "ankle_right": [
+     -1.670236883,
+     0.0,
+     10.027595914
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -37.93422456,
+     2.41107673,
+     -6.694621567
+    ],
+    "hip_right": [
+     5.501124024,
+     1.217396281,
+     -8.310753455
+    ],
+    "knee_left": [
+     29.233751737,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     6.569526175,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     25.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ]
+   },
+   "R": [
+    0.999849342,
+    -0.017080093,
+    0.003092423,
+    0.01707882,
+    0.936229547,
+    -0.350973716,
+    0.003099446,
+    0.350973654,
+    0.936380205
+   ],
+   "t": [
+    0.060757274,
+    0.879766401,
+    0.038650961
+   ],
+   "support": [
+    "sole_left",
+    "toes_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight onto the lead leg, rear heel up",
+     "code": "contacts.plant",
+     "message": "laid sole_left, toes_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 4.7016827094591595e-08,
+      "after_m": 4.712042972728454e-08
+     }
+    }
+   ]
+  },
+  {
+   "name": "Turn on the lead foot, knee up",
+   "fingerprint": "8995923e55db7e87",
+   "pose": {
+    "ankle_left": [
+     -11.407179154,
+     0.0,
+     4.213851738
+    ],
+    "ankle_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.004658901,
+     -0.056671386,
+     0.017105866
+    ],
+    "hip_right": [
+     -75.0,
+     40.0,
+     -45.0
+    ],
+    "knee_left": [
+     24.890742689,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     110.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    0.49215714,
+    0.20955102,
+    0.844908113,
+    -0.073998807,
+    0.977151692,
+    -0.199245445,
+    -0.867355478,
+    0.035537876,
+    0.496418708
+   ],
+   "t": [
+    -0.082120978,
+    0.91138543,
+    -0.019239911
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Turn on the lead foot, knee up",
+     "code": "contacts.plant",
+     "message": "laid sole_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 9.71445146547012e-17,
+      "after_m": 1.3437861934306738e-13
+     }
+    }
+   ]
+  },
+  {
+   "name": "Kick: the shin snaps out",
+   "fingerprint": "692eb93658887261",
+   "pose": {
+    "ankle_left": [
+     -10.23974187,
+     0.0,
+     4.763048703
+    ],
+    "ankle_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.000614645,
+     0.000600786,
+     -0.00271686
+    ],
+    "hip_right": [
+     -75.0,
+     40.0,
+     -45.0
+    ],
+    "knee_left": [
+     25.013930082,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    0.491841916,
+    0.194716184,
+    0.84863251,
+    -0.082986809,
+    0.980719241,
+    -0.176926426,
+    -0.86672067,
+    0.016594528,
+    0.498517705
+   ],
+   "t": [
+    -0.093885526,
+    0.910834713,
+    -0.035057529
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Kick: the shin snaps out",
+     "code": "contacts.plant",
+     "message": "laid sole_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 3.273069708340169e-17,
+      "after_m": 4.717917203519053e-15
+     }
+    }
+   ]
+  },
+  {
+   "name": "Recoil",
+   "fingerprint": "7e9ea54057711d67",
+   "pose": {
+    "ankle_left": [
+     -11.469735431,
+     0.0,
+     4.223553169
+    ],
+    "ankle_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -24.998287659,
+     -0.000245646,
+     -0.000995979
+    ],
+    "hip_right": [
+     -75.0,
+     40.0,
+     -45.0
+    ],
+    "knee_left": [
+     24.992672152,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     110.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    0.492230631,
+    0.208641564,
+    0.845090352,
+    -0.073632312,
+    0.977349982,
+    -0.198406891,
+    -0.867344965,
+    0.035435993,
+    0.49644436
+   ],
+   "t": [
+    -0.081989586,
+    0.911181342,
+    -0.019235736
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Recoil",
+     "code": "contacts.plant",
+     "message": "laid sole_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 5.1925927263190304e-17,
+      "after_m": 4.757673237663888e-15
+     }
+    }
+   ]
+  },
+  {
+   "name": "Turn back, rear leg back, still on the lead foot",
+   "fingerprint": "c9c9339f52ef0156",
+   "pose": {
+    "ankle_left": [
+     -12.06618882,
+     0.0,
+     4.442858541
+    ],
+    "ankle_right": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.013122889,
+     0.0455979,
+     -0.022734577
+    ],
+    "hip_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     25.091020865,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     25.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.997006186,
+    0.076900551,
+    -0.008060456,
+    -0.07690055,
+    0.97530445,
+    -0.207044765,
+    -0.008060458,
+    0.207044764,
+    0.978298265
+   ],
+   "t": [
+    -0.013283266,
+    0.902879976,
+    -0.036553132
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Turn back, rear leg back, still on the lead foot",
+     "code": "contacts.plant",
+     "message": "laid sole_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 1.3877787807814457e-17,
+      "after_m": 2.951805466722135e-14
+     }
+    }
+   ]
+  },
+  {
+   "name": "Weight back into the stance",
+   "fingerprint": "18deabb1e1829b10",
+   "pose": {
+    "ankle_left": [
+     -0.699113907,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -20.699113907,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     25.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999844739,
+    -0.017620852,
+    6.3151e-05,
+    0.017620852,
+    0.999819053,
+    -0.007167106,
+    6.3151e-05,
+    0.007167106,
+    0.999974314
+   ],
+   "t": [
+    -0.015619454,
+    0.887728271,
+    -0.022119394
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight back into the stance",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 0.6 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.005836128127966033
+     }
+    }
+   ]
+  },
+  {
+   "name": "Guard",
+   "fingerprint": "09f69b30acdb43c5",
+   "pose": {
+    "ankle_right": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -125.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -25.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     25.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -35.0,
+     0.0,
+     -10.0
+    ],
+    "shoulder_right": [
+     -35.0,
+     0.0,
+     10.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999248,
+    -0.001226294,
+    -2.15e-07,
+    0.001226294,
+    0.999999187,
+    0.00035046,
+    -2.15e-07,
+    -0.00035046,
+    0.999999939
+   ],
+   "t": [
+    -0.001087875,
+    0.887213741,
+    -0.027955522
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

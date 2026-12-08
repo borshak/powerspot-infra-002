@@ -1,0 +1,92 @@
+id: 01a247fa-3742-7755-a43d-3e44c01ed721
+slug: muay-thai-knee-strike
+status: active
+discipline: martial-arts
+difficulty: 3
+title:
+  uk-UA: Удар коліном у клінчі
+  ru-RU: Удар коленом в клинче
+  en-US: Knee strike in the clinch
+  es-ES: Rodillazo en el clinch
+summary:
+  uk-UA: Руки тримають шию суперника, коліно йде вгору й уперед, таз штовхає його.
+  ru-RU: Руки держат шею соперника, колено идёт вверх и вперёд, таз толкает его.
+  en-US: Hands hold an opponent's neck; the knee drives up and forward, pushed by the hips.
+  es-ES: Las manos sujetan el cuello del rival; la rodilla sube y avanza empujada por la cadera.
+description:
+  uk-UA: |-
+    1. Станьте прямо, стопи на ширині таза, коліна м'які. Руки витягнуті вперед, ніби тримаєте суперника за шию.
+
+    2. Перенесіть вагу на ліву ногу.
+
+    3. Різко підніміть праве коліно вгору й уперед, штовхаючи таз уперед. Корпус трохи відхиляється назад, руки тягнуть донизу.
+
+    4. Поставте стопу й перенесіть вагу в центр.
+
+    Носок ударної ноги витягнутий, спина не горбиться.
+
+    Потім з іншої ноги.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Встаньте прямо, стопы на ширине таза, колени мягкие. Руки вытянуты вперёд, будто держите соперника за шею.
+
+    2. Перенесите вес на левую ногу.
+
+    3. Резко поднимите правое колено вверх и вперёд, толкая таз вперёд. Корпус чуть отклоняется назад, руки тянут вниз.
+
+    4. Поставьте стопу и перенесите вес в центр.
+
+    Носок бьющей ноги вытянут, спина не горбится.
+
+    Затем с другой ноги.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Stand tall, feet hip-width apart, knees soft. Arms reach forward as if holding an opponent's neck.
+
+    2. Shift your weight onto the left leg.
+
+    3. Drive the right knee up and forward, pushing the hips through. The trunk leans back a little and the hands pull down.
+
+    4. Put the foot down and bring the weight back to the centre.
+
+    Point the toes of the striking leg; keep the back from rounding.
+
+    Then with the other leg.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. De pie, pies a la anchura de la cadera, rodillas flexionadas. Brazos al frente, como si sujetaras el cuello del rival.
+
+    2. Pasa el peso a la pierna izquierda.
+
+    3. Sube con fuerza la rodilla derecha hacia arriba y adelante empujando la cadera. El tronco se inclina un poco atrás y las manos tiran hacia abajo.
+
+    4. Apoya el pie y devuelve el peso al centro.
+
+    La punta del pie que golpea, estirada; la espalda, sin encorvarse.
+
+    Después con la otra pierna.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: reps
+  amount: 10
+  sides: each
+  sets: 2
+  tempoSeconds: 2.5
+  restSeconds: 45
+  progression:
+    step: 2
+    min: 6
+    max: 20
+media:
+- file: muay-thai-knee-strike.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура тримає руки перед собою й б'є правим коліном угору
+    ru-RU: Фигура держит руки перед собой и бьёт правым коленом вверх
+    en-US: With the arms held forward the figure drives the right knee up
+    es-ES: Con los brazos al frente, la figura sube la rodilla derecha
+defaultPhase: main

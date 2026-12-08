@@ -1,0 +1,28 @@
+fizol exercise "Cobra pose"
+  version 0.3
+  rig humanoid
+
+  # Bhujangasana from lying face down (start pose `prone`, Fizol 0.3.1): the hands stay planted by
+  # the chest, the back arches and the chest lifts while the hips stay on the floor.
+  pose start = prone:
+    shoulders: extend 20
+    elbows: flex 110
+    wrists: extend 80
+    ground-lock: chest, belly, thighs, shins, insteps, hands
+
+  step "Inhale: chest up, elbows bent" 3s flow:
+    spine: extend 25
+    chest: extend 15
+    neck: extend 10
+    ground-lock: belly, thighs, shins, insteps, hands
+
+  step "Hold" 4s linear:
+    ground-lock: belly, thighs, shins, insteps, hands
+
+  step "Exhale: down" 3s settle:
+    spine: extend 0
+    chest: extend 0
+    neck: extend 0
+    ground-lock: chest, belly, thighs, shins, insteps, hands
+
+  repeat 1

@@ -1,0 +1,37 @@
+id: 01a24849-2451-7572-b795-6cdf705af816
+slug: general-fitness-basics
+status: active
+kind: full
+title:
+  uk-UA: 'ЗФП: основа'
+  ru-RU: 'ОФП: основа'
+  en-US: General fitness basics
+  es-ES: 'Preparación física: lo básico'
+summary:
+  uk-UA: Розминка, марш, присідання, випади, віджимання з колін, міст, підйоми на носки й планка.
+  ru-RU: Разминка, марш, приседания, выпады, отжимания с колен, мост, подъёмы на носки и планка.
+  en-US: A warm-up, marching, squats, lunges, knee push-ups, the glute bridge, calf raises and the plank.
+  es-ES: Calentamiento, marcha, sentadillas, zancadas, flexiones con rodillas, puente, elevación de talones y plancha.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: hip-circles
+- phase: main
+  exercise: general-fitness-high-knee-march
+- phase: main
+  exercise: general-fitness-squat
+- phase: main
+  exercise: general-fitness-reverse-lunge
+- phase: main
+  exercise: general-fitness-knee-push-up
+- phase: main
+  exercise: general-fitness-glute-bridge
+- phase: main
+  exercise: general-fitness-calf-raise
+- phase: main
+  exercise: general-fitness-forearm-plank
+- phase: cooldown
+  exercise: forward-fold

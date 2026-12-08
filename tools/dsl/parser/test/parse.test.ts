@@ -179,7 +179,7 @@ describe("parse", () => {
       'posecode posture "Invalid opening"',
       "  rig humanoid",
       "  pose start = standing:",
-      "    ground-lock: feet",
+      "    reach: hands floor",
       '  step "Hold" 1s linear:',
       "    spine: hold neutral",
     ].join("\n"));
@@ -187,6 +187,24 @@ describe("parse", () => {
     expect(result.ir).toBeNull();
     expect(result.errors).toEqual([
       expect.objectContaining({ line: 4, message: expect.stringContaining("<joint>") }),
+    ]);
+  });
+
+  it("Fizol: the start pose may declare its own floor contacts", () => {
+    const doc = (start: string) =>
+      parse([
+        'fizol exercise "Stance"',
+        "  rig humanoid",
+        "  pose start = standing:",
+        "    ankle_right: plantarflex 30",
+        ...(start ? [start] : []),
+        '  step "Hold" 1s linear:',
+        "    ground-lock: left foot, toes_right",
+      ].join("\n"));
+    expect(doc("    ground-lock: left foot, toes_right").ir?.startContacts).toEqual(["foot_left", "toes_right"]);
+    expect(doc("").ir?.startContacts).toEqual(["feet"]); // the rig pose's own
+    expect(doc("    ground-lock: wings").errors).toEqual([
+      expect.objectContaining({ line: 5, message: expect.stringContaining("wings") }),
     ]);
   });
 

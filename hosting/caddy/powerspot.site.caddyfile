@@ -42,6 +42,8 @@
 	header @type_avif Content-Type "image/avif"
 	@type_gif path *.gif
 	header @type_gif Content-Type "image/gif"
+	@type_webm path *.webm
+	header @type_webm Content-Type "video/webm"
 	@type_woff2 path *.woff2
 	header @type_woff2 Content-Type "font/woff2"
 	@type_txt path *.txt

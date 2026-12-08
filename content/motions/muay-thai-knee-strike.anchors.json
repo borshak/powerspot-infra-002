@@ -1,0 +1,470 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "3e11f7bedfbbbdf0",
+   "pose": {
+    "ankle_left": [
+     -8.16653824,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -8.16653824,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     11.83346176,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -75.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.992896189,
+    0.118983858,
+    0.0,
+    -0.118983858,
+    0.992896189
+   ],
+   "t": [
+    -0.0,
+    0.920088695,
+    -0.056011433
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 10.1 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.10128303164413888
+     }
+    }
+   ]
+  },
+  {
+   "name": "Weight onto the left leg",
+   "fingerprint": "544281c0548ed459",
+   "pose": {
+    "ankle_left": [
+     -8.08454675,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     -8.08454675,
+     0.0,
+     6.0
+    ],
+    "elbow_left": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "knee_left": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     11.91545325,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -75.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999995,
+    9.9475e-05,
+    5.978e-06,
+    -9.9475e-05,
+    0.992803795,
+    0.119752309,
+    5.978e-06,
+    -0.119752309,
+    0.9928038
+   ],
+   "t": [
+    0.089155094,
+    0.915535091,
+    -0.056111416
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight onto the left leg",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 10.1 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.10138301518771206
+     }
+    }
+   ]
+  },
+  {
+   "name": "Knee: drive the hips forward",
+   "fingerprint": "edc2bc956ae8b63f",
+   "pose": {
+    "ankle_left": [
+     -9.828883719,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     45.171116281,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -70.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -70.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     -95.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     130.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -60.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -60.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     -10.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.99999991,
+    0.000423104,
+    1.9001e-05,
+    -0.000423104,
+    0.995974431,
+    0.089636783,
+    1.9001e-05,
+    -0.089636783,
+    0.995974521
+   ],
+   "t": [
+    0.003514658,
+    0.914810213,
+    -0.030448251
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Knee: drive the hips forward",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 7.6 cm back (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": -0.07571984953518546
+     }
+    }
+   ]
+  },
+  {
+   "name": "Foot down",
+   "fingerprint": "ead98fb1ab812a83",
+   "pose": {
+    "ankle_left": [
+     -8.08454675,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     -8.08454675,
+     0.0,
+     6.0
+    ],
+    "elbow_left": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "knee_left": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     11.91545325,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999995,
+    9.9475e-05,
+    5.978e-06,
+    -9.9475e-05,
+    0.992803795,
+    0.119752309,
+    5.978e-06,
+    -0.119752309,
+    0.9928038
+   ],
+   "t": [
+    0.089155094,
+    0.915535091,
+    -0.056111416
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Foot down",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 10.1 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.10138301518771206
+     }
+    }
+   ]
+  },
+  {
+   "name": "Weight back to centre",
+   "fingerprint": "7574c25d26e4f3f4",
+   "pose": {
+    "ankle_left": [
+     -8.16653824,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -8.16653824,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -45.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     11.83346176,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -75.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.992896189,
+    0.118983858,
+    0.0,
+    -0.118983858,
+    0.992896189
+   ],
+   "t": [
+    -0.0,
+    0.920088695,
+    -0.056011433
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight back to centre",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 10.1 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.10128303164413888
+     }
+    }
+   ]
+  }
+ ]
+}

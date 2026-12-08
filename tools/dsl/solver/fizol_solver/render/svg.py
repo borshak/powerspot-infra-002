@@ -16,6 +16,13 @@ def _d(points, closed: bool = False) -> str:
     return "M" + "L".join(f"{round(x)} {round(y)}" for x, y in points) + ("Z" if closed else "")
 
 
+def _ring(f, ring) -> tuple[int, int, int] | None:
+    if ring is None:
+        return None
+    x, y = f.px((ring[0], ring[1]))
+    return round(x), round(y), round(ring[2] * f.scale)
+
+
 def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
     frames = frames_doc["frames"]
     f = fit(frames, cam)
@@ -23,7 +30,7 @@ def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
     per_frame = []
     for frame in frames:
         ss, centre, radius = strokes(frame, cam)
-        per_frame.append(([(_d((f.px(p) for p in s.points), s.fill), s.width, s.far, s.fill) for s in ss], f.px(centre), radius * f.scale))
+        per_frame.append(([(_d((f.px(p) for p in s.points), s.fill or s.closed), s.width, s.far, s.fill, _ring(f, s.ring), s.colour) for s in ss], f.px(centre), radius * f.scale))
     per_frame.append(per_frame[0])  # close the loop smoothly
     dur = f"{len(frames) / fps:.2f}s"
     colour = "#{:02x}{:02x}{:02x}".format(*EMERALD)
@@ -37,12 +44,21 @@ def render_svg(frames_doc: dict, cam: Camera, path: Path) -> int:
         parts.append(f'<path d="M24 {round(f.dy)}H{W - 24}" stroke="#94a3b8" stroke-opacity=".43" stroke-width="2"/>')
     strokes0 = per_frame[0][0]
     far_paths, near_paths = [], []
-    for index, (_, width, far, filled) in enumerate(strokes0):
+    for index, (_, width, far, filled, ring, own) in enumerate(strokes0):
+        tint = "" if own is None else ' stroke="#{:02x}{:02x}{:02x}"'.format(*own)  # a weapon: its own colour
+        if ring is not None:  # a prop's sphere: a circle with an animated centre, not a polygon
+            el = f'<circle cx="{ring[0]}" cy="{ring[1]}" r="{ring[2]}"{tint} stroke-width="{round(f.w(width), 1)}">'
+            for attr, k in (("cx", 0), ("cy", 1)):
+                track = [str(frame[0][index][4][k]) for frame in per_frame]
+                if len(set(track)) > 1:
+                    el += f'<animate attributeName="{attr}" dur="{dur}" repeatCount="indefinite" values="{";".join(track)}"/>'
+            (far_paths if far else near_paths).append(el + "</circle>")
+            continue
         values = ";".join(frame[0][index][0] for frame in per_frame)
         static = len(set(frame[0][index][0] for frame in per_frame)) == 1
         anim = "" if static else f'<animate attributeName="d" dur="{dur}" repeatCount="indefinite" values="{values}"/>'
         paint = f' fill="{colour}" stroke-width="{round(f.w(2), 1)}"' if filled else f' stroke-width="{round(f.w(width), 1)}"'
-        el = f'<path d="{strokes0[index][0]}"{paint}>{anim}</path>'
+        el = f'<path d="{strokes0[index][0]}"{tint}{paint}>{anim}</path>'
         (far_paths if far else near_paths).append(el)
     if far_paths:
         parts.append(f'<g opacity="{far_opacity}">' + "".join(far_paths) + "</g>")  # the group fades as a whole

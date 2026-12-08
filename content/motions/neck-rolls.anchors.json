@@ -1,0 +1,160 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Ear to the right shoulder",
+   "fingerprint": "53061f0492122d9a",
+   "pose": {
+    "neck": [
+     0.0,
+     0.0,
+     30.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Chin to the chest",
+   "fingerprint": "c905ba03489b2cc4",
+   "pose": {
+    "neck": [
+     35.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Ear to the left shoulder",
+   "fingerprint": "72f85474b368aa1c",
+   "pose": {
+    "neck": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Back to the centre",
+   "fingerprint": "492c66c374f11b06",
+   "pose": {
+    "neck": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

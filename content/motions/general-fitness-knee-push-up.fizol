@@ -1,0 +1,23 @@
+fizol exercise "Knee push-up"
+  version 0.3
+  rig humanoid
+
+  # Knee push-up: only the hands and the knees on the floor, shins up; a straight line from the knees
+  # to the head. The solver moves the shoulders and wrists so the hands stay planted (closed chain).
+
+  pose start = all-fours:
+    hips: flex 0
+    knees: flex 100
+    shoulders: flex 60
+    wrists: extend 60
+    ground-lock: hands, knees
+
+  step "Lower the chest" 1.3s settle:
+    elbows: flex 90
+    ground-lock: hands, knees
+
+  step "Push up" 1s drive:
+    elbows: flex 0
+    ground-lock: hands, knees
+
+  repeat 3

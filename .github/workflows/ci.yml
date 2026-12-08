@@ -55,6 +55,7 @@ jobs:
           python-version: '3.14'
       - run: npm ci && npm run build
         working-directory: tools/dsl/parser
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg  # the webm renderer (libvpx-vp9)
       - run: pip install -e "tools/dsl/solver[test]"
       - run: pytest tools/dsl/solver
       - run: fizol-build content/motions --out "$RUNNER_TEMP/fizol" --config content/motions/render.yaml

@@ -42,6 +42,8 @@ export type {
   ReachTarget,
   PinTarget,
   GripTarget,
+  Carry,
+  PropInstance,
   Phase,
   FizolIR,
   Warning,
@@ -49,6 +51,7 @@ export type {
   ParseResult,
 } from "./types.js";
 export { POSECODE_VERSION, FIZOL_VERSION } from "./types.js";
+export { PROPS, propTypeFor, type PropSpec, type PropHold } from "./rig.js";
 export {
   BONES,
   JOINT_GROUP_NAMES,

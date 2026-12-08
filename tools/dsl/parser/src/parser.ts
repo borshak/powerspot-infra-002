@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: props from the registry (`prop kb = kettlebell 16kg`), `carry:`, `release:`, `lockout:`.
 // Modified for Fizol (PowerSpot), 2026-12-05: `balance:` step directive; `left/right knee|shin` ground-lock forms.
 // Modified for Fizol (PowerSpot), 2026-12-05: header accepts `fizol` as well as `posecode`.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
@@ -13,7 +14,7 @@ import { tokenize, TokenizeError, type Line, type Token } from "./tokenizer.js";
 
 /** Document header keywords: Fizol's own and Posecode 0.4 for syntactic compatibility. */
 const HEADER_KEYWORDS: ReadonlySet<string> = new Set(["fizol", "posecode"]);
-import type { ParseError } from "./types.js";
+import { FIZOL_VERSION, type ParseError } from "./types.js";
 import { normalizeMode, MODES, BALANCE_MODES } from "./schema.js";
 import { GROUND_LOCK_EFFECTOR_NAMES } from "./joints.js";
 import {
@@ -30,7 +31,7 @@ import {
 } from "./protocol.js";
 
 const GROUND_LOCK_EFFECTORS = new Set<string>(GROUND_LOCK_EFFECTOR_NAMES);
-const TOP_LEVEL_HEADS = new Set(["rig", "avatar", "prop", "clip", "pose", "repeat", "step"]);
+const TOP_LEVEL_HEADS = new Set(["version", "rig", "avatar", "prop", "clip", "pose", "repeat", "step"]);
 
 export interface AstJointTarget {
   joint: string;
@@ -48,6 +49,40 @@ export interface AstReach {
 export interface AstPin {
   effector: string;
   anchor: string;
+  line: number;
+}
+
+/** Fizol: `carry: <hands> <prop> <hold>` — the prop is in these hands, held this way. */
+export interface AstCarry {
+  effector: string;
+  prop: string;
+  hold: string;
+  line: number;
+}
+
+/** Fizol: a named instance of a registry prop, `prop kb = kettlebell 16kg`. */
+export interface AstPropInstance {
+  name: string;
+  type: string;
+  massKg: number | null;
+  line: number;
+}
+
+/** Fizol 0.4: where a held weapon is — `aim: blade at up-right 0.7 tip up-back edge forward`. */
+export interface AstAim {
+  prop: string;
+  /** The grip: from the shoulder of the holding arm, this way, this share of the arm's reach. */
+  at?: { toward: string[]; reach: number };
+  /** The way the weapon points from the hand. */
+  tip?: string[];
+  /** The way its edge (striking face) looks. */
+  edge?: string[];
+  line: number;
+}
+
+/** Fizol: a one-word step directive with its line (`release: kb`, `lockout: arm_right`). */
+export interface AstName {
+  name: string;
   line: number;
 }
 
@@ -69,6 +104,16 @@ export interface AstStep {
   cue?: string;
   /** Fizol: `balance: off|check|auto|dynamic`. */
   balance?: string;
+  /** Fizol 0.3: `weight: <contacts>` — the centre of mass stands over these contacts. */
+  weight?: string[];
+  /** Fizol: props held at the end of this step (carried forward until released). */
+  carries: AstCarry[];
+  /** Fizol: props put down in this step. */
+  releases: AstName[];
+  /** Fizol: limbs held straight up in the world this step. */
+  lockouts: AstName[];
+  /** Fizol 0.4: held weapons placed and pointed this step. */
+  aims: AstAim[];
   line: number;
 }
 
@@ -82,6 +127,16 @@ export interface AstDoc {
   /** Sparse joint targets layered over the selected built-in start pose. */
   startPoseOverrides: AstJointTarget[];
   props: string[];
+  /** Fizol: named instances of registry props. */
+  propInstances: AstPropInstance[];
+  /** Fizol: props already held in the start pose (`carry:` in the `pose start` block). */
+  startCarries: AstCarry[];
+  /** Fizol 0.4: weapons placed and pointed in the start pose (`aim:` in the `pose start` block). */
+  startAims: AstAim[];
+  /** Fizol: the language version the document declares (`version 0.2`); absent = the parser's own. */
+  version?: string;
+  /** Fizol: the start pose's floor contacts (`ground-lock:` in the `pose start` block); absent = the pose's own. */
+  startGroundLock?: string[];
   /** Optional mocap clip name (`clip "<name>"`), resolved to an asset by hosts. */
   clip?: string;
   repeat: number;
@@ -150,6 +205,9 @@ export function parseToAst(source: string): ParseAstResult {
     rig: "humanoid",
     startPoseOverrides: [],
     props: [],
+    propInstances: [],
+    startCarries: [],
+    startAims: [],
     repeat: 1,
     steps: [],
   };
@@ -239,6 +297,12 @@ export function parseToAst(source: string): ParseAstResult {
     }
 
     switch (head) {
+      case "version": {
+        // Fizol: the language version the document is written for, `version <major>.<minor>`.
+        const err = parseVersion(ln, doc);
+        if (err) errors.push(err);
+        break;
+      }
       case "rig": {
         const r = word(t[1]);
         if (t.length !== 2 || !r) {
@@ -267,6 +331,12 @@ export function parseToAst(source: string): ParseAstResult {
         break;
       }
       case "prop": {
+        // Fizol: `prop <name> = <type> [<mass> kg]` — a named instance of a registry prop.
+        if (t[2]?.type === "eq") {
+          const err = parsePropInstance(ln, doc);
+          if (err) errors.push(err);
+          break;
+        }
         // `prop <type>`: a built-in scene object, repeatable.
         const p = word(t[1]);
         if (t.length !== 2 || !p) {
@@ -365,6 +435,10 @@ export function parseToAst(source: string): ParseAstResult {
           reaches: [],
           pins: [],
           grips: [],
+          carries: [],
+          releases: [],
+          lockouts: [],
+          aims: [],
           line: ln.line,
         };
         doc.steps.push(current);
@@ -386,11 +460,166 @@ export function parseToAst(source: string): ParseAstResult {
   return { ast: doc, errors };
 }
 
+/**
+ * `version <major>.<minor>`: the Fizol version a document is written for (spec/FIZOL.md §0). A parser
+ * reads documents of its own major version up to its own minor; a newer or another major is refused
+ * by name instead of failing on whatever syntax it does not know yet.
+ */
+function parseVersion(ln: Line, doc: AstDoc): ParseError | null {
+  const t = ln.tokens;
+  const value = t.length === 2 && t[1]?.type === "num" ? t[1].value : "";
+  const m = /^(\d+)\.(\d+)$/.exec(value);
+  if (!m) return { line: ln.line, message: "expected `version <major>.<minor>`, e.g. `version 0.2`" };
+  if (doc.version !== undefined) return { line: ln.line, message: "`version` is declared twice" };
+  const [major, minor] = [Number(m[1]), Number(m[2])];
+  const [ownMajor, ownMinor] = FIZOL_VERSION.split(".").map(Number) as [number, number];
+  if (major !== ownMajor || minor > ownMinor) {
+    return {
+      line: ln.line,
+      message: `the document is written for Fizol ${value}; this parser reads Fizol ${ownMajor}.0–${ownMajor}.${ownMinor} (${FIZOL_VERSION})`,
+    };
+  }
+  doc.version = value;
+  return null;
+}
+
+/** `ground-lock: <effectors>`: in a step, and (Fizol) in the start pose for its own contacts. */
+function parseGroundLock(ln: Line): { effectors?: string[]; error?: ParseError } {
+  const t = ln.tokens;
+  if (t[1]?.type !== "colon") {
+    return { error: { line: ln.line, message: "expected `ground-lock: <contacts>`" } };
+  }
+  if (t.slice(2).some((tok) => tok.type !== "word" && tok.type !== "comma")) {
+    return { error: { line: ln.line, message: "expected `ground-lock: <effectors>`" } };
+  }
+  const words = t.slice(2).filter((tok) => tok.type === "word").map((tok) => tok.value);
+  const effectors: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const value = words[i]!;
+    if (value === "and") continue;
+    const next = words[i + 1];
+    if (value === "left" || value === "right") {
+      const base = next === "hand" ? "hand" : next === "foot" ? "foot" :
+        next === "forearm" || next === "elbow" ? "elbow" :
+        next === "knee" ? "knee" : next === "shin" ? "shin" : null;
+      if (base) {
+        effectors.push(`${base}_${value}`);
+        i++;
+        continue;
+      }
+      return { error: { line: ln.line, message: `unknown ground-lock effector: "${value}${next ? ` ${next}` : ""}"` } };
+    }
+    if (!GROUND_LOCK_EFFECTORS.has(value)) {
+      return { error: { line: ln.line, message: `unknown ground-lock effector: "${value}"` } };
+    }
+    effectors.push(value);
+  }
+  if (effectors.length === 0) {
+    return { error: { line: ln.line, message: "`ground-lock` requires at least one contact" } };
+  }
+  return { effectors };
+}
+
 function parseStartPoseOverride(ln: Line, doc: AstDoc): ParseError | null {
+  // Fizol: what the hands hold at the start is state, not motion, so it may sit in the start pose.
+  // Fizol: so are the start pose's contacts (a fighting stance stands on the ball of the rear foot).
+  if (word(ln.tokens[0]) === "ground-lock") {
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return parsed.error;
+    doc.startGroundLock = parsed.effectors!;
+    return null;
+  }
+  if (word(ln.tokens[0]) === "carry") {
+    const parsed = parseCarry(ln);
+    if (parsed.error) return parsed.error;
+    doc.startCarries.push(parsed.carry!);
+    return null;
+  }
+  if (word(ln.tokens[0]) === "aim") {
+    const parsed = parseAim(ln);
+    if (parsed.error) return parsed.error;
+    doc.startAims.push(parsed.aim!);
+    return null;
+  }
   const parsed = parseJointTarget(ln);
   if (parsed.error) return parsed.error;
   doc.startPoseOverrides.push(parsed.target!);
   return null;
+}
+
+/** `prop <name> = <type> [<mass> kg]`; the mass may be written `16kg` or `16 kg`. */
+function parsePropInstance(ln: Line, doc: AstDoc): ParseError | null {
+  const t = ln.tokens;
+  const name = word(t[1]);
+  const type = word(t[3]);
+  const hasMass = t.length === 6 && t[4]?.type === "num" && word(t[5]) === "kg";
+  if (!name || !type || (t.length !== 4 && !hasMass)) {
+    return { line: ln.line, message: "expected `prop <name> = <type>` or `prop <name> = <type> <mass>kg`" };
+  }
+  doc.propInstances.push({ name, type, massKg: hasMass ? Number(t[4]!.value) : null, line: ln.line });
+  return null;
+}
+
+/** `carry: <hands> <prop> <hold>`, e.g. `carry: hand_right kb rack`. */
+function parseCarry(ln: Line): { carry: AstCarry | null; error: ParseError | null } {
+  const t = ln.tokens;
+  const [effector, prop, hold] = [word(t[2]), word(t[3]), word(t[4])];
+  if (t.length !== 5 || t[1]?.type !== "colon" || !effector || !prop || !hold) {
+    return { carry: null, error: { line: ln.line, message: "expected `carry: <hands> <prop> <hold>`, e.g. `carry: hand_right kb rack`" } };
+  }
+  return { carry: { effector, prop, hold, line: ln.line }, error: null };
+}
+
+/** Fizol 0.4: the words a way is written in, in the figure's stance (its facing, not its trunk's turn). */
+export const AIM_WORDS = ["up", "down", "forward", "back", "left", "right"] as const;
+const OPPOSITE: Record<string, string> = { up: "down", down: "up", forward: "back", back: "forward", left: "right", right: "left" };
+
+/** `up-right` → ["up", "right"]; null with a reason when it is not a way. */
+function parseWay(value: string | null): { way: string[] | null; error: string | null } {
+  if (!value) return { way: null, error: "expected a way, e.g. `up-right`" };
+  const parts = value.split("-");
+  for (const part of parts) {
+    if (!(AIM_WORDS as readonly string[]).includes(part)) {
+      return { way: null, error: `"${value}" is not a way: join ${AIM_WORDS.join(", ")} with "-", e.g. \`down-left\`` };
+    }
+  }
+  if (new Set(parts).size !== parts.length || parts.some((p) => parts.includes(OPPOSITE[p] ?? ""))) {
+    return { way: null, error: `"${value}" names a way twice or two opposite ways` };
+  }
+  return { way: parts, error: null };
+}
+
+const AIM_USAGE = "expected `aim: <prop> [at <way> <reach 0–1>] [tip <way>] [edge <way>]`, e.g. `aim: blade at up-right 0.7 tip up-back`";
+
+function parseAim(ln: Line): { aim: AstAim | null; error: ParseError | null } {
+  const t = ln.tokens;
+  const prop = word(t[2]);
+  if (t[1]?.type !== "colon" || !prop) return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+  const aim: AstAim = { prop, line: ln.line };
+  let i = 3;
+  while (i < t.length) {
+    const clause = word(t[i]);
+    if (clause === "at") {
+      const { way, error } = parseWay(word(t[i + 1]));
+      if (error) return { aim: null, error: { line: ln.line, message: error } };
+      const num = t[i + 2];
+      const reach = num?.type === "num" ? parseFloat(num.value) : NaN;
+      if (!(reach > 0 && reach <= 1)) {
+        return { aim: null, error: { line: ln.line, message: "`at <way> <reach>`: the reach is a share of the arm's length, above 0 and at most 1" } };
+      }
+      aim.at = { toward: way!, reach };
+      i += 3;
+    } else if (clause === "tip" || clause === "edge") {
+      const { way, error } = parseWay(word(t[i + 1]));
+      if (error) return { aim: null, error: { line: ln.line, message: error } };
+      aim[clause] = way!;
+      i += 2;
+    } else {
+      return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+    }
+  }
+  if (!aim.at && !aim.tip && !aim.edge) return { aim: null, error: { line: ln.line, message: AIM_USAGE } };
+  return { aim, error: null };
 }
 
 function parseDuration(value: string): number {
@@ -412,38 +641,9 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
 
   if (head === "ground-lock") {
     if (!current) return { line: ln.line, message: "`ground-lock` outside of a step" };
-    if (t[1]?.type !== "colon") {
-      return { line: ln.line, message: "expected `ground-lock: <contacts>`" };
-    }
-    if (t.slice(2).some((tok) => tok.type !== "word" && tok.type !== "comma")) {
-      return { line: ln.line, message: "expected `ground-lock: <effectors>`" };
-    }
-    const words = t.slice(2).filter((tok) => tok.type === "word").map((tok) => tok.value);
-    const effectors: string[] = [];
-    for (let i = 0; i < words.length; i++) {
-      const value = words[i]!;
-      if (value === "and") continue;
-      const next = words[i + 1];
-      if (value === "left" || value === "right") {
-        const base = next === "hand" ? "hand" : next === "foot" ? "foot" :
-          next === "forearm" || next === "elbow" ? "elbow" :
-          next === "knee" ? "knee" : next === "shin" ? "shin" : null;
-        if (base) {
-          effectors.push(`${base}_${value}`);
-          i++;
-          continue;
-        }
-        return { line: ln.line, message: `unknown ground-lock effector: "${value}${next ? ` ${next}` : ""}"` };
-      }
-      if (!GROUND_LOCK_EFFECTORS.has(value)) {
-        return { line: ln.line, message: `unknown ground-lock effector: "${value}"` };
-      }
-      effectors.push(value);
-    }
-    if (effectors.length === 0) {
-      return { line: ln.line, message: "`ground-lock` requires at least one contact" };
-    }
-    current.groundLock = effectors;
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return parsed.error;
+    current.groundLock = parsed.effectors!;
     current.groundLockLine = ln.line;
     return null;
   }
@@ -486,6 +686,16 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
     return null;
   }
 
+  if (head === "weight") {
+    // Fizol 0.3: `weight: foot_left` — the solver moves the legs (not the planted feet) until the
+    // centre of mass stands over these contacts: the weight goes onto the lead leg before a kick.
+    if (!current) return { line: ln.line, message: "`weight` outside of a step" };
+    const parsed = parseGroundLock(ln);
+    if (parsed.error) return { line: ln.line, message: parsed.error.message.replaceAll("ground-lock", "weight") };
+    current.weight = parsed.effectors!;
+    return null;
+  }
+
   if (head === "balance") {
     // Fizol: `balance: off|check|auto|dynamic` — how the solver treats this phase's balance.
     if (!current) return { line: ln.line, message: "`balance` outside of a step" };
@@ -500,6 +710,36 @@ function parseStepChild(ln: Line, current: AstStep | null): ParseError | null {
       };
     }
     current.balance = mode;
+    return null;
+  }
+
+  if (head === "carry") {
+    // Fizol: the prop is in these hands at the end of the step, held this way; carried forward.
+    if (!current) return { line: ln.line, message: "`carry` outside of a step" };
+    const parsed = parseCarry(ln);
+    if (parsed.error) return parsed.error;
+    current.carries.push(parsed.carry!);
+    return null;
+  }
+
+  if (head === "aim") {
+    // Fizol 0.4: a held weapon placed and pointed; the solver turns the arm that holds it.
+    if (!current) return { line: ln.line, message: "`aim` outside of a step" };
+    const parsed = parseAim(ln);
+    if (parsed.error) return parsed.error;
+    current.aims.push(parsed.aim!);
+    return null;
+  }
+
+  if (head === "release" || head === "lockout") {
+    // Fizol: `release: <prop>` puts the prop down where it is; `lockout: <limb>` holds the limb
+    // straight up in the world (the solver sets its joints).
+    if (!current) return { line: ln.line, message: `\`${head}\` outside of a step` };
+    const name = word(t[2]);
+    if (t.length !== 3 || t[1]?.type !== "colon" || !name) {
+      return { line: ln.line, message: head === "release" ? "expected `release: <prop>`" : "expected `lockout: <limb>`, e.g. `lockout: arm_right`" };
+    }
+    (head === "release" ? current.releases : current.lockouts).push({ name, line: ln.line });
     return null;
   }
 

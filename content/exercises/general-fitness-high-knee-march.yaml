@@ -1,0 +1,74 @@
+id: 01a24849-21bd-77c2-99f8-62e4cd0c4f0d
+slug: general-fitness-high-knee-march
+status: active
+discipline: general-fitness
+difficulty: 1
+title:
+  uk-UA: Марш на місці з високим підніманням колін
+  ru-RU: Марш на месте с высоким подниманием колен
+  en-US: High-knee march
+  es-ES: Marcha en el sitio con rodillas altas
+summary:
+  uk-UA: 'Крок на місці: коліно до рівня стегна, руки працюють навхрест.'
+  ru-RU: 'Шаг на месте: колено до уровня бедра, руки работают накрест.'
+  en-US: 'March on the spot: knee up to hip height, arms swinging opposite to the legs.'
+  es-ES: 'Marcha en el sitio: rodilla a la altura de la cadera, brazos al contrario que las piernas.'
+description:
+  uk-UA: |-
+    1. Станьте прямо, руки зігнуті в ліктях.
+
+    2. Перенесіть вагу на ліву ногу й підніміть праве коліно до рівня стегна; ліва рука йде вперед.
+
+    3. Поставте стопу й повторіть з іншої ноги.
+
+    Спина пряма, не завалюйтеся назад.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Встаньте прямо, руки согнуты в локтях.
+
+    2. Перенесите вес на левую ногу и поднимите правое колено до уровня бедра; левая рука идёт вперёд.
+
+    3. Поставьте стопу и повторите с другой ноги.
+
+    Спина прямая, не заваливайтесь назад.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Stand tall, elbows bent.
+
+    2. Shift onto the left leg and raise the right knee to hip height; the left arm swings forward.
+
+    3. Put the foot down and repeat with the other leg.
+
+    Keep the back straight; do not lean back.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. De pie, codos flexionados.
+
+    2. Pasa el peso a la pierna izquierda y sube la rodilla derecha a la altura de la cadera; el brazo izquierdo va delante.
+
+    3. Apoya el pie y repite con la otra pierna.
+
+    Espalda recta, sin echarte atrás.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: duration
+  amount: 45
+  sets: 2
+  restSeconds: 20
+  progression:
+    step: 15
+    min: 30
+    max: 120
+media:
+- file: general-fitness-high-knee-march.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура крокує на місці, по черзі піднімаючи коліна до рівня стегна
+    ru-RU: Фигура шагает на месте, по очереди поднимая колени до уровня бедра
+    en-US: The figure marches on the spot, raising each knee to hip height
+    es-ES: La figura marcha en el sitio subiendo cada rodilla a la altura de la cadera
+defaultPhase: main

@@ -1,0 +1,15 @@
+id: 01a247fa-39a7-7072-b185-2a1f49cecd63
+slug: muay-thai-foundations
+status: active
+title:
+  uk-UA: Тайський бокс з нуля
+  ru-RU: Тайский бокс с нуля
+  en-US: Muay Thai from scratch
+  es-ES: Muay thai desde cero
+summary:
+  uk-UA: Лікті й коліна — зброя тайського боксу, у повітря, без партнера.
+  ru-RU: Локти и колени — оружие тайского бокса, в воздух, без партнёра.
+  en-US: Elbows and knees, the weapons of Muay Thai, in the air without a partner.
+  es-ES: Codos y rodillas, las armas del muay thai, al aire y sin compañero.
+sessions:
+- muay-thai-basics

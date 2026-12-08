@@ -1,0 +1,575 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "17b46ea3b5f6f220",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -6.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    0.089816082,
+    0.922792939,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Right knee up, left arm forward",
+   "fingerprint": "a6614b5b300b5d71",
+   "pose": {
+    "ankle_left": [
+     -0.321721531,
+     0.0,
+     6.153383839
+    ],
+    "ankle_right": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.001708482,
+     -0.000503697,
+     -6.000686423
+    ],
+    "hip_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     -0.002312865,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -40.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     20.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999996444,
+    0.002666683,
+    -7.538e-06,
+    -0.002666683,
+    0.999980463,
+    -0.005653614,
+    -7.538e-06,
+    0.005653614,
+    0.999984018
+   ],
+   "t": [
+    0.006316074,
+    0.922769204,
+    -0.061362648
+   ],
+   "support": [
+    "sole_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Right knee up, left arm forward",
+     "code": "contacts.plant",
+     "message": "laid sole_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 5.561946577567963e-17,
+      "after_m": 2.8108944478312656e-16
+     }
+    }
+   ]
+  },
+  {
+   "name": "Right foot down",
+   "fingerprint": "59492ecc7a6afc06",
+   "pose": {
+    "ankle_left": [
+     -3.515467399,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     -3.515467399,
+     0.0,
+     6.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    2.5727e-05,
+    -7.85e-07,
+    -2.5727e-05,
+    0.998138802,
+    -0.060983049,
+    -7.85e-07,
+    0.060983049,
+    0.998138802
+   ],
+   "t": [
+    0.089402433,
+    0.921210712,
+    -0.014036012
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Right foot down",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.2 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.052113988164568796
+     }
+    }
+   ]
+  },
+  {
+   "name": "Weight onto the right leg",
+   "fingerprint": "237719d4a62c55ca",
+   "pose": {
+    "ankle_left": [
+     -3.515467399,
+     0.0,
+     -6.0
+    ],
+    "ankle_right": [
+     -3.515467399,
+     0.0,
+     -6.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -2.5727e-05,
+    7.85e-07,
+    2.5727e-05,
+    0.998138802,
+    -0.060983049,
+    7.85e-07,
+    0.060983049,
+    0.998138802
+   ],
+   "t": [
+    -0.089402433,
+    0.921210712,
+    -0.014036012
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight onto the right leg",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.2 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.052113988164569
+     }
+    }
+   ]
+  },
+  {
+   "name": "Left knee up, right arm forward",
+   "fingerprint": "55257f1f287839be",
+   "pose": {
+    "ankle_left": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -0.322635395,
+     0.0,
+     -6.153310582
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -0.000814555,
+     0.000292143,
+     6.000239445
+    ],
+    "knee_left": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -0.001043728,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -40.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999996427,
+    -0.002673222,
+    7.526e-06,
+    0.002673222,
+    0.99998057,
+    -0.005631452,
+    7.528e-06,
+    0.005631452,
+    0.999984143
+   ],
+   "t": [
+    -0.006314801,
+    0.922769871,
+    -0.061358719
+   ],
+   "support": [
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Left knee up, right arm forward",
+     "code": "contacts.plant",
+     "message": "laid sole_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 7.529634106326382e-10,
+      "after_m": 7.530351572286586e-10
+     }
+    }
+   ]
+  },
+  {
+   "name": "Left foot down",
+   "fingerprint": "1467b541a3862513",
+   "pose": {
+    "ankle_left": [
+     -3.515467399,
+     0.0,
+     -6.0
+    ],
+    "ankle_right": [
+     -3.515467399,
+     0.0,
+     -6.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -2.5727e-05,
+    7.85e-07,
+    2.5727e-05,
+    0.998138802,
+    -0.060983049,
+    7.85e-07,
+    0.060983049,
+    0.998138802
+   ],
+   "t": [
+    -0.089402433,
+    0.921210712,
+    -0.014036012
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Left foot down",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.2 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.052113988164569
+     }
+    }
+   ]
+  },
+  {
+   "name": "Weight back onto the left leg",
+   "fingerprint": "a14f6262cdfc45a9",
+   "pose": {
+    "ankle_left": [
+     -3.515467399,
+     0.0,
+     6.0
+    ],
+    "ankle_right": [
+     -3.515467399,
+     0.0,
+     6.0
+    ],
+    "elbow_left": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -6.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    2.5727e-05,
+    -7.85e-07,
+    -2.5727e-05,
+    0.998138802,
+    -0.060983049,
+    -7.85e-07,
+    0.060983049,
+    0.998138802
+   ],
+   "t": [
+    0.089402433,
+    0.921210712,
+    -0.014036012
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Weight back onto the left leg",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.2 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.052113988164568796
+     }
+    }
+   ]
+  }
+ ]
+}

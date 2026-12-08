@@ -1,0 +1,23 @@
+fizol exercise "Calf raise"
+  version 0.3
+  rig humanoid
+
+  # Up onto the balls of the feet: the body leans in over them as a person does (contacts on a line).
+
+  pose start = standing:
+    hips: abduct 5
+    ankles: invert 5
+
+  step "Up onto the toes" 1s drive:
+    ankles: plantarflex 30
+    ground-lock: toes
+    balance: dynamic
+
+  step "Hold at the top" 0.6s linear:
+    ground-lock: toes
+
+  step "Heels down slowly" 1.4s settle:
+    ankles: plantarflex 0
+    ground-lock: feet
+
+  repeat 3

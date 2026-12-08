@@ -1,0 +1,83 @@
+id: 01a24776-2819-72ae-8a78-1b200186b4a5
+slug: kettlebell-swing
+status: active
+discipline: kettlebells
+difficulty: 2
+equipment:
+- kettlebell
+title:
+  uk-UA: Мах гирею двома руками
+  ru-RU: Мах гирей двумя руками
+  en-US: Two-hand kettlebell swing
+  es-ES: Balanceo con pesa rusa a dos manos
+summary:
+  uk-UA: 'Гиря у двох руках: таз штовхає її вперед до грудей, потім мах між ніг.'
+  ru-RU: 'Гиря в двух руках: таз толкает её вперёд до груди, затем мах между ног.'
+  en-US: 'Bell in both hands: the hips drive it forward to the chest, then it swings back between the legs.'
+  es-ES: 'Pesa en las dos manos: la cadera la lleva hacia delante hasta el pecho y vuelve entre las piernas.'
+description:
+  uk-UA: '1. Стопи ширше за таз, гиря в обох руках між ніг, таз відведено назад, спина рівна.
+
+    2. Різко випряміть таз і коліна — гиря летить уперед до рівня грудей. Руки прямі, лише направляють.
+
+    3. Дайте гирі впасти й пропустіть її між ніг, відводячи таз назад.
+
+
+    Це рух тазом, а не присід і не підйом руками.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. Стопы шире таза, гиря в обеих руках между ног, таз отведён назад, спина ровная.
+
+    2. Резко выпрямите таз и колени — гиря летит вперёд до уровня груди. Руки прямые, лишь направляют.
+
+    3. Дайте гире упасть и пропустите её между ног, отводя таз назад.
+
+
+    Это движение тазом, а не присед и не подъём руками.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. Feet wider than the hips, the bell in both hands between the legs, hips back, back straight.
+
+    2. Snap the hips and knees straight: the bell flies forward to chest height. Arms straight, only guiding.
+
+    3. Let the bell fall and swing it back between the legs as the hips go back.
+
+
+    It is a hip movement, not a squat and not an arm raise.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Pies más abiertos que la cadera, la pesa en las dos manos entre las piernas, cadera atrás, espalda
+    recta.
+
+    2. Extiende de golpe cadera y rodillas: la pesa sale hacia delante hasta el pecho. Brazos rectos, solo guían.
+
+    3. Deja caer la pesa y llévala entre las piernas llevando la cadera atrás.
+
+
+    Es un movimiento de cadera, no una sentadilla ni una elevación de brazos.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 15
+  tempoSeconds: 2
+  restSeconds: 60
+  progression:
+    step: 5
+    min: 10
+    max: 30
+media:
+- file: kettlebell-swing.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура двома руками махає гирею від ніг до рівня грудей
+    ru-RU: Фигура двумя руками машет гирей от ног до уровня груди
+    en-US: With both hands the figure swings the bell from between the legs to chest height
+    es-ES: Con las dos manos, la figura balancea la pesa desde las piernas hasta el pecho
+defaultPhase: main

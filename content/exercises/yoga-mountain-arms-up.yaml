@@ -1,0 +1,75 @@
+id: 01a24857-ea7d-7465-b670-0c33686ea0ae
+slug: yoga-mountain-arms-up
+status: active
+discipline: yoga
+difficulty: 1
+title:
+  uk-UA: Гора з руками вгору (тадасана)
+  ru-RU: Гора с руками вверх (тадасана)
+  en-US: Mountain with arms overhead (Tadasana)
+  es-ES: Montaña con los brazos arriba (Tadasana)
+summary:
+  uk-UA: Стійте рівно, на вдиху руки вгору, на видиху вниз.
+  ru-RU: Стойте ровно, на вдохе руки вверх, на выдохе вниз.
+  en-US: Stand tall; arms up on the inhale, down on the exhale.
+  es-ES: De pie y recto; brazos arriba al inhalar, abajo al exhalar.
+description:
+  uk-UA: |-
+    1. Стопи разом або на ширині таза, вага рівномірно на всій стопі, маківка тягнеться вгору.
+
+    2. На вдиху підніміть руки через сторони вгору.
+
+    3. Потягніться вгору, плечі опущені.
+
+    4. На видиху опустіть руки.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Стопы вместе или на ширине таза, вес равномерно на всей стопе, макушка тянется вверх.
+
+    2. На вдохе поднимите руки через стороны вверх.
+
+    3. Потянитесь вверх, плечи опущены.
+
+    4. На выдохе опустите руки.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Feet together or hip-width apart, weight even over the whole foot, the crown of the head reaching up.
+
+    2. On the inhale, raise the arms up overhead.
+
+    3. Reach up, shoulders down.
+
+    4. On the exhale, lower the arms.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Pies juntos o a la anchura de la cadera, el peso repartido en todo el pie, la coronilla hacia arriba.
+
+    2. Al inhalar, sube los brazos por encima de la cabeza.
+
+    3. Estírate hacia arriba con los hombros bajos.
+
+    4. Al exhalar, baja los brazos.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 12
+media:
+- file: yoga-mountain-arms-up.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура стоїть рівно й піднімає руки над головою
+    ru-RU: Фигура стоит ровно и поднимает руки над головой
+    en-US: The figure stands tall and raises the arms overhead
+    es-ES: La figura de pie levanta los brazos por encima de la cabeza
+defaultPhase: main

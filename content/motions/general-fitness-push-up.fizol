@@ -1,0 +1,17 @@
+fizol exercise "Push-up"
+  version 0.3
+  rig humanoid
+
+  # Full push-up from the plank (start pose `plank`, Fizol 0.3.1): hands and toes stay planted, a
+  # straight line from the heels to the head; the harder variant of the knee push-up.
+  pose start = plank
+
+  step "Lower the chest" 1.4s settle:
+    elbows: flex 90
+    ground-lock: hands, toes
+
+  step "Push up" 1s drive:
+    elbows: flex 0
+    ground-lock: hands, toes
+
+  repeat 3

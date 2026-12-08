@@ -10,50 +10,60 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from .common import EMERALD, FAR_ALPHA, GROUND_COLOUR, H, W, Camera, fit, strokes
+from .common import EMERALD, FAR_ALPHA, GROUND_COLOUR, ROLE_COLOURS, H, W, Camera, fit, strokes
 
 S = 3  # supersampling
 
 
-def _draw_frame(frame: dict, cam: Camera, f) -> Image.Image:
+def _draw_frame(frame: dict, cam: Camera, f, size: tuple[int, int] = (W, H)) -> Image.Image:
+    """One frame, transparent, at `size` (drawn supersampled at the base size, then scaled)."""
     img = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
-    far_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    near, far = ImageDraw.Draw(img), ImageDraw.Draw(far_layer)
+    near = ImageDraw.Draw(img)
     if f.ground_visible():
         near.line([(24 * S, f.dy * S), ((W - 24) * S, f.dy * S)], fill=GROUND_COLOUR, width=2 * S)
 
-    def poly(draw, pts, width, fill=False):
+    def poly(draw, pts, width, fill=False, closed=False, colour=EMERALD):
         pts = [(x * S, y * S) for x, y in (f.px(p) for p in pts)]
         if fill:
-            draw.polygon(pts, fill=EMERALD + (255,))
+            draw.polygon(pts, fill=colour + (255,))
             return
-        draw.line(pts, fill=EMERALD + (255,), width=int(f.w(width) * S), joint="curve")
+        if closed:
+            pts = pts + pts[:1]
+        draw.line(pts, fill=colour + (255,), width=int(f.w(width) * S), joint="curve")
         r = f.w(width) * S / 2
         for x, y in pts:
-            draw.ellipse((x - r, y - r, x + r, y + r), fill=EMERALD + (255,))
+            draw.ellipse((x - r, y - r, x + r, y + r), fill=colour + (255,))
 
     ss, centre, radius = strokes(frame, cam)
-    for s in ss:
-        if s.far:
-            poly(far, s.points, s.width, s.fill)
-    if any(s.far for s in ss):
-        # far limbs: drawn opaque on their own layer, then faded as a whole (no overlap artefacts)
+    # far strokes: drawn opaque on a layer per colour, then faded as a whole (no overlap artefacts)
+    for colour in dict.fromkeys(s.rgb for s in ss if s.far):
+        far_layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        far = ImageDraw.Draw(far_layer)
+        for s in ss:
+            if s.far and s.rgb == colour:
+                poly(far, s.points, s.width, s.fill, s.closed)
         alpha = far_layer.getchannel("A").point(lambda a: a * FAR_ALPHA // 255)
-        tinted = Image.new("RGBA", img.size, EMERALD + (0,))
+        tinted = Image.new("RGBA", img.size, colour + (0,))
         tinted.putalpha(alpha)
         img.alpha_composite(tinted)
         near = ImageDraw.Draw(img)
     for s in ss:
         if not s.far:
-            poly(near, s.points, s.width, s.fill)
+            poly(near, s.points, s.width, s.fill, s.closed, s.rgb)
     cx, cy = f.px(centre)
     r = radius * f.scale * S
     near.ellipse((cx * S - r, cy * S - r, cx * S + r, cy * S + r), fill=EMERALD + (255,))
-    return img.resize((W, H), Image.LANCZOS)
+    return img.resize(size, Image.LANCZOS)
 
 
-def render_apng(frames_doc: dict, cam: Camera, path: Path, colours: int = 8) -> int:
+COLOURS_PER_HUE = 8  # palette entries one accent colour needs (its edge shades, the far limbs, the floor)
+
+
+def render_apng(frames_doc: dict, cam: Camera, path: Path, colours: int | None = None) -> int:
     frames = frames_doc["frames"]
+    if colours is None:  # a weapon drawn in its own colour needs its own shades in the palette
+        hues = 1 + len({p.get("role") for f in frames[:1] for p in f.get("props", []) if p.get("role") in ROLE_COLOURS})
+        colours = COLOURS_PER_HUE * hues
     f = fit(frames, cam)
     ms = round(1000 / frames_doc["fps"])
     images: list[Image.Image] = []

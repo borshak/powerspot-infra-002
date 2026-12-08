@@ -1,0 +1,36 @@
+fizol exercise "Horizontal elbow"
+  version 0.3
+  rig humanoid
+
+  # Orthodox fighting stance: left foot forward, right foot back, both soles flat, knees soft, hands up
+  # at the chin. The other side (southpaw) is the mirror; describing both at once is a seam.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulders: flex 35
+    shoulders: adduct 10
+    elbows: flex 125
+    ground-lock: feet
+
+  step "Elbow: turn through" 0.3s snap:
+    shoulder_right: flex 80
+    shoulder_right: adduct 30
+    elbow_right: flex 150
+    pelvis: twist-left 25
+    spine: twist-left 15
+    ground-lock: feet
+
+  step "Back to guard" 0.35s settle:
+    shoulder_right: flex 35
+    shoulder_right: abduct 0
+    shoulder_right: adduct 10
+    elbow_right: flex 125
+    pelvis: twist-left 0
+    spine: twist-left 0
+    ground-lock: feet
+
+  repeat 5

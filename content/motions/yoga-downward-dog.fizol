@@ -1,0 +1,38 @@
+fizol exercise "Downward-facing dog"
+  version 0.3
+  rig humanoid
+
+  # Adho Mukha Svanasana from all fours: toes tucked, hips up, a long back; hands and feet stay
+  # planted (closed chain), the solver settles the shoulders and wrists.
+
+  pose start = all-fours
+
+  step "Tuck the toes" 1.5s flow:
+    ankles: plantarflex 0
+    ankles: dorsiflex 20
+    ground-lock: hands, knees, toes
+
+  step "Hips up, knees off the floor" 3s flow:
+    hips: flex 100
+    knees: flex 0
+    ankles: dorsiflex 25
+    shoulders: flex 170
+    ground-lock: hands, feet
+
+  step "Hold" 5s linear:
+    ground-lock: hands, feet
+
+  step "Knees down, toes still tucked" 2s settle:
+    hips: flex 90
+    knees: flex 90
+    ankles: plantarflex 0
+    ankles: dorsiflex 30
+    ground-lock: hands, knees, toes
+
+  step "Lay the feet flat" 1.2s settle:
+    knees: flex 90
+    ankles: dorsiflex 0
+    ankles: plantarflex 65
+    ground-lock: hands, knees, shins
+
+  repeat 1

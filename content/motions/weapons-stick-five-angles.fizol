@@ -1,0 +1,114 @@
+fizol exercise "Stick: five angles"
+  version 0.4
+  rig humanoid
+  prop baton = stick
+
+  # The five angles of attack of the Filipino blade and stick arts: 1 and 2 the high diagonals down
+  # (forehand from the right, backhand from the left), 3 and 4 the horizontals at the waist, 5 the thrust.
+  # Each strike flows on into the chamber of the next (no stop): the weapon is aimed (`aim:`), the arm
+  # follows. Orthodox stance, the weapon in the rear (right) hand, the live hand at the chest.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulder_left: flex 45
+    shoulder_left: adduct 20
+    elbow_left: flex 110
+    carry: hand_right baton forward
+    aim: baton at forward-right-down 0.5 tip forward-up
+    ground-lock: feet
+
+  step "1: chamber high right" 0.5s flow:
+    aim: baton at up-right 0.5 tip back-up edge up
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "1: cut" 0.25s snap:
+    aim: baton at forward 0.85 tip forward-up-left edge down
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "1: through to the low left" 0.25s settle:
+    aim: baton at forward-down-left 0.8 tip down-left
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "2: chamber high left" 0.5s flow:
+    aim: baton at up-left 0.4 tip back-up edge up
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "2: cut" 0.25s snap:
+    aim: baton at forward 0.85 tip forward-up-right edge down
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "2: through to the low right" 0.25s settle:
+    aim: baton at forward-down-right 0.8 tip down-right
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: chamber right" 0.5s flow:
+    aim: baton at right 0.5 tip back edge forward
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: cut" 0.25s snap:
+    aim: baton at forward-right-down 0.85 tip forward-left edge left
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "3: through to the left" 0.25s settle:
+    aim: baton at left-forward-down 0.75 tip left
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "4: chamber left" 0.4s flow:
+    aim: baton at left 0.45 tip left edge forward
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "4: cut" 0.25s snap:
+    aim: baton at forward-down 0.85 tip forward-right edge right
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "4: through to the right" 0.25s settle:
+    aim: baton at right-forward-down 0.75 tip right
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "5: chamber at the hip" 0.5s flow:
+    aim: baton at down-right 0.4 tip forward edge down
+    pelvis: twist-right 15
+    spine: twist-right 10
+    ground-lock: feet
+
+  step "5: thrust" 0.3s snap:
+    aim: baton at forward-right 0.85 tip forward edge down
+    pelvis: twist-left 20
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "Back to guard" 0.6s settle:
+    aim: baton at forward-right-down 0.5 tip forward-up edge forward
+    pelvis: twist-left 0
+    spine: twist-left 0
+    ground-lock: feet
+
+  repeat 2

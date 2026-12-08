@@ -51,7 +51,7 @@ description:
 
     > No fuerces: deja que el peso del cuerpo trabaje.
 media:
-- file: forward-fold.svg
+- file: forward-fold.webm
   kind: animation
   alt:
     uk-UA: Фігура плавно нахиляється вперед, долоні до підлоги

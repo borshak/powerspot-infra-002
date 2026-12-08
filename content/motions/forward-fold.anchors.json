@@ -1,0 +1,327 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Fold",
+   "fingerprint": "e9345eec0785f7b1",
+   "pose": {
+    "ankle_left": [
+     2.894330312,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     2.894330312,
+     0.0,
+     0.0
+    ],
+    "chest": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.255744937,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.255744937,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     112.894330312,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -133.666835818,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -133.666835818,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     39.694256673,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     39.694256673,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.98197742,
+    0.188998273,
+    0.0,
+    -0.188998273,
+    0.98197742
+   ],
+   "t": [
+    -0.0,
+    0.919223655,
+    -0.168920725
+   ],
+   "support": [
+    "sole_left",
+    "sole_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Fold",
+     "code": "hinge.centre",
+     "message": "hinge 110°: pelvis moved 4.3 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.04310025749593274
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hang",
+   "fingerprint": "2d2204c091d87e9b",
+   "pose": {
+    "ankle_left": [
+     2.894330312,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     2.894330312,
+     0.0,
+     0.0
+    ],
+    "chest": [
+     15.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.255744937,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.255744937,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     8.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     112.894330312,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -133.666835818,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -133.666835818,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     39.694256673,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     39.694256673,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.98197742,
+    0.188998273,
+    0.0,
+    -0.188998273,
+    0.98197742
+   ],
+   "t": [
+    -0.0,
+    0.919223655,
+    -0.168920725
+   ],
+   "support": [
+    "sole_left",
+    "sole_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hang",
+     "code": "hinge.centre",
+     "message": "hinge 110°: pelvis moved 4.3 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.04310025749593274
+     }
+    }
+   ]
+  },
+  {
+   "name": "Roll up",
+   "fingerprint": "abb77b86ec5b9c6b",
+   "pose": {
+    "chest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+id: 01a24756-0b55-75d8-8e06-4c19fe218b6d
+slug: kettlebell-long-cycle-squat
+status: active
+discipline: kettlebells
+difficulty: 3
+equipment:
+- kettlebell
+title:
+  uk-UA: Присід з гирею, довгий цикл
+  ru-RU: Присед с гирей, длинный цикл
+  en-US: Kettlebell squat, long cycle
+  es-ES: Sentadilla con pesa rusa, ciclo largo
+summary:
+  uk-UA: Підйом гирі на груди, присід, мах між ніг — і знову.
+  ru-RU: Подъём гири на грудь, присед, мах между ног — и снова.
+  en-US: Clean the bell to the chest, squat, swing it between the legs, repeat.
+  es-ES: Sube la pesa al pecho, sentadilla, balanceo entre las piernas y otra vez.
+description:
+  uk-UA: '1. З маху між ніг підніміть гирю на груди: таз штовхає, рука лише направляє.
+
+    2. Гиря на передпліччі, лікоть притиснутий. Сядьте якнайглибше з рівною спиною, п''яти на підлозі.
+
+    3. Встаньте і опустіть гирю між ніг у мах — це початок наступного повторення.
+
+
+    > Почніть з легкої гирі: техніка важливіша за вагу. Спина рівна, гиря під контролем на кожному повторенні.'
+  ru-RU: '1. С маха между ног поднимите гирю на грудь: таз толкает, рука лишь направляет.
+
+    2. Гиря на предплечье, локоть прижат. Сядьте как можно глубже с ровной спиной, пятки на полу.
+
+    3. Встаньте и опустите гирю между ног в мах — это начало следующего повторения.
+
+
+    > Начните с лёгкой гири: техника важнее веса. Спина ровная, гиря под контролем на каждом повторении.'
+  en-US: '1. From the backswing, clean the bell to the chest: the hips drive, the arm only guides.
+
+    2. Bell on the forearm, elbow tucked in. Squat as deep as you can with a straight back, heels down.
+
+    3. Stand up and drop the bell between the legs into the swing: that starts the next rep.
+
+
+    > Start with a light bell: technique comes before weight. Keep the back straight and the bell under control
+    on every rep.'
+  es-ES: '1. Desde el balanceo, sube la pesa al pecho: empuja la cadera, el brazo solo guía.
+
+    2. Pesa sobre el antebrazo, codo pegado. Baja tan profundo como puedas con la espalda recta, talones en el suelo.
+
+    3. Sube y deja caer la pesa entre las piernas en el balanceo: así empieza la siguiente repetición.
+
+
+    > Empieza con una pesa ligera: la técnica va antes que el peso. Espalda recta y la pesa bajo control en cada
+    repetición.'
+dosage:
+  measure: reps
+  amount: 8
+  sides: each
+  tempoSeconds: 5
+  restSeconds: 60
+  progression:
+    step: 2
+    min: 4
+    max: 16
+media:
+- file: kettlebell-long-cycle-squat.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура піднімає гирю на груди, присідає з нею і опускає гирю між ніг
+    ru-RU: Фигура поднимает гирю на грудь, приседает с ней и опускает гирю между ног
+    en-US: The figure cleans the bell to the chest, squats with it and drops it between the legs
+    es-ES: La figura sube la pesa al pecho, hace una sentadilla y la baja entre las piernas
+defaultPhase: main

@@ -1,0 +1,49 @@
+fizol exercise "Tree pose"
+  version 0.3
+  rig humanoid
+
+  # Vrksasana on the left leg: the weight goes over the left foot first (`weight:`), the right knee
+  # opens to the side, the sole rests on the inner left thigh above the knee.
+
+  pose start = standing:
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+
+  step "Right foot to the inner left thigh" 2.5s flow:
+    hip_right: abduct 45
+    hip_right: flex 55
+    hip_right: rotate-out 45
+    knee_right: flex 140
+    ankle_right: plantarflex 30
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Arms up overhead" 2.5s flow:
+    shoulders: flex 170
+    elbows: flex 10
+    ground-lock: foot_left
+    weight: foot_left
+
+  step "Hold" 5s linear:
+    ground-lock: foot_left
+    weight: foot_left
+
+  step "Arms down" 2s settle:
+    shoulders: flex 0
+    elbows: flex 0
+    ground-lock: foot_left
+    weight: foot_left
+
+  step "Foot down" 2s settle:
+    hip_right: flex 0
+    hip_right: rotate-out 0
+    hip_right: abduct 6
+    knee_right: flex 0
+    ankle_right: plantarflex 0
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 1

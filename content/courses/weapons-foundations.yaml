@@ -1,0 +1,15 @@
+id: 01a24bc5-f438-770d-b131-9a723c5728ba
+slug: weapons-foundations
+status: active
+title:
+  uk-UA: Палиця, мачете й ніж з нуля
+  ru-RU: Палка, мачете и нож с нуля
+  en-US: Stick, machete and knife from scratch
+  es-ES: Bastón, machete y cuchillo desde cero
+summary:
+  uk-UA: 'Одна основа для будь-якої зброї: п''ять кутів атаки, які перетікають один в один.'
+  ru-RU: 'Одна основа для любого оружия: пять углов атаки, перетекающих один в другой.'
+  en-US: 'One base for any weapon: five angles of attack flowing one into the next.'
+  es-ES: 'Una base para cualquier arma: cinco ángulos de ataque que fluyen uno en otro.'
+sessions:
+- weapons-basics

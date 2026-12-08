@@ -1,0 +1,64 @@
+{
+  "id": "stick@1",
+  "aliases": [
+    "stick",
+    "baston"
+  ],
+  "role": "weapon",
+  "description": "A medium stick (rattan baston, a short club): about 70 cm, the hand a fist's width from the butt end.",
+  "sources": [
+    "Filipino martial arts training stick: 26–30 in (66–76 cm), about 1 in (2.5 cm) thick, rattan 300–450 g"
+  ],
+  "convention": "Metres. The prop's own frame: origin at the middle of the grip (the hand's grip point, rig `hand.grip`), +Y along the weapon from the hand towards its striking end, +Z towards the edge (a blade) or the striking face. `lines` are drawn polylines in the prop's plane as [y, z] pairs. A hold names the weapon's +Y and +Z in the hand: `thumb` (out of the thumb side of the fist), `fingers` (the way the straight fingers point, the knuckles of the fist), `palm` (out of the palm) — the side of the hand is the rig's, so one hold serves both hands.",
+  "mass": {
+    "defaultKg": 0.35,
+    "minKg": 0.2,
+    "maxKg": 1.2
+  },
+  "geometry": {
+    "shape": "shaft",
+    "length": 0.7,
+    "thickness": 0.025,
+    "com": 0.29,
+    "lines": [
+      [
+        [
+          -0.06,
+          0.0
+        ],
+        [
+          0.64,
+          0.0
+        ]
+      ]
+    ]
+  },
+  "holds": {
+    "forward": {
+      "description": "Hammer grip: the weapon comes out of the thumb side of the fist, tilted a little towards the knuckles; the edge (striking face) towards the knuckles.",
+      "hands": [
+        1
+      ],
+      "axis": {
+        "thumb": 0.96,
+        "fingers": 0.28
+      },
+      "edge": {
+        "fingers": 1
+      }
+    },
+    "reverse": {
+      "description": "Reverse (ice-pick) grip: the weapon comes out of the little-finger side of the fist; the edge towards the knuckles.",
+      "hands": [
+        1
+      ],
+      "axis": {
+        "thumb": -0.96,
+        "fingers": 0.28
+      },
+      "edge": {
+        "fingers": 1
+      }
+    }
+  }
+}

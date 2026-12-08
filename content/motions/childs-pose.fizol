@@ -1,4 +1,5 @@
 fizol stretch "Child's pose"
+  version 0.2
   rig humanoid
   pose start = kneeling
 

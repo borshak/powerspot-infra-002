@@ -1,0 +1,15 @@
+id: 01a24857-ed46-7037-80c9-2337276e812d
+slug: yoga-foundations
+status: active
+title:
+  uk-UA: Йога з нуля
+  ru-RU: Йога с нуля
+  en-US: Yoga from scratch
+  es-ES: Yoga desde cero
+summary:
+  uk-UA: Базові пози хатха-йоги й дихання для початківців.
+  ru-RU: Базовые позы хатха-йоги и дыхание для начинающих.
+  en-US: Basic hatha yoga poses and breathing for beginners.
+  es-ES: Posturas básicas de hatha yoga y respiración para principiantes.
+sessions:
+- yoga-basics

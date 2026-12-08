@@ -1,0 +1,75 @@
+id: 01a24849-2245-74ff-84c3-bb32aa0a9da2
+slug: general-fitness-squat
+status: active
+discipline: general-fitness
+difficulty: 1
+title:
+  uk-UA: Присідання
+  ru-RU: Приседания
+  en-US: Bodyweight squat
+  es-ES: Sentadilla
+summary:
+  uk-UA: Таз назад і вниз, коліна над носками, руки вперед для рівноваги.
+  ru-RU: Таз назад и вниз, колени над носками, руки вперёд для равновесия.
+  en-US: Hips back and down, knees over the toes, arms forward for balance.
+  es-ES: Cadera atrás y abajo, rodillas sobre las puntas, brazos al frente para equilibrarte.
+description:
+  uk-UA: |-
+    1. Стопи трохи ширше за таз, носки злегка назовні.
+
+    2. Відведіть таз назад і опустіться, поки стегна не стануть паралельно підлозі. Руки вперед.
+
+    3. Відштовхніться від підлоги всією стопою й встаньте.
+
+    П'яти не відривайте, спина рівна.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Стопы чуть шире таза, носки слегка наружу.
+
+    2. Отведите таз назад и опуститесь, пока бёдра не станут параллельно полу. Руки вперёд.
+
+    3. Оттолкнитесь от пола всей стопой и встаньте.
+
+    Пятки не отрывайте, спина ровная.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Feet a little wider than the hips, toes slightly out.
+
+    2. Send the hips back and lower until the thighs are level with the floor. Arms forward.
+
+    3. Push the floor away through the whole foot and stand up.
+
+    Keep the heels down and the back flat.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. Pies algo más abiertos que la cadera, puntas un poco hacia fuera.
+
+    2. Lleva la cadera atrás y baja hasta que los muslos queden paralelos al suelo. Brazos al frente.
+
+    3. Empuja el suelo con todo el pie y ponte de pie.
+
+    Talones apoyados, espalda recta.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 12
+  sets: 3
+  tempoSeconds: 3
+  restSeconds: 45
+  progression:
+    step: 2
+    min: 8
+    max: 25
+media:
+- file: general-fitness-squat.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура присідає й встає, руки витягнуті вперед
+    ru-RU: Фигура приседает и встаёт, руки вытянуты вперёд
+    en-US: The figure squats down and stands up, arms reaching forward
+    es-ES: La figura baja en sentadilla y sube con los brazos al frente
+defaultPhase: main

@@ -2,12 +2,14 @@
 #   camera: side | front | oblique (three-quarter, slightly from above); facing: right | left;
 #           yaw / pitch (degrees) override the camera's angles
 #   focus: a close-up region from the rig — head | upper-body | hands | feet (omit: full figure)
-#   media: the format the illustration ships as — svg (default) | apng
-#          (animated PNG stays first-class: processed photos will arrive in it)
+#   media: the format the illustration ships as — webm (default: VP9 with alpha, the app's media
+#          format, the one filmed people will arrive in) | svg | apng
+#   fps: frames per second of the illustration (default 10); a video shows its frames as they are
+#        (SVG interpolated between them), so slow motions keep 10 too
 defaults:
   camera: side
   facing: right
-  media: svg
+  media: webm
 motions:
   neck-rolls:
     camera: front
@@ -15,4 +17,41 @@ motions:
   hip-circles:
     camera: front
   shoulder-circles:
+    camera: front
+  kettlebell-turkish-get-up:
+    camera: oblique
+  # punches and elbows turn the trunk: three-quarter view shows it, a profile hides it
+  boxing-jab-cross:
+    camera: oblique
+  boxing-lead-hook:
+    camera: oblique
+  boxing-rear-uppercut:
+    camera: oblique
+  muay-thai-horizontal-elbow:
+    camera: oblique
+  kickboxing-roundhouse-kick:
+    camera: oblique
+  yoga-mountain-arms-up:
+    camera: front
+  yoga-tree:
+    camera: front
+  yoga-chair: {}
+  yoga-downward-dog: {}
+  yoga-seated-forward-bend: {}
+  yoga-cobra: {}
+  general-fitness-forearm-plank: {}
+  yoga-warrior-2:
+    camera: front
+  yoga-warrior-1: {}
+  yoga-triangle:
+    camera: front
+  weapons-stick-five-angles:
+    camera: front
+  weapons-machete-five-angles:
+    camera: front
+  weapons-knife-five-angles:
+    camera: front
+  weapons-knife-reverse-grip:
+    camera: front
+  weapons-karambit:
     camera: front

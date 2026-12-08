@@ -8,9 +8,9 @@
   "additionalProperties": false,
   "properties": {
     "version": {
-      "description": "Version of this contract (FRAMES_VERSION in the solver).",
+      "description": "Version of this contract (FRAMES_VERSION in the solver). 0.2 adds props; 0.3 adds a prop's `role` (weapons drawn in their own colour).",
       "type": "string",
-      "pattern": "^0\\.1\\.\\d+$"
+      "pattern": "^0\\.[23]\\.\\d+$"
     },
     "rig": { "description": "Rig registry id, e.g. `humanoid@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
     "height": { "description": "Figure height, metres.", "type": "number", "exclusiveMinimum": 0 },
@@ -72,7 +72,7 @@
     },
     "frame": {
       "type": "object",
-      "required": ["label", "joints", "tips", "head", "com", "support", "margin", "contacts", "palms"],
+      "required": ["label", "joints", "tips", "head", "com", "support", "margin", "contacts", "palms", "props"],
       "additionalProperties": false,
       "properties": {
         "label": { "description": "The step this frame belongs to.", "type": "string" },
@@ -90,7 +90,7 @@
           "additionalProperties": false,
           "properties": { "left": { "$ref": "#/$defs/hand" }, "right": { "$ref": "#/$defs/hand" } }
         },
-        "com": { "description": "Centre of mass of the whole figure.", "$ref": "#/$defs/vec3" },
+        "com": { "description": "Centre of mass of the whole figure with the props in its hands.", "$ref": "#/$defs/vec3" },
         "support": {
           "description": "The support polygon: convex hull of the loaded contact points, as floor points [x, z] in order. Empty without support.",
           "type": "array",
@@ -101,7 +101,34 @@
           "description": "Surfaces carrying load: declared contacts and limbs that reached the floor.",
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$" }
+        },
+        "props": {
+          "description": "Every declared prop, in the hands or on the floor, in the same order in every frame.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/prop" }
         }
+      }
+    },
+    "prop": {
+      "description": "A prop drawn as spheres and polylines in world space: renderers need no knowledge of what it is.",
+      "type": "object",
+      "required": ["name", "prop", "held", "spheres", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "The instance named in the document (`kb`).", "type": "string" },
+        "prop": { "description": "Registry id, e.g. `kettlebell@1`.", "type": "string", "pattern": "^[a-z][a-z0-9-]*@\\d+$" },
+        "held": { "description": "The hand holding it (`hand_right`), `hands` when both hold it, or null on the floor.", "type": ["string", "null"] },
+        "role": { "description": "What the prop is for, from the prop registry (`apparatus`, `weapon`): renderers colour by it. Absent: `apparatus`.", "type": "string", "pattern": "^[a-z][a-z-]*$" },
+        "spheres": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["centre", "radius"],
+            "additionalProperties": false,
+            "properties": { "centre": { "$ref": "#/$defs/vec3" }, "radius": { "type": "number", "exclusiveMinimum": 0 } }
+          }
+        },
+        "lines": { "type": "array", "items": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/vec3" } } }
       }
     }
   }

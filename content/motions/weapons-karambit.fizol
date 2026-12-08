@@ -1,0 +1,112 @@
+fizol exercise "Karambit"
+  version 0.4
+  rig humanoid
+  prop claw = karambit
+
+  # The karambit in reverse grip (the index finger in the ring): the knife's reverse-grip angles, the
+  # hooked blade drawing through each cut.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulder_left: flex 45
+    shoulder_left: adduct 20
+    elbow_left: flex 110
+    carry: hand_right claw reverse
+    aim: claw at forward-right-down 0.4 tip down-forward
+    ground-lock: feet
+
+  step "1: chamber high right" 0.5s flow:
+    aim: claw at up-right 0.4 tip forward-down edge up
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "1: cut" 0.25s snap:
+    aim: claw at forward 0.68 tip back-down-right edge down
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "1: through to the low left" 0.25s settle:
+    aim: claw at forward-down-left 0.64 tip up-right
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "2: chamber high left" 0.5s flow:
+    aim: claw at up-left 0.32 tip forward-down edge up
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "2: cut" 0.25s snap:
+    aim: claw at forward 0.68 tip back-down-left edge down
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "2: through to the low right" 0.25s settle:
+    aim: claw at forward-down-right 0.64 tip up-left
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: chamber right" 0.5s flow:
+    aim: claw at right 0.4 tip forward edge forward
+    pelvis: twist-right 15
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "3: cut" 0.25s snap:
+    aim: claw at forward-right-down 0.68 tip back-right edge left
+    pelvis: twist-left 15
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "3: through to the left" 0.25s settle:
+    aim: claw at left-forward-down 0.6 tip up-right
+    pelvis: twist-left 25
+    spine: twist-left 20
+    ground-lock: feet
+
+  step "4: chamber left" 0.4s flow:
+    aim: claw at left 0.36 tip right edge forward
+    pelvis: twist-left 25
+    spine: twist-left 25
+    ground-lock: feet
+
+  step "4: cut" 0.25s snap:
+    aim: claw at forward-down 0.68 tip back-left edge right
+    pelvis: twist-left 5
+    spine: twist-left 0
+    ground-lock: feet
+
+  step "4: through to the right" 0.25s settle:
+    aim: claw at right-forward-down 0.6 tip left
+    pelvis: twist-right 10
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "5: chamber high" 0.5s flow:
+    aim: claw at up-right 0.36 tip forward-down edge forward
+    pelvis: twist-right 15
+    spine: twist-right 10
+    ground-lock: feet
+
+  step "5: stab down" 0.3s snap:
+    aim: claw at forward-down 0.64 tip down-forward edge forward
+    pelvis: twist-left 20
+    spine: twist-left 10
+    ground-lock: feet
+
+  step "Back to guard" 0.6s settle:
+    aim: claw at forward-right-down 0.36 tip down-forward edge forward
+    pelvis: twist-left 0
+    spine: twist-left 0
+    ground-lock: feet
+
+  repeat 2

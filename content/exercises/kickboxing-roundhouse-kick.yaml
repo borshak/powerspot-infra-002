@@ -1,0 +1,100 @@
+id: 01a24822-4957-7751-b060-144d811a29b8
+slug: kickboxing-roundhouse-kick
+status: active
+discipline: martial-arts
+difficulty: 4
+title:
+  uk-UA: Круговий удар ногою
+  ru-RU: Круговой удар ногой
+  en-US: Roundhouse kick
+  es-ES: Patada circular
+summary:
+  uk-UA: 'Задньою ногою по дузі: розворот на передній стопі, гомілка б''є збоку.'
+  ru-RU: 'Задней ногой по дуге: разворот на передней стопе, голень бьёт сбоку.'
+  en-US: 'The rear leg in an arc: pivot on the lead foot, the shin strikes from the side.'
+  es-ES: 'La pierna atrasada en arco: giro sobre el pie adelantado, la tibia golpea de lado.'
+description:
+  uk-UA: |-
+    1. Бойова стійка: ліва нога попереду, кулаки біля підборіддя.
+
+    2. Перенесіть вагу на передню ногу: таз іде вперед, п'ята задньої ноги піднімається.
+
+    3. Розверніться на подушечці передньої стопи — п'ята йде вперед, таз повертається. Заднє коліно піднімається збоку.
+
+    4. Випряміть ногу по дузі на рівні пояса, корпус відхиляється від удару, руки в захисті.
+
+    5. Зігніть коліно, розверніться назад і поверніть ногу в стійку.
+
+    Потім у лівобічній стійці — іншою ногою.
+
+    Без розвороту опорної стопи удар навантажує коліно: спочатку повільно, на висоті коліна.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Боевая стойка: левая нога впереди, кулаки у подбородка.
+
+    2. Перенесите вес на переднюю ногу: таз идёт вперёд, пятка задней ноги поднимается.
+
+    3. Развернитесь на подушечке передней стопы — пятка уходит вперёд, таз поворачивается. Заднее колено поднимается сбоку.
+
+    4. Выпрямите ногу по дуге на уровне пояса, корпус отклоняется от удара, руки в защите.
+
+    5. Согните колено, развернитесь обратно и верните ногу в стойку.
+
+    Затем в левосторонней стойке — другой ногой.
+
+    Без разворота опорной стопы удар нагружает колено: сначала медленно, на высоте колена.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Fighting stance: left foot forward, fists at the chin.
+
+    2. Shift your weight onto the lead leg: the hips move forward and the rear heel lifts.
+
+    3. Pivot on the ball of the lead foot, heel turning forward and hips turning over. The rear knee comes up from the side.
+
+    4. Swing the leg straight in an arc at waist height; lean the trunk away from the kick, hands up.
+
+    5. Fold the knee, turn back and return the leg to the stance.
+
+    Then in the southpaw stance with the other leg.
+
+    Without the pivot of the support foot the kick strains the knee: start slowly, at knee height.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. Guardia: pie izquierdo delante, puños en la barbilla.
+
+    2. Pasa el peso a la pierna adelantada: la cadera avanza y el talón de atrás se levanta.
+
+    3. Gira sobre la planta del pie adelantado: el talón va hacia delante y la cadera gira. La rodilla de atrás sube por el lado.
+
+    4. Extiende la pierna en arco a la altura de la cintura; el tronco se inclina hacia el otro lado, manos en guardia.
+
+    5. Recoge la rodilla, deshaz el giro y vuelve la pierna a la guardia.
+
+    Después en guardia zurda, con la otra pierna.
+
+    Sin girar el pie de apoyo la patada carga la rodilla: empieza despacio, a la altura de la rodilla.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: reps
+  amount: 6
+  sides: each
+  sets: 2
+  tempoSeconds: 4
+  restSeconds: 45
+  progression:
+    step: 2
+    min: 4
+    max: 15
+media:
+- file: kickboxing-roundhouse-kick.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура переносить вагу вперед, розвертається на передній стопі й б'є задньою ногою по дузі
+    ru-RU: Фигура переносит вес вперёд, разворачивается на передней стопе и бьёт задней ногой по дуге
+    en-US: The figure shifts forward, pivots on the lead foot and swings the rear leg round in an arc
+    es-ES: La figura pasa el peso delante, gira sobre el pie adelantado y lanza la pierna atrasada en arco
+defaultPhase: main

@@ -1,0 +1,49 @@
+fizol exercise "Jab and cross"
+  version 0.3
+  rig humanoid
+
+  # Orthodox fighting stance: left foot forward, right foot back, both soles flat, knees soft, hands up
+  # at the chin. The other side (southpaw) is the mirror; describing both at once is a seam.
+
+  pose start = standing:
+    hip_left: flex 25
+    knee_left: flex 25
+    hip_right: extend 15
+    knee_right: flex 5
+    ankle_right: dorsiflex 20
+    shoulders: flex 35
+    shoulders: adduct 10
+    elbows: flex 125
+    ground-lock: feet
+
+  step "Jab" 0.25s snap:
+    shoulder_left: flex 90
+    shoulder_left: adduct 5
+    elbow_left: flex 0
+    spine: twist-right 15
+    ground-lock: feet
+
+  step "Back to guard" 0.25s settle:
+    shoulder_left: flex 35
+    shoulder_left: adduct 10
+    elbow_left: flex 125
+    spine: twist-right 0
+    ground-lock: feet
+
+  step "Cross" 0.3s snap:
+    shoulder_right: flex 90
+    shoulder_right: adduct 10
+    elbow_right: flex 0
+    pelvis: twist-left 25
+    spine: twist-left 15
+    ground-lock: feet
+
+  step "Back to guard" 0.3s settle:
+    shoulder_right: flex 35
+    shoulder_right: adduct 10
+    elbow_right: flex 125
+    pelvis: twist-left 0
+    spine: twist-left 0
+    ground-lock: feet
+
+  repeat 5

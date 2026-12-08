@@ -66,7 +66,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{errors} error(s), {len(problems) - errors} warning(s)")
             return 1 if errors else 0
         if args.cmd == "approve":
-            for line in pipeline.approve(content, args.targets, args.locale, args.by):
+            try:
+                done = pipeline.approve(content, args.targets, args.locale, args.by)
+            except ValueError as e:
+                print(f"error: {e}", file=sys.stderr)
+                return 1
+            for line in done:
                 print(line)
             return 0
         if args.cmd == "build":
@@ -78,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
             import json
 
             built = json.loads((args.out / "bundle.json").read_text(encoding="utf-8"))
-            counts = {k: len(built[k]) for k in KINDS}
+            counts = {k: len(built.get(k, [])) for k in KINDS}
             print(f"built {args.out / 'bundle.json'}" + (" (drafts included)" if args.drafts else ""))
             print(", ".join(f"{v} {k}" for k, v in counts.items()))
             if sum(counts.values()) == 0:

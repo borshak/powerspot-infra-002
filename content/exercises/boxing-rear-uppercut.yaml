@@ -1,0 +1,83 @@
+id: 01a247fa-364a-735f-bb7c-0a36bc00abae
+slug: boxing-rear-uppercut
+status: active
+discipline: martial-arts
+difficulty: 2
+title:
+  uk-UA: Аперкот задньою рукою
+  ru-RU: Апперкот задней рукой
+  en-US: Rear uppercut
+  es-ES: Uppercut con la mano atrasada
+summary:
+  uk-UA: 'Удар знизу вгору правою: корпус повертається вліво, кулак іде до підборіддя суперника.'
+  ru-RU: 'Удар снизу вверх правой: корпус поворачивается влево, кулак идёт к подбородку соперника.'
+  en-US: 'An upward punch with the right: the trunk turns left and the fist rises to an opponent''s chin.'
+  es-ES: 'Golpe de abajo arriba con la derecha: el tronco gira a la izquierda y el puño sube hacia la barbilla del rival.'
+description:
+  uk-UA: |-
+    1. Бойова стійка: ліва нога попереду, стопи на ширині плечей по діагоналі, коліна м'які, кулаки біля підборіддя, лікті притиснуті.
+
+    2. Поверніть корпус уліво й штовхніть праву руку вгору й уперед: лікоть зігнутий, кулак долонею до себе.
+
+    3. Кулак зупиняється на рівні підборіддя, ліва рука захищає обличчя. Поверніть праву руку в захист.
+
+    Не опускайте руку перед ударом і не закидайте голову назад.
+
+    Потім у лівобічній стійці — іншою рукою.
+
+    > Бийте в повітря не на повну силу: лікоть і коліно не випрямляйте до клацання. Удари по мішку й спаринг — лише з тренером.
+  ru-RU: |-
+    1. Боевая стойка: левая нога впереди, стопы на ширине плеч по диагонали, колени мягкие, кулаки у подбородка, локти прижаты.
+
+    2. Поверните корпус влево и толкните правую руку вверх и вперёд: локоть согнут, кулак ладонью к себе.
+
+    3. Кулак останавливается на уровне подбородка, левая рука защищает лицо. Верните правую руку в защиту.
+
+    Не опускайте руку перед ударом и не запрокидывайте голову.
+
+    Затем в левосторонней стойке — другой рукой.
+
+    > Бейте в воздух не в полную силу: локоть и колено не выпрямляйте до щелчка. Удары по мешку и спарринг — только с тренером.
+  en-US: |-
+    1. Fighting stance: left foot forward, feet shoulder-width apart on a diagonal, knees soft, fists at the chin, elbows in.
+
+    2. Turn the trunk left and drive the right hand up and forward: elbow bent, palm facing you.
+
+    3. The fist stops at chin height while the left hand guards the face. Bring the right back to guard.
+
+    Do not drop the hand before the punch and do not throw the head back.
+
+    Then in the southpaw stance with the other hand.
+
+    > Strike the air at about 80 %: never snap the elbow or the knee straight. Bag work and sparring only with a coach.
+  es-ES: |-
+    1. Guardia: pie izquierdo delante, pies a la anchura de los hombros en diagonal, rodillas flexionadas, puños en la barbilla, codos pegados.
+
+    2. Gira el tronco a la izquierda y empuja la mano derecha hacia arriba y adelante: codo flexionado, palma hacia ti.
+
+    3. El puño se detiene a la altura de la barbilla y la izquierda protege la cara. Vuelve con la derecha a la guardia.
+
+    No bajes la mano antes del golpe ni eches la cabeza atrás.
+
+    Después en guardia zurda, con la otra mano.
+
+    > Golpea al aire sin llegar al máximo: no bloquees el codo ni la rodilla de golpe. El saco y el sparring, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 30
+  sides: each
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 10
+    min: 20
+    max: 90
+media:
+- file: boxing-rear-uppercut.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура в бойовій стійці б'є правою рукою знизу вгору
+    ru-RU: Фигура в боевой стойке бьёт правой рукой снизу вверх
+    en-US: In a fighting stance the figure throws a right uppercut
+    es-ES: En guardia, la figura lanza un uppercut de derecha
+defaultPhase: main

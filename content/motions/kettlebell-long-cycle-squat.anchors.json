@@ -1,0 +1,498 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "69292b4b1d8df172",
+   "pose": {
+    "ankle_left": [
+     -12.231567327,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.231567327,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.768432673,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953720011,
+    0.300696093,
+    0.0,
+    -0.300696093,
+    0.953720011
+   ],
+   "t": [
+    0.0,
+    0.886268621,
+    -0.098240769
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.03135685257538923
+     }
+    }
+   ]
+  },
+  {
+   "name": "Clean: hips drive, the bell rises",
+   "fingerprint": "2fc03022053de2a9",
+   "pose": {
+    "ankle_left": [
+     0.425605364,
+     0.0,
+     -9.146327977
+    ],
+    "ankle_right": [
+     0.425319331,
+     0.0,
+     9.146502865
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.225817508,
+     2.067994121,
+     9.410678372
+    ],
+    "hip_right": [
+     -0.225807559,
+     -2.068786766,
+     -9.411269749
+    ],
+    "knee_left": [
+     5.685921879,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.686338684,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     4.934865119,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -10.0,
+     0.0,
+     10.0
+    ]
+   },
+   "R": [
+    1.0,
+    -2.874e-06,
+    -1.37e-07,
+    2.874e-06,
+    0.995440711,
+    0.095382337,
+    -1.37e-07,
+    -0.095382337,
+    0.995440711
+   ],
+   "t": [
+    2.043e-06,
+    0.914151841,
+    -0.10773174
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Clean: hips drive, the bell rises",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 0.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.0009487833465368356
+     }
+    }
+   ]
+  },
+  {
+   "name": "Clean: catch in the rack",
+   "fingerprint": "234b49dd5c7cc119",
+   "pose": {
+    "ankle_left": [
+     -0.87262378,
+     0.0,
+     -9.046945757
+    ],
+    "ankle_right": [
+     -0.872710576,
+     0.0,
+     9.337530019
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.130048893,
+     2.613361795,
+     8.944259839
+    ],
+    "hip_right": [
+     -0.146996058,
+     -2.586907324,
+     -9.697849898
+    ],
+    "knee_left": [
+     1.488507214,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.51700667,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    0.999991877,
+    -0.004030637,
+    -2.326e-06,
+    0.004030637,
+    0.999991211,
+    0.001154027,
+    -2.326e-06,
+    -0.001154027,
+    0.999999334
+   ],
+   "t": [
+    0.002144624,
+    0.916210233,
+    -0.057907815
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Clean: catch in the rack",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 3.3 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.03265027008738585
+     }
+    }
+   ]
+  },
+  {
+   "name": "Squat with the bell in the rack",
+   "fingerprint": "68a0d10fc761b5e9",
+   "pose": {
+    "ankle_left": [
+     -25.834846457,
+     0.0,
+     -18.422528006
+    ],
+    "ankle_right": [
+     -25.838203492,
+     0.0,
+     18.424643558
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -106.420249282,
+     -18.311763216,
+     3.373759402
+    ],
+    "hip_right": [
+     -106.41806062,
+     18.313466497,
+     -3.359972048
+    ],
+    "knee_left": [
+     113.618012654,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     113.619058639,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     1.232578896,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    1.0,
+    4.939e-06,
+    -7.758e-06,
+    -7.148e-06,
+    0.948173742,
+    -0.317752349,
+    5.787e-06,
+    0.317752349,
+    0.948173742
+   ],
+   "t": [
+    -2.8986e-05,
+    0.451601254,
+    -0.300769618
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Squat with the bell in the rack",
+     "code": "balance.auto",
+     "message": "balance: auto adjusted trunk lean (pelvis hinge) +1°, ankles (x) -3°",
+     "data": {
+      "margin_before_m": -0.005334045347867521
+     }
+    },
+    {
+     "level": "info",
+     "where": "Squat with the bell in the rack",
+     "code": "contacts.plant",
+     "message": "laid sole_left, sole_right flat on the floor where they stand (0.4 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.003597190687544511,
+      "after_m": 9.626886910683566e-08
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stand up",
+   "fingerprint": "9bfa3dcdb930d386",
+   "pose": {
+    "ankle_left": [
+     1.165641973,
+     0.0,
+     -9.089679932
+    ],
+    "ankle_right": [
+     1.113925584,
+     0.0,
+     9.362464508
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.077742669,
+     2.34449445,
+     8.96350715
+    ],
+    "hip_right": [
+     -0.149939441,
+     -2.282340105,
+     -9.67733168
+    ],
+    "knee_left": [
+     1.182820044,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.310425504,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    0.999992642,
+    -0.003835732,
+    -6.2558e-05,
+    0.003835732,
+    0.9994608,
+    0.032609757,
+    -6.2558e-05,
+    -0.032609757,
+    0.999468159
+   ],
+   "t": [
+    0.001994848,
+    0.915930595,
+    -0.08613867
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Drop between the legs",
+   "fingerprint": "9b1c182245c328c0",
+   "pose": {
+    "ankle_left": [
+     -12.231567327,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.231567327,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.768432673,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953720011,
+    0.300696093,
+    0.0,
+    -0.300696093,
+    0.953720011
+   ],
+   "t": [
+    0.0,
+    0.886268621,
+    -0.098240769
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Drop between the legs",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.03135685257538923
+     }
+    }
+   ]
+  }
+ ]
+}

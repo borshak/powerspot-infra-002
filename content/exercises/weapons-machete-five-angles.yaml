@@ -1,0 +1,116 @@
+id: 01a24bc5-eecf-704d-b3da-3bd999cff9fb
+slug: weapons-machete-five-angles
+status: active
+discipline: weapons
+difficulty: 2
+equipment:
+- training-machete
+title:
+  uk-UA: 'Мачете: п''ять кутів атаки'
+  ru-RU: 'Мачете: пять углов атаки'
+  en-US: 'Machete: five angles of attack'
+  es-ES: 'Machete: cinco ángulos de ataque'
+summary:
+  uk-UA: 'Ті самі п''ять кутів з мачете: лезо веде кожен удар.'
+  ru-RU: 'Те же пять углов с мачете: лезвие ведёт каждый удар.'
+  en-US: 'The same five angles with a machete: the edge leads every cut.'
+  es-ES: 'Los mismos cinco ángulos con machete: el filo guía cada corte.'
+description:
+  uk-UA: |-
+    1. Станьте в стійку: ліва нога попереду, коліна м'які. Мачете у правій руці перед грудьми, ліва рука біля грудей.
+
+    2. Кут 1: замах над правим плечем — удар навскіс згори донизу вліво.
+
+    3. Кут 2: замах над лівим плечем — удар навскіс згори донизу вправо.
+
+    4. Кут 3: замах праворуч — горизонтальний удар на рівні пояса справа наліво.
+
+    5. Кут 4: з лівого боку — горизонтальний удар назад зліва направо.
+
+    6. Кут 5: від правого стегна — укол уперед, в центр.
+
+    7. Поверніться в стійку й почніть знову.
+
+    Не зупиняйтеся між ударами: кожен удар переходить у замах наступного. Таз і плечі повертаються разом з ударом.
+
+    Лезо дивиться туди, куди йде удар; вага клинка тягне руку крізь удар — не зупиняйте її силою.
+
+    > Лише тренувальна зброя: ротангова палиця, дерев'яний чи пластиковий клинок. Навколо — вільне місце на довжину руки зі зброєю. Робота в парі — тільки з тренером.
+  ru-RU: |-
+    1. Встаньте в стойку: левая нога впереди, колени мягкие. Мачете в правой руке перед грудью, левая рука у груди.
+
+    2. Угол 1: замах над правым плечом — удар наискось сверху вниз влево.
+
+    3. Угол 2: замах над левым плечом — удар наискось сверху вниз вправо.
+
+    4. Угол 3: замах справа — горизонтальный удар на уровне пояса справа налево.
+
+    5. Угол 4: с левой стороны — горизонтальный удар обратно слева направо.
+
+    6. Угол 5: от правого бедра — укол вперёд, в центр.
+
+    7. Вернитесь в стойку и начните снова.
+
+    Не останавливайтесь между ударами: каждый удар переходит в замах следующего. Таз и плечи поворачиваются вместе с ударом.
+
+    Лезвие смотрит туда, куда идёт удар; вес клинка тянет руку сквозь удар — не останавливайте её силой.
+
+    > Только тренировочное оружие: ротанговая палка, деревянный или пластиковый клинок. Вокруг — свободное место на длину руки с оружием. Работа в паре — только с тренером.
+  en-US: |-
+    1. Take the stance: left foot forward, knees soft. The machete in the right hand in front of the chest, the left hand at the chest.
+
+    2. Angle 1: chamber over the right shoulder, strike diagonally down to the left.
+
+    3. Angle 2: chamber over the left shoulder, strike diagonally down to the right.
+
+    4. Angle 3: chamber on the right, a horizontal strike at waist height from right to left.
+
+    5. Angle 4: from the left side, a horizontal strike back from left to right.
+
+    6. Angle 5: from the right hip, a thrust forward to the centre.
+
+    7. Return to the stance and start again.
+
+    Do not stop between strikes: each one flows into the chamber of the next. Turn the hips and shoulders with every strike.
+
+    The edge faces where the cut goes; let the weight of the blade carry the arm through, do not brake it.
+
+    > Training weapons only: a rattan stick, a wooden or plastic blade. Keep an arm-and-weapon's length of clear space around you. Partner drills only with a coach.
+  es-ES: |-
+    1. Ponte en guardia: pie izquierdo delante, rodillas flexionadas. El machete en la mano derecha delante del pecho, la izquierda junto al pecho.
+
+    2. Ángulo 1: preparación sobre el hombro derecho, golpe en diagonal hacia abajo a la izquierda.
+
+    3. Ángulo 2: preparación sobre el hombro izquierdo, golpe en diagonal hacia abajo a la derecha.
+
+    4. Ángulo 3: preparación a la derecha, golpe horizontal a la altura de la cintura de derecha a izquierda.
+
+    5. Ángulo 4: desde la izquierda, golpe horizontal de vuelta de izquierda a derecha.
+
+    6. Ángulo 5: desde la cadera derecha, estocada al frente, al centro.
+
+    7. Vuelve a la guardia y empieza de nuevo.
+
+    No te detengas entre golpes: cada uno fluye hacia la preparación del siguiente. Gira la cadera y los hombros con cada golpe.
+
+    El filo mira hacia donde va el corte; deja que el peso de la hoja lleve el brazo, no lo frenes.
+
+    > Solo armas de entrenamiento: bastón de ratán, hoja de madera o plástico. Deja libre a tu alrededor la longitud del brazo con el arma. El trabajo en pareja, solo con entrenador.
+dosage:
+  measure: duration
+  amount: 45
+  sets: 2
+  restSeconds: 30
+  progression:
+    step: 15
+    min: 30
+    max: 180
+media:
+- file: weapons-machete-five-angles.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура з мачете рубає п'ять кутів і колить
+    ru-RU: Фигура с мачете рубит пять углов и колет
+    en-US: The figure cuts the five angles with a machete and thrusts
+    es-ES: La figura corta los cinco ángulos con un machete y da una estocada
+defaultPhase: main

@@ -1,0 +1,73 @@
+fizol exercise "Warrior II"
+  version 0.3
+  rig humanoid
+
+  # Virabhadrasana II on the left side. The way in is a side step: the weight sways over the right
+  # foot, the left leg swings out turned out and lands wide. The front knee bends out over the foot
+  # because the pelvis half-opens towards it (`pelvis: twist-left`) while the chest turns back to the
+  # front (`spine: twist-right`); `weight:` keeps both feet flat (the hips turn the feet out). In the
+  # pose the centre of mass sits towards the front leg, so `weight.miss` is reported: it is true of
+  # the pose, not a fault. The way out is the step back in.
+  pose start = standing:
+    hip_right: adduct 6
+    ankle_right: evert 6
+    hip_left: abduct 6
+    ankle_left: invert 6
+
+  step "Left leg out to the side, on the right foot" 1.2s flow:
+    hip_left: abduct 25
+    hip_left: rotate-out 45
+    ankle_left: invert 0
+    knee_left: flex 20
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Step down wide" 1.2s settle:
+    knee_left: flex 0
+    ground-lock: feet
+    weight: feet
+    balance: dynamic
+
+  step "Bend the left knee, arms out" 3s flow:
+    pelvis: twist-left 40
+    spine: twist-right 30
+    knee_left: flex 70
+    shoulders: abduct 90
+    ground-lock: feet
+    weight: feet
+
+  step "Hold" 5s linear:
+    ground-lock: feet
+    weight: feet
+
+  step "Straighten, arms down" 2.5s settle:
+    pelvis: twist-left 0
+    spine: twist-right 0
+    knee_left: flex 0
+    shoulders: abduct 0
+    ground-lock: feet
+    weight: feet
+
+  step "Weight onto the right foot" 1.2s flow:
+    ground-lock: feet
+    weight: foot_right
+    balance: dynamic
+
+  step "Left leg back in, on the right foot" 1.5s flow:
+    hip_left: abduct 6
+    hip_left: rotate-out 0
+    hip_left: flex 25
+    ankle_left: invert 6
+    knee_left: flex 60
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Foot down beside" 1.5s settle:
+    hip_left: flex 0
+    knee_left: flex 0
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 1

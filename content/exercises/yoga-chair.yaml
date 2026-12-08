@@ -1,0 +1,83 @@
+id: 01a24857-eaf4-7641-97b7-b1a5858b805a
+slug: yoga-chair
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Стілець (уткатасана)
+  ru-RU: Стул (уткатасана)
+  en-US: Chair pose (Utkatasana)
+  es-ES: Silla (Utkatasana)
+summary:
+  uk-UA: Сядьте назад, як на стілець, руки вгору; вага на п'ятах.
+  ru-RU: Сядьте назад, как на стул, руки вверх; вес на пятках.
+  en-US: Sit back as into a chair, arms up, weight in the heels.
+  es-ES: Siéntate hacia atrás como en una silla, brazos arriba, peso en los talones.
+description:
+  uk-UA: |-
+    1. Станьте прямо, стопи разом або на ширині таза.
+
+    2. На видиху зігніть коліна й відведіть таз назад, ніби сідаєте на стілець. Руки вгору.
+
+    3. Утримуйте позу кілька спокійних вдихів і видихів.
+
+    4. На вдиху встаньте.
+
+    Коліна не виходять далеко за носки, спина довга.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Встаньте прямо, стопы вместе или на ширине таза.
+
+    2. На выдохе согните колени и отведите таз назад, будто садитесь на стул. Руки вверх.
+
+    3. Удерживайте позу несколько спокойных вдохов и выдохов.
+
+    4. На вдохе встаньте.
+
+    Колени не уходят далеко за носки, спина длинная.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Stand tall, feet together or hip-width apart.
+
+    2. On the exhale, bend the knees and send the hips back as if sitting on a chair. Arms up.
+
+    3. Hold the pose for a few calm breaths.
+
+    4. On the inhale, stand up.
+
+    Keep the knees from going far past the toes; long back.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. De pie, pies juntos o a la anchura de la cadera.
+
+    2. Al exhalar, flexiona las rodillas y lleva la cadera atrás como si te sentaras. Brazos arriba.
+
+    3. Mantén la postura unas cuantas respiraciones tranquilas.
+
+    4. Al inhalar, ponte de pie.
+
+    Que las rodillas no pasen mucho de las puntas; espalda larga.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 12
+media:
+- file: yoga-chair.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура присідає з руками вгору й тримає позу
+    ru-RU: Фигура приседает с руками вверх и держит позу
+    en-US: The figure sits back with arms up and holds the pose
+    es-ES: La figura baja con los brazos arriba y mantiene la postura
+defaultPhase: main

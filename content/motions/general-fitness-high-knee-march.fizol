@@ -1,0 +1,86 @@
+fizol exercise "High-knee march"
+  version 0.3
+  rig humanoid
+
+  # Marching on the spot: the weight sways over the standing foot before the other knee comes up
+  # (Fizol 0.3 `weight:`), arms swing opposite to the legs.
+
+  # The march starts and ends with the weight over the left foot, so the loop has no seam.
+  pose start = standing:
+    elbows: flex 90
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+
+  step "Right knee up, left arm forward" 0.5s flow:
+    hip_right: abduct 0
+    ankle_right: invert 0
+    hip_right: flex 90
+    knee_right: flex 90
+    ankle_right: plantarflex 20
+    shoulder_left: flex 40
+    shoulder_right: extend 20
+    ground-lock: foot_left
+    weight: foot_left
+    balance: dynamic
+
+  step "Right foot down" 0.5s settle:
+    hip_right: flex 0
+    knee_right: flex 0
+    ankle_right: plantarflex 0
+    hip_right: abduct 6
+    ankle_right: invert 6
+    shoulder_left: flex 0
+    shoulder_right: extend 0
+    ground-lock: feet
+    balance: dynamic
+
+  step "Weight onto the right leg" 0.8s flow:
+    hip_left: adduct 0
+    ankle_left: evert 0
+    hip_right: abduct 0
+    ankle_right: invert 0
+    hip_right: adduct 6
+    ankle_right: evert 6
+    hip_left: abduct 6
+    ankle_left: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  step "Left knee up, right arm forward" 0.5s flow:
+    hip_left: abduct 0
+    ankle_left: invert 0
+    hip_left: flex 90
+    knee_left: flex 90
+    ankle_left: plantarflex 20
+    shoulder_right: flex 40
+    shoulder_left: extend 20
+    ground-lock: foot_right
+    weight: foot_right
+    balance: dynamic
+
+  step "Left foot down" 0.5s settle:
+    hip_left: flex 0
+    knee_left: flex 0
+    ankle_left: plantarflex 0
+    hip_left: abduct 6
+    ankle_left: invert 6
+    shoulder_right: flex 0
+    shoulder_left: extend 0
+    ground-lock: feet
+    balance: dynamic
+
+  step "Weight back onto the left leg" 0.8s flow:
+    hip_right: adduct 0
+    ankle_right: evert 0
+    hip_left: abduct 0
+    ankle_left: invert 0
+    hip_left: adduct 6
+    ankle_left: evert 6
+    hip_right: abduct 6
+    ankle_right: invert 6
+    ground-lock: feet
+    balance: dynamic
+
+  repeat 3

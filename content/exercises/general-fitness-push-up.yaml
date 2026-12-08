@@ -1,0 +1,76 @@
+id: 01a24864-a9c5-7207-bc61-e7611008a6b3
+slug: general-fitness-push-up
+status: active
+discipline: general-fitness
+difficulty: 3
+title:
+  uk-UA: Віджимання
+  ru-RU: Отжимания
+  en-US: Push-up
+  es-ES: Flexiones
+summary:
+  uk-UA: 'Упор лежачи: тіло пряме від п''ят до голови, груди до підлоги й назад.'
+  ru-RU: 'Упор лёжа: тело прямое от пяток до головы, грудь к полу и обратно.'
+  en-US: 'Plank on the hands: a straight line from the heels to the head, chest down and back up.'
+  es-ES: 'Plancha sobre las manos: cuerpo recto de talones a cabeza, pecho al suelo y arriba.'
+description:
+  uk-UA: |-
+    1. Упор лежачи: долоні під плечима, ноги разом, тіло — пряма лінія.
+
+    2. Зігніть лікті й опустіть груди до підлоги; лікті під кутом до тулуба.
+
+    3. Випряміть руки, тримаючи лінію тіла.
+
+    Важко — повертайтеся до віджимань з колін.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Упор лёжа: ладони под плечами, ноги вместе, тело — прямая линия.
+
+    2. Согните локти и опустите грудь к полу; локти под углом к корпусу.
+
+    3. Выпрямите руки, сохраняя линию тела.
+
+    Тяжело — возвращайтесь к отжиманиям с колен.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. High plank: hands under the shoulders, feet together, the body a straight line.
+
+    2. Bend the elbows and lower the chest towards the floor, elbows angled back.
+
+    3. Straighten the arms, keeping the line.
+
+    Too hard: go back to knee push-ups.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. Plancha alta: manos bajo los hombros, pies juntos, el cuerpo recto.
+
+    2. Flexiona los codos y baja el pecho hacia el suelo, codos hacia atrás.
+
+    3. Extiende los brazos manteniendo la línea.
+
+    Si cuesta, vuelve a las flexiones con rodillas.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: reps
+  amount: 8
+  sets: 3
+  tempoSeconds: 3
+  restSeconds: 60
+  progression:
+    step: 2
+    min: 5
+    max: 25
+media:
+- file: general-fitness-push-up.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура в упорі лежачи опускає груди до підлоги й піднімається
+    ru-RU: Фигура в упоре лёжа опускает грудь к полу и поднимается
+    en-US: In a high plank the figure lowers the chest to the floor and pushes back up
+    es-ES: En plancha alta, la figura baja el pecho al suelo y vuelve a subir
+easierVariant: general-fitness-knee-push-up
+defaultPhase: main

@@ -1,0 +1,91 @@
+{
+  "id": "machete@1",
+  "aliases": [
+    "machete",
+    "bolo",
+    "short-sword"
+  ],
+  "role": "weapon",
+  "description": "A machete or bolo, a short sword: a 45 cm blade widening towards the tip, the weight forward.",
+  "sources": [
+    "Bolo / machete: blade 30–50 cm, overall 45–65 cm, 0.5–1 kg, balance well forward of the hand"
+  ],
+  "convention": "Metres. The prop's own frame: origin at the middle of the grip (the hand's grip point, rig `hand.grip`), +Y along the weapon from the hand towards its striking end, +Z towards the edge (a blade) or the striking face. `lines` are drawn polylines in the prop's plane as [y, z] pairs. A hold names the weapon's +Y and +Z in the hand: `thumb` (out of the thumb side of the fist), `fingers` (the way the straight fingers point, the knuckles of the fist), `palm` (out of the palm) — the side of the hand is the rig's, so one hold serves both hands.",
+  "mass": {
+    "defaultKg": 0.7,
+    "minKg": 0.4,
+    "maxKg": 1.5
+  },
+  "geometry": {
+    "shape": "shaft",
+    "length": 0.58,
+    "thickness": 0.03,
+    "com": 0.17,
+    "lines": [
+      [
+        [
+          -0.06,
+          0.0
+        ],
+        [
+          0.07,
+          0.0
+        ]
+      ],
+      [
+        [
+          0.07,
+          0.0
+        ],
+        [
+          0.5,
+          0.0
+        ],
+        [
+          0.52,
+          0.025
+        ],
+        [
+          0.44,
+          0.055
+        ],
+        [
+          0.07,
+          0.035
+        ],
+        [
+          0.07,
+          0.0
+        ]
+      ]
+    ]
+  },
+  "holds": {
+    "forward": {
+      "description": "Hammer grip: the weapon comes out of the thumb side of the fist, tilted a little towards the knuckles; the edge (striking face) towards the knuckles.",
+      "hands": [
+        1
+      ],
+      "axis": {
+        "thumb": 0.96,
+        "fingers": 0.28
+      },
+      "edge": {
+        "fingers": 1
+      }
+    },
+    "reverse": {
+      "description": "Reverse (ice-pick) grip: the weapon comes out of the little-finger side of the fist; the edge towards the knuckles.",
+      "hands": [
+        1
+      ],
+      "axis": {
+        "thumb": -0.96,
+        "fingers": 0.28
+      },
+      "edge": {
+        "fingers": 1
+      }
+    }
+  }
+}

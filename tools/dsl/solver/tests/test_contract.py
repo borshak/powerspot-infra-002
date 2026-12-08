@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from fizol_solver import contract
+from fizol_solver import anchors, contract
 from fizol_solver.cli import main as build
 from fizol_solver.pipeline import solve_ir
 
@@ -60,7 +60,12 @@ def test_the_goldens_are_there():
 def test_golden_ir_gives_golden_frames(name):
     parsed = json.loads((GOLDEN / f"{name}.ir.json").read_text())
     assert contract.problems("ir", parsed) == []
-    result = solve_ir(parsed, fps=GOLDEN_FPS)
+    # the keys from the golden's anchors: the frames are the contract, the same on every machine
+    pinned_at = GOLDEN / f"{name}{anchors.SUFFIX}"
+    if os.environ.get("FIZOL_UPDATE_GOLDEN") == "1" and not pinned_at.exists():
+        anchors.write(pinned_at, solve_ir(parsed, fps=GOLDEN_FPS).anchors)
+    assert pinned_at.exists(), f"{pinned_at} is missing: run with FIZOL_UPDATE_GOLDEN=1"
+    result = solve_ir(parsed, fps=GOLDEN_FPS, anchors=anchors.read(pinned_at))
     assert result.ok, result.diagnostics.render()
     assert contract.problems("frames", result.frames) == []
     target = GOLDEN / f"{name}.frames.json"
@@ -98,9 +103,24 @@ def test_the_report_matches_its_schema(tmp_path, capsys, doc):
     report = json.loads(capsys.readouterr().out)
     assert code == 1  # the falling document fails the build
     assert contract.problems("report", report) == []
-    assert {r["slug"]: r["ok"] for r in report} == {**{n: True for n in goldens}, "falling": False}
+    assert report["version"] == contract.REPORT_VERSION
+    documents = report["documents"]
+    assert {r["slug"]: r["ok"] for r in documents} == {**{n: True for n in goldens}, "falling": False}
+    assert {r["fizol"] for r in documents} == {json.loads((GOLDEN / f"{goldens[0]}.ir.json").read_text())["ir"]["version"]}
     for name in goldens:
         assert contract.problems("frames", json.loads((tmp_path / f"{name}.frames.json").read_text())) == []
+
+
+@pytest.mark.parserless
+def test_an_ir_of_another_language_version_is_refused_by_name():
+    """The solver names the versions it reads; a newer IR is not reported as a parser bug."""
+    parsed = json.loads((GOLDEN / f"{goldens[0]}.ir.json").read_text())
+    major, minor = (int(x) for x in contract.IR_VERSIONS[-1].split("."))
+    for newer in (f"{major}.{minor + 1}.0", f"{major + 1}.0.0"):
+        parsed["ir"]["version"] = newer
+        result = solve_ir(parsed)
+        assert [d.code for d in result.diagnostics.errors] == ["ir.version"]
+        assert result.fizol == newer and result.frames is None
 
 
 @pytest.mark.parserless

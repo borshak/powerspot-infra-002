@@ -1,0 +1,15 @@
+id: 01a24756-0db9-70b3-ae7e-bf0012afd02a
+slug: kettlebell-foundations
+status: active
+title:
+  uk-UA: Гиря з нуля
+  ru-RU: Гиря с нуля
+  en-US: Kettlebell from scratch
+  es-ES: Pesa rusa desde cero
+summary:
+  uk-UA: Техніка п'яти класичних вправ з однією гирею.
+  ru-RU: Техника пяти классических упражнений с одной гирей.
+  en-US: Technique of the five classic one-bell lifts.
+  es-ES: Técnica de los cinco ejercicios clásicos con una pesa.
+sessions:
+- kettlebell-basics

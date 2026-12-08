@@ -1,0 +1,333 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "ea558de7bcd6192d",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     4.320112831,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     4.320112831,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -78.607275418,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -78.607275418,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -87.558850369,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -87.558850369,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     85.257309528,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     85.257309528,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.246060977,
+    -0.96925435,
+    0.0,
+    0.96925435,
+    0.246060977
+   ],
+   "t": [
+    0.0,
+    0.482798316,
+    -0.07611895
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 5.4 → 0.1 cm, slide 0.0 → 0.0 cm) by adjusting hips +11°, shoulders +2°, elbows +4°, wrists +5°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Cow: chest forward, back sags",
+   "fingerprint": "8fc53bf39631c7fc",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "chest": [
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     8.383734179,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     8.383734179,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -95.08132835,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -95.08132835,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -77.075226039,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -77.075226039,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     84.257884122,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     84.257884122,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.039727973,
+    -0.999210532,
+    0.0,
+    0.999210532,
+    -0.039727973
+   ],
+   "t": [
+    0.0,
+    0.482637078,
+    -0.075846749
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Cow: chest forward, back sags",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 3.2 → 0.1 cm, slide 15.2 → 0.0 cm) by adjusting hips -5°, shoulders +13°, elbows +8°, wrists +4°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Cat: back rounds up",
+   "fingerprint": "09c891d3ea265378",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "chest": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     1.033533043,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     1.033533043,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -55.326237851,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -55.326237851,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     40.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -105.027664636,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -105.027664636,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     89.106980706,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     89.106980706,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.609748695,
+    -0.792594808,
+    0.0,
+    0.792594808,
+    0.609748695
+   ],
+   "t": [
+    0.0,
+    0.482953857,
+    -0.076435436
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Cat: back rounds up",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 12.5 → 0.1 cm, slide 31.3 → 0.0 cm) by adjusting hips +35°, shoulders -15°, elbows +1°, wrists +9°",
+     "data": {}
+    }
+   ]
+  }
+ ]
+}

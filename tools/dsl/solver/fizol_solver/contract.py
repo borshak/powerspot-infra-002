@@ -14,7 +14,10 @@ from jsonschema import Draft202012Validator
 
 SCHEMA_DIR = Path(__file__).resolve().parents[2] / "schema"
 
-FRAMES_VERSION = "0.1.0"  # frames.schema.json: the solver → renderers contract
+# Versions of the stage contracts (spec/FIZOL.md §0). Each is semver; a minor of 0.x may change the shape.
+IR_VERSIONS = ("0.2", "0.3", "0.4")  # Fizol language versions (major.minor) whose IR this solver reads: ir.schema.json
+FRAMES_VERSION = "0.3.0"  # frames.schema.json: the solver → renderers contract
+REPORT_VERSION = "0.3.0"  # report.schema.json: `fizol-build --json` → the author (0.3: an object with a version)
 
 CONTRACTS = ("ir", "frames", "report")
 
@@ -40,4 +43,4 @@ def check(contract: str, doc) -> None:
         raise ValueError(f"{contract} contract violated: " + "; ".join(found[:5]))
 
 
-__all__ = ["FRAMES_VERSION", "SCHEMA_DIR", "check", "problems", "validator"]
+__all__ = ["FRAMES_VERSION", "IR_VERSIONS", "REPORT_VERSION", "SCHEMA_DIR", "check", "problems", "validator"]

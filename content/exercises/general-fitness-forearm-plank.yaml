@@ -1,0 +1,82 @@
+id: 01a24849-23d4-7312-84f0-eb39f20f0a3a
+slug: general-fitness-forearm-plank
+status: active
+discipline: general-fitness
+difficulty: 2
+title:
+  uk-UA: Планка на передпліччях
+  ru-RU: Планка на предплечьях
+  en-US: Forearm plank
+  es-ES: Plancha sobre antebrazos
+summary:
+  uk-UA: Тіло — пряма лінія від п'ят до голови, упор на передпліччя й носки.
+  ru-RU: Тело — прямая линия от пяток до головы, упор на предплечья и носки.
+  en-US: A straight line from the heels to the head on the forearms and toes.
+  es-ES: Una línea recta de talones a cabeza, apoyado en antebrazos y puntas.
+description:
+  uk-UA: |-
+    1. Станьте на четвереньки й опустіться на передпліччя: лікті під плечима.
+
+    2. Відведіть ноги назад на носки: тіло пряме, живіт підтягнутий.
+
+    3. Утримуйте положення, дихайте рівно.
+
+    4. Опустіть коліна на підлогу.
+
+    Таз не провисає й не піднімається гіркою.
+
+    > Рухайтеся в комфортній амплітуді: біль у суглобах — сигнал зупинитися. Дихайте рівно, не затримуйте подих.
+  ru-RU: |-
+    1. Встаньте на четвереньки и опуститесь на предплечья: локти под плечами.
+
+    2. Отведите ноги назад на носки: тело прямое, живот подтянут.
+
+    3. Удерживайте положение, дышите ровно.
+
+    4. Опустите колени на пол.
+
+    Таз не провисает и не поднимается горкой.
+
+    > Двигайтесь в комфортной амплитуде: боль в суставах — сигнал остановиться. Дышите ровно, не задерживайте дыхание.
+  en-US: |-
+    1. Start on all fours and drop onto the forearms, elbows under the shoulders.
+
+    2. Step the legs back onto the toes: body straight, belly drawn in.
+
+    3. Hold the position and breathe evenly.
+
+    4. Lower the knees to the floor.
+
+    Do not let the hips sag or pike up.
+
+    > Move within a comfortable range: joint pain is the signal to stop. Breathe evenly; do not hold your breath.
+  es-ES: |-
+    1. A cuatro patas, baja a los antebrazos con los codos bajo los hombros.
+
+    2. Lleva las piernas atrás sobre las puntas: cuerpo recto, abdomen firme.
+
+    3. Mantén la posición y respira con calma.
+
+    4. Baja las rodillas al suelo.
+
+    La cadera ni se hunde ni sube en pico.
+
+    > Muévete en un rango cómodo: el dolor articular es la señal para parar. Respira con calma, sin contener el aire.
+dosage:
+  measure: hold
+  amount: 20
+  sets: 3
+  restSeconds: 30
+  progression:
+    step: 5
+    min: 15
+    max: 90
+media:
+- file: general-fitness-forearm-plank.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура з упору на колінах переходить у планку на передпліччях і тримає її
+    ru-RU: Фигура из упора на коленях переходит в планку на предплечьях и держит её
+    en-US: From all fours the figure moves into a forearm plank and holds it
+    es-ES: Desde cuatro patas, la figura pasa a plancha sobre antebrazos y la mantiene
+defaultPhase: main

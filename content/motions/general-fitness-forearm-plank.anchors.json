@@ -1,0 +1,497 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "ea558de7bcd6192d",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     4.320112831,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     4.320112831,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -78.607275418,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -78.607275418,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -87.558850369,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -87.558850369,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     85.257309528,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     85.257309528,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.246060977,
+    -0.96925435,
+    0.0,
+    0.96925435,
+    0.246060977
+   ],
+   "t": [
+    0.0,
+    0.482798316,
+    -0.07611895
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 5.4 → 0.1 cm, slide 0.0 → 0.0 cm) by adjusting hips +11°, shoulders +2°, elbows +4°, wrists +5°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Onto the forearms",
+   "fingerprint": "e4fdc33abd5e6b5d",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -92.474852401,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -91.457690047,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -100.09550108,
+     1.463003955,
+     -29.999960944
+    ],
+    "hip_right": [
+     -99.930843738,
+     1.384240624,
+     -29.996576797
+    ],
+    "knee_left": [
+     90.400624151,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     90.255298644,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -91.92503788,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -92.942158721,
+     0.061916254,
+     1.968698536
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999749,
+    0.000471488,
+    -0.000528897,
+    -0.000471488,
+    -0.11439634,
+    -0.993435078,
+    -0.000528897,
+    0.993435078,
+    -0.114396089
+   ],
+   "t": [
+    0.158335227,
+    0.417706252,
+    -0.105736684
+   ],
+   "support": [
+    "forearm_left",
+    "forearm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Onto the forearms",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 6.3 → 3.4 cm, slide 0.0 → 0.0 cm) by adjusting hips -10°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Legs back: a straight line",
+   "fingerprint": "56a43f80e15ff281",
+   "pose": {
+    "ankle_left": [
+     -10.232632993,
+     0.0,
+     -1.44925363
+    ],
+    "ankle_right": [
+     -10.230279593,
+     0.0,
+     1.433027802
+    ],
+    "elbow_left": [
+     -84.703091701,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -84.179413844,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.248938025,
+     -4.287079644,
+     -0.69657673
+    ],
+    "hip_right": [
+     -0.246137846,
+     4.247700688,
+     0.687365628
+    ],
+    "knee_left": [
+     -0.240458376,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -0.237979988,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -84.154161839,
+     -0.301260436,
+     -0.999612656
+    ],
+    "shoulder_right": [
+     -84.691195916,
+     -0.480458696,
+     0.963398706
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999859,
+    -0.000403068,
+    0.000344448,
+    0.000403068,
+    0.15588211,
+    -0.987775584,
+    0.000344448,
+    0.987775584,
+    0.155882251
+   ],
+   "t": [
+    0.000346328,
+    0.281284111,
+    0.118949677
+   ],
+   "support": [
+    "forearm_left",
+    "forearm_right",
+    "toes_left",
+    "toes_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Legs back: a straight line",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 4.1 → 0.8 cm, slide 0.0 → 0.0 cm) by adjusting shoulders +5°, elbows +5°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Hold",
+   "fingerprint": "eeffa1b49fff0e69",
+   "pose": {
+    "ankle_left": [
+     -9.851428897,
+     0.0,
+     -1.468539965
+    ],
+    "ankle_right": [
+     -9.849004568,
+     0.0,
+     1.452699728
+    ],
+    "elbow_left": [
+     -84.222885215,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -83.701764133,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -3.863860684,
+     -4.236350198,
+     -0.709182849
+    ],
+    "hip_right": [
+     -3.86096912,
+     4.190773545,
+     0.701601272
+    ],
+    "knee_left": [
+     -0.078802303,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -0.075425377,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -86.877250634,
+     -0.294621533,
+     -1.006766854
+    ],
+    "shoulder_right": [
+     -87.411780738,
+     -0.490281422,
+     0.95607671
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999814,
+    -0.000455457,
+    0.000404906,
+    0.000455457,
+    0.117105889,
+    -0.99311933,
+    0.000404906,
+    0.99311933,
+    0.117106075
+   ],
+   "t": [
+    0.000338587,
+    0.300655101,
+    0.113541227
+   ],
+   "support": [
+    "forearm_left",
+    "forearm_right",
+    "toes_left",
+    "toes_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 4.1 → 0.8 cm, slide 2.4 → 2.4 cm) by adjusting hips -4°, shoulders +3°, elbows +5°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Knees down",
+   "fingerprint": "04387ded903ff1bd",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -86.320298895,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -86.462860584,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -65.008562908,
+     0.0,
+     -0.0
+    ],
+    "hip_right": [
+     -95.591893877,
+     3.58432012,
+     29.999523067
+    ],
+    "knee_left": [
+     55.194487842,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     87.649496465,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -98.627087691,
+     -1.040007029,
+     7.745004671
+    ],
+    "shoulder_right": [
+     -98.531383773,
+     -1.137987661,
+     9.731686725
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999979019,
+    -0.004292888,
+    0.004851014,
+    0.004292888,
+    -0.121632302,
+    -0.992565944,
+    0.004851014,
+    0.992565944,
+    -0.121611321
+   ],
+   "t": [
+    -0.096696732,
+    0.417797294,
+    -0.022900729
+   ],
+   "support": [
+    "forearm_left",
+    "forearm_right",
+    "knee_left",
+    "knee_right",
+    "shin_left",
+    "shin_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Knees down",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 6.3 → 6.0 cm, slide 0.0 → 0.0 cm) by adjusting shoulders -6°, elbows +13°",
+     "data": {}
+    }
+   ]
+  }
+ ]
+}

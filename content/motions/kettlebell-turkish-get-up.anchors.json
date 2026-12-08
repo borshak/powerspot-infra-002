@@ -1,0 +1,2173 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "8d88236efc278c38",
+   "pose": {
+    "ankle_left": [
+     -10.908328155,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -10.9083084,
+     0.0,
+     -0.013821196
+    ],
+    "hip_left": [
+     0.177013917,
+     -0.0,
+     0.0
+    ],
+    "hip_right": [
+     0.177014142,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     0.686072796,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.686072573,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    1.0,
+    4e-09,
+    1e-08,
+    -1e-08,
+    0.03488761,
+    0.999391242,
+    3e-09,
+    -0.999391242,
+    0.03488761
+   ],
+   "t": [
+    -4.19e-07,
+    0.111100846,
+    -0.289735915
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.00705085108447967,
+      "after_m": 1.5285489179950318e-08
+     }
+    }
+   ]
+  },
+  {
+   "name": "Take the bell by the shoulder",
+   "fingerprint": "a9524797fc60bd16",
+   "pose": {
+    "ankle_left": [
+     -10.908328111,
+     0.0,
+     2.6e-08
+    ],
+    "ankle_right": [
+     -10.908288816,
+     0.0,
+     -0.013819998
+    ],
+    "elbow_right": [
+     -90.27977218,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.140034325,
+     0.106877518,
+     -0.009856061
+    ],
+    "hip_right": [
+     0.202616186,
+     0.106094975,
+     -0.009943071
+    ],
+    "knee_left": [
+     0.712249226,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.649668336,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     27.78047772,
+     0.0,
+     -30.0
+    ],
+    "wrist_right": [
+     24.533016705,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999996419,
+    -8.083e-06,
+    0.00267606,
+    -0.00267413,
+    0.035076127,
+    0.999381066,
+    -0.000101944,
+    -0.999384643,
+    0.03507598
+   ],
+   "t": [
+    0.000288811,
+    0.111137946,
+    -0.289734409
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Take the bell by the shoulder",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050881622041759,
+      "after_m": 1.7218167576148402e-08
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bell to the chest",
+   "fingerprint": "4f8180de3535859e",
+   "pose": {
+    "ankle_left": [
+     -10.908355599,
+     0.0,
+     -1.516e-06
+    ],
+    "ankle_right": [
+     -10.908298227,
+     0.0,
+     -0.013819522
+    ],
+    "elbow_right": [
+     -130.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.177019155,
+     -0.065055259,
+     0.002368587
+    ],
+    "hip_right": [
+     0.177024923,
+     -0.065056053,
+     0.002368456
+    ],
+    "knee_left": [
+     0.686068022,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.686056448,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -30.0,
+     0.0,
+     -20.0
+    ]
+   },
+   "R": [
+    1.0,
+    -1.708e-06,
+    2.24e-07,
+    -1.64e-07,
+    0.034887612,
+    0.999391242,
+    -1.714e-06,
+    -0.999391242,
+    0.034887612
+   ],
+   "t": [
+    -0.000301539,
+    0.111100846,
+    -0.289735929
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Bell to the chest",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050852009476022,
+      "after_m": 1.6653304496784827e-07
+     }
+    }
+   ]
+  },
+  {
+   "name": "Press it up, right knee bent",
+   "fingerprint": "f8c23252694882f1",
+   "pose": {
+    "ankle_left": [
+     -10.90833573,
+     0.0,
+     -5.283e-06
+    ],
+    "ankle_right": [
+     24.267509904,
+     0.0,
+     0.628152785
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -0.034202161,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.178971284,
+     -0.974931975,
+     0.431872883
+    ],
+    "hip_right": [
+     -56.62235264,
+     0.913556665,
+     0.121749131
+    ],
+    "knee_left": [
+     0.683852747,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     120.360192143,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "shoulder_right": [
+     -91.984277573,
+     0.0,
+     9e-07
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.99999858,
+    -0.001683932,
+    5.8768e-05,
+    1.6e-08,
+    0.034887606,
+    0.999391242,
+    -0.001684957,
+    -0.999389824,
+    0.034887556
+   ],
+   "t": [
+    0.012647652,
+    0.111100847,
+    -0.26432264
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Press it up, right knee bent",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, sole_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050871767261774,
+      "after_m": 1.701295109877078e-08
+     }
+    }
+   ]
+  },
+  {
+   "name": "Roll to the left elbow",
+   "fingerprint": "4f541ebd4a5495d0",
+   "pose": {
+    "ankle_left": [
+     -10.90832764,
+     0.0,
+     -1.4806e-05
+    ],
+    "ankle_right": [
+     23.542247123,
+     0.0,
+     -0.271723945
+    ],
+    "elbow_left": [
+     -102.458503384,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -0.246597729,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -32.219200299,
+     -1.292610859,
+     0.176870042
+    ],
+    "hip_right": [
+     -89.06256035,
+     0.614027405,
+     -0.782156833
+    ],
+    "knee_left": [
+     0.012937961,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     120.445905522,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     59.999999994,
+     0.338435102,
+     -3.195332024
+    ],
+    "shoulder_right": [
+     -133.695136734,
+     0.0,
+     -33.931202998
+    ],
+    "spine": [
+     0.0,
+     43.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -4.5e-08,
+    -2.3e-08,
+    4.5e-08,
+    0.574547473,
+    0.818471259,
+    -2.3e-08,
+    -0.818471259,
+    0.574547473
+   ],
+   "t": [
+    0.016490599,
+    0.116103228,
+    -0.324956732
+   ],
+   "support": [
+    "forearm_left",
+    "buttocks",
+    "sole_right",
+    "calf_left",
+    "heel_left"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Post on the left hand",
+   "fingerprint": "9c99a780a0a9073b",
+   "pose": {
+    "ankle_left": [
+     -10.908325476,
+     0.0,
+     -2.3701e-05
+    ],
+    "ankle_right": [
+     26.834131381,
+     0.0,
+     0.169192788
+    ],
+    "elbow_left": [
+     0.31600061,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -0.484850825,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -64.267853377,
+     -1.420618242,
+     1.351531334
+    ],
+    "hip_right": [
+     -120.966200047,
+     -0.148964251,
+     0.298976663
+    ],
+    "knee_left": [
+     3.081066629,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     120.082057538,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     59.813559011,
+     -9.645248096,
+     9.994219852
+    ],
+    "shoulder_right": [
+     -159.893653591,
+     0.0,
+     -17.026448463
+    ],
+    "spine": [
+     0.0,
+     42.0,
+     0.0
+    ],
+    "wrist_left": [
+     43.473164202,
+     0.0,
+     7.424907021
+    ]
+   },
+   "R": [
+    1.0,
+    3e-09,
+    1e-09,
+    -3e-09,
+    0.899170142,
+    0.437599195,
+    1e-09,
+    -0.437599195,
+    0.899170142
+   ],
+   "t": [
+    0.028043395,
+    0.093154405,
+    -0.262535393
+   ],
+   "support": [
+    "palm_left",
+    "buttocks",
+    "sole_right",
+    "calf_left",
+    "heel_left"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "High bridge: hips up",
+   "fingerprint": "d7a879986d4414eb",
+   "pose": {
+    "ankle_left": [
+     -34.605656634,
+     0.0,
+     1.254724209
+    ],
+    "ankle_right": [
+     -6.252960652,
+     0.0,
+     -14.222186759
+    ],
+    "elbow_left": [
+     9.999421945,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -8.201949361,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -24.770730387,
+     17.158343882,
+     1.710428892
+    ],
+    "hip_right": [
+     -55.976627013,
+     -27.56138518,
+     -18.896511266
+    ],
+    "knee_left": [
+     -4.545743854,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     112.623402599,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     59.998422833,
+     -0.790332677,
+     27.773345544
+    ],
+    "shoulder_right": [
+     -141.362085795,
+     0.0,
+     -35.811140587
+    ],
+    "spine": [
+     0.0,
+     29.0,
+     0.0
+    ],
+    "wrist_left": [
+     48.905074391,
+     0.0,
+     6.566706038
+    ]
+   },
+   "R": [
+    0.949837787,
+    0.289558346,
+    0.118169975,
+    -0.289558346,
+    0.671458064,
+    0.682129044,
+    0.118169975,
+    -0.682129044,
+    0.721620277
+   ],
+   "t": [
+    0.052143326,
+    0.340598514,
+    -0.192559589
+   ],
+   "support": [
+    "palm_left",
+    "sole_right",
+    "heel_left"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Sweep the left knee under",
+   "fingerprint": "f90777fdd5562255",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.044759105
+    ],
+    "ankle_right": [
+     -34.99894932,
+     0.0,
+     -14.998576022
+    ],
+    "elbow_left": [
+     6.927837746,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -109.060529408,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     3.411248009,
+     16.646589016,
+     -29.999547861
+    ],
+    "hip_right": [
+     -55.250136129,
+     -20.980310198,
+     -31.316968367
+    ],
+    "knee_left": [
+     126.907334002,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     139.300490829,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     59.180751832,
+     -8.657826701,
+     63.687391042
+    ],
+    "shoulder_right": [
+     -89.570797783,
+     0.0,
+     -60.203585591
+    ],
+    "spine": [
+     0.0,
+     43.0,
+     0.0
+    ],
+    "wrist_left": [
+     40.301212569,
+     0.0,
+     8.851362432
+    ]
+   },
+   "R": [
+    0.978660054,
+    0.165059893,
+    0.122391705,
+    -0.203882269,
+    0.70571927,
+    0.678522168,
+    0.025622612,
+    -0.68899604,
+    0.724312045
+   ],
+   "t": [
+    0.058804634,
+    0.288741619,
+    0.027971495
+   ],
+   "support": [
+    "palm_left",
+    "knee_left",
+    "shin_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Sweep the left knee under",
+     "code": "contacts.plant",
+     "message": "laid palm_left, sole_right, knee_left, shin_left flat on the floor where they stand (0.1 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.0007112300750947709,
+      "after_m": 0.00043558511226198665
+     }
+    },
+    {
+     "level": "warning",
+     "where": "Sweep the left knee under",
+     "code": "weight.miss",
+     "message": "the centre of mass stays 2.9 cm from the middle of palm_left, knee_left, shin_left, sole_right: the body cannot carry it further on these contacts",
+     "data": {
+      "miss_m": 0.02944830620224711
+     }
+    }
+   ]
+  },
+  {
+   "name": "Trunk up: half-kneeling",
+   "fingerprint": "3b0b68b25e066725",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     -0.2553798
+    ],
+    "ankle_right": [
+     -35.0,
+     0.0,
+     -15.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -43.374171335,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -38.319443412,
+     33.225725087,
+     -27.349907851
+    ],
+    "hip_right": [
+     -97.481648201,
+     -12.263421953,
+     -11.236013462
+    ],
+    "knee_left": [
+     118.728247865,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     137.758664914,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -154.938288791,
+     0.0,
+     0.192767976
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.951949952,
+    0.017599169,
+    -0.305747541,
+    0.01067826,
+    0.995833007,
+    0.090568194,
+    0.306067418,
+    -0.08948124,
+    0.947795254
+   ],
+   "t": [
+    0.156522104,
+    0.318352761,
+    -0.144433428
+   ],
+   "support": [
+    "knee_left",
+    "shin_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Trunk up: half-kneeling",
+     "code": "contacts.plant",
+     "message": "laid knee_left, shin_left, sole_right flat on the floor where they stand (0.1 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.0006853716770600434,
+      "after_m": 0.00047591561075649696
+     }
+    },
+    {
+     "level": "warning",
+     "where": "Trunk up: half-kneeling",
+     "code": "weight.miss",
+     "message": "the centre of mass stays 15.2 cm from the middle of knee_left, shin_left, sole_right: the body cannot carry it further on these contacts",
+     "data": {
+      "miss_m": 0.15151923874275314
+     }
+    }
+   ]
+  },
+  {
+   "name": "Stand up onto the right foot, left leg forward",
+   "fingerprint": "ccb79df8a20d6aa3",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -2.691251628,
+     0.0,
+     -2.776774678
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -1.523769051,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -15.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     2.038873023,
+     -0.023220245,
+     -0.996218831
+    ],
+    "knee_left": [
+     50.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -0.017593243,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -179.999999982,
+     0.0,
+     3.773235792
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.99783254,
+    -0.065803295,
+    0.000385307,
+    0.065803296,
+    0.997764078,
+    -0.011694938,
+    0.000385119,
+    0.011694944,
+    0.999931538
+   ],
+   "t": [
+    0.043979468,
+    0.93129612,
+    -0.025638249
+   ],
+   "support": [
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Stand up onto the right foot, left leg forward",
+     "code": "contacts.plant",
+     "message": "laid sole_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 5.84997991805467e-09,
+      "after_m": 5.849896884551377e-09
+     }
+    }
+   ]
+  },
+  {
+   "name": "Left foot down beside",
+   "fingerprint": "4555d240ed092819",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -179.999999985,
+     0.0,
+     0.000123864
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Left leg back, on the right foot",
+   "fingerprint": "51a0d954fde5ced0",
+   "pose": {
+    "ankle_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -5.002172037,
+     0.0,
+     -2.821409903
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -2.562121437,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     20.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     3.027348148,
+     -0.042504691,
+     -0.715458464
+    ],
+    "knee_left": [
+     40.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.846772062,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -180.0,
+     0.0,
+     3.538752443
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.998093833,
+    -0.061711689,
+    0.00060734,
+    0.061711688,
+    0.997900309,
+    -0.019663195,
+    0.000607384,
+    0.019663194,
+    0.999806476
+   ],
+   "t": [
+    0.043423455,
+    0.929094846,
+    0.002488506
+   ],
+   "support": [
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Left leg back, on the right foot",
+     "code": "contacts.plant",
+     "message": "laid sole_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 6.206335383118183e-17,
+      "after_m": 1.154619518918392e-13
+     }
+    }
+   ]
+  },
+  {
+   "name": "Down to half-kneeling",
+   "fingerprint": "92e4507ed7254637",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     -0.229737464
+    ],
+    "ankle_right": [
+     26.06659249,
+     0.0,
+     -9.069230233
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -60.162860516,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     19.999380825,
+     -24.60610778,
+     -22.299156152
+    ],
+    "hip_right": [
+     -96.221768045,
+     -16.60383424,
+     16.3497842
+    ],
+    "knee_left": [
+     78.928550114,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     68.377306308,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -153.617747058,
+     0.0,
+     -6.640096316
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.969182585,
+    0.101337091,
+    -0.224534879,
+    -0.103462971,
+    0.994630626,
+    0.002309059,
+    0.22356326,
+    0.020993146,
+    0.974463317
+   ],
+   "t": [
+    -0.075153479,
+    0.408270469,
+    -0.301565039
+   ],
+   "support": [
+    "knee_left",
+    "shin_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Down to half-kneeling",
+     "code": "contacts.plant",
+     "message": "laid sole_right, knee_left, shin_left flat on the floor where they stand (0.1 → 0.1 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.0009192409322691386,
+      "after_m": 0.0005255138794188416
+     }
+    }
+   ]
+  },
+  {
+   "name": "Left hand to the floor",
+   "fingerprint": "e533956655a53c65",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     69.999999998,
+     0.0,
+     -15.0
+    ],
+    "elbow_left": [
+     0.021342497,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     7.056760413,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     20.0,
+     -40.0,
+     -29.999996538
+    ],
+    "hip_right": [
+     -33.137528151,
+     9.929763107,
+     -27.285176024
+    ],
+    "knee_left": [
+     105.321380844,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.477004745,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     58.893600766,
+     5.164310645,
+     4.159694471
+    ],
+    "shoulder_right": [
+     -124.197726321,
+     0.0,
+     -4.150970174
+    ],
+    "spine": [
+     0.0,
+     43.0,
+     0.0
+    ],
+    "wrist_left": [
+     72.230346518,
+     0.0,
+     -0.888243886
+    ]
+   },
+   "R": [
+    0.800792515,
+    -0.565550681,
+    -0.197189693,
+    0.529665098,
+    0.51498587,
+    0.673976585,
+    -0.279618011,
+    -0.644159903,
+    0.711949287
+   ],
+   "t": [
+    0.013104703,
+    0.380995765,
+    -0.350203841
+   ],
+   "support": [
+    "palm_left",
+    "knee_left",
+    "shin_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Left hand to the floor",
+     "code": "contacts.plant",
+     "message": "laid knee_left, shin_left, sole_right, palm_left flat on the floor where they stand (7.1 → 7.2 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.07148935312686366,
+      "after_m": 0.07166814722810674
+     }
+    },
+    {
+     "level": "warning",
+     "where": "Left hand to the floor",
+     "code": "contact.slide",
+     "message": "planted contacts stay 7.2 cm from where they stood: the limbs cannot reach; change the angles or the contacts",
+     "data": {
+      "slide_m": 0.07166814722810674
+     }
+    }
+   ]
+  },
+  {
+   "name": "Left leg back through: bridge",
+   "fingerprint": "befaccfe1bd7d83f",
+   "pose": {
+    "ankle_left": [
+     30.103793664,
+     0.0,
+     14.998810734
+    ],
+    "ankle_right": [
+     31.518387212,
+     0.0,
+     13.556119174
+    ],
+    "elbow_left": [
+     8.009406037,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -48.309501574,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -72.275328286,
+     -39.993147487,
+     44.998785049
+    ],
+    "hip_right": [
+     -38.552346388,
+     -2.033994761,
+     -44.327640422
+    ],
+    "knee_left": [
+     60.279936055,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     65.29531898,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     58.525861007,
+     -2.165051958,
+     33.988818075
+    ],
+    "shoulder_right": [
+     -118.78434409,
+     0.0,
+     -37.804572275
+    ],
+    "spine": [
+     0.0,
+     29.0,
+     0.0
+    ],
+    "wrist_left": [
+     50.952570874,
+     0.0,
+     -2.686083531
+    ]
+   },
+   "R": [
+    0.953938796,
+    0.098584925,
+    0.283340407,
+    -0.272756055,
+    0.678281262,
+    0.682303938,
+    -0.124919606,
+    -0.728159009,
+    0.673928446
+   ],
+   "t": [
+    0.276532691,
+    0.35169257,
+    -0.189228922
+   ],
+   "support": [
+    "palm_left",
+    "sole_right",
+    "heel_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Left leg back through: bridge",
+     "code": "contacts.plant",
+     "message": "laid palm_left, sole_right, heel_left flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.00022431244139631623,
+      "after_m": 0.00023639610463766235
+     }
+    },
+    {
+     "level": "warning",
+     "where": "Left leg back through: bridge",
+     "code": "weight.miss",
+     "message": "the centre of mass stays 10.9 cm from the middle of palm_left, sole_right, heel_left: the body cannot carry it further on these contacts",
+     "data": {
+      "miss_m": 0.10949146997962439
+     }
+    }
+   ]
+  },
+  {
+   "name": "Sit down on the hip",
+   "fingerprint": "6acfa8e52a8c638a",
+   "pose": {
+    "ankle_left": [
+     61.983325662,
+     0.0,
+     -25.0
+    ],
+    "ankle_right": [
+     70.0,
+     0.0,
+     14.785710155
+    ],
+    "elbow_left": [
+     -0.016109584,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -8.770528643,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -96.175449842,
+     -40.0,
+     21.838284362
+    ],
+    "hip_right": [
+     -124.684681192,
+     40.0,
+     -45.0
+    ],
+    "knee_left": [
+     7.829149916,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     43.157799282,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     5.749495091,
+     -42.644960092,
+     22.7458574
+    ],
+    "shoulder_right": [
+     -177.852114132,
+     0.0,
+     1.481368411
+    ],
+    "spine": [
+     0.0,
+     42.0,
+     0.0
+    ],
+    "wrist_left": [
+     56.365045902,
+     0.0,
+     -0.348654607
+    ]
+   },
+   "R": [
+    0.967983321,
+    0.010653432,
+    0.250788348,
+    -0.000784406,
+    0.999222457,
+    -0.039419121,
+    -0.251013298,
+    0.037960332,
+    0.967239028
+   ],
+   "t": [
+    0.101387389,
+    0.04826822,
+    -0.309616267
+   ],
+   "support": [
+    "palm_left",
+    "buttocks",
+    "sole_right",
+    "calf_left",
+    "heel_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Sit down on the hip",
+     "code": "contacts.plant",
+     "message": "laid palm_left, sole_right, heel_left, calf_left flat on the floor where they stand (1.9 → 1.4 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.01946610871151185,
+      "after_m": 0.01372175481064584
+     }
+    }
+   ]
+  },
+  {
+   "name": "Down to the elbow",
+   "fingerprint": "057f321131142a3f",
+   "pose": {
+    "ankle_left": [
+     61.931069418,
+     0.0,
+     -24.999999948
+    ],
+    "ankle_right": [
+     54.255009544,
+     0.0,
+     6.940275709
+    ],
+    "elbow_left": [
+     -95.717742596,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     7.010153275,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -13.336463398,
+     -37.976025336,
+     28.353978331
+    ],
+    "hip_right": [
+     -61.805279742,
+     39.99999417,
+     -45.0
+    ],
+    "knee_left": [
+     -5.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     63.981839559,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     59.9999349,
+     6.319778313,
+     -26.279027953
+    ],
+    "shoulder_right": [
+     -120.671249081,
+     0.0,
+     -39.857134702
+    ],
+    "spine": [
+     0.0,
+     43.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.925268458,
+    0.355954014,
+    -0.131053504,
+    0.000319957,
+    0.344769822,
+    0.938687204,
+    0.379312772,
+    -0.868579593,
+    0.318890751
+   ],
+   "t": [
+    0.389309005,
+    0.116650303,
+    -0.167408626
+   ],
+   "support": [
+    "forearm_left",
+    "buttocks",
+    "sole_right",
+    "calf_left",
+    "heel_left"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Down to the elbow",
+     "code": "contacts.plant",
+     "message": "laid sole_right, calf_left, heel_left, forearm_left flat on the floor where they stand (14.3 → 0.2 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.14281319637089127,
+      "after_m": 0.002496836156388201
+     }
+    }
+   ]
+  },
+  {
+   "name": "Back on the floor, arm still up",
+   "fingerprint": "f337a3f52036ce51",
+   "pose": {
+    "ankle_left": [
+     61.936736426,
+     0.0,
+     -24.985063747
+    ],
+    "ankle_right": [
+     54.949381811,
+     0.0,
+     5.814752266
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.517807319,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     4.139862288,
+     -39.013879532,
+     28.424847871
+    ],
+    "hip_right": [
+     -44.063289856,
+     39.148426287,
+     -44.999973853
+    ],
+    "knee_left": [
+     -4.376187701,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     63.487048002,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     45.0
+    ],
+    "shoulder_right": [
+     -92.227028571,
+     0.0,
+     -1.341e-06
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.961414563,
+    0.27493621,
+    -0.009597808,
+    1e-07,
+    0.034887615,
+    0.999391242,
+    0.275103685,
+    -0.960829295,
+    0.033541433
+   ],
+   "t": [
+    0.328484336,
+    0.111100846,
+    -0.139547616
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Back on the floor, arm still up",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, sole_right flat on the floor where they stand (16.6 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.16574582977766394,
+      "after_m": 3.622070500449836e-06
+     }
+    }
+   ]
+  },
+  {
+   "name": "Bell to the chest",
+   "fingerprint": "31dac1af1f1d832c",
+   "pose": {
+    "ankle_left": [
+     61.933207053,
+     0.0,
+     -24.99403262
+    ],
+    "ankle_right": [
+     -10.908328153,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -130.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     3.732734407,
+     -39.98834849,
+     19.733042705
+    ],
+    "hip_right": [
+     0.177013766,
+     0.0,
+     -0.0
+    ],
+    "knee_left": [
+     -4.371224629,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.686072956,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     -30.0,
+     0.0,
+     -20.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999822,
+    0.000596703,
+    -2.0852e-05,
+    2.1e-08,
+    0.034887609,
+    0.999391242,
+    0.000597067,
+    -0.999391064,
+    0.034887603
+   ],
+   "t": [
+    -0.067801652,
+    0.111100846,
+    -0.26853792
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Bell to the chest",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050881005107021,
+      "after_m": 2.20164021568376e-06
+     }
+    }
+   ]
+  },
+  {
+   "name": "Put it down by the shoulder",
+   "fingerprint": "d892a57434f5327f",
+   "pose": {
+    "ankle_left": [
+     61.865275733,
+     0.0,
+     -25.0
+    ],
+    "ankle_right": [
+     -10.908384488,
+     0.0,
+     1.616e-05
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -90.279770903,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     3.602634847,
+     -40.0,
+     19.539201142
+    ],
+    "hip_right": [
+     0.203193249,
+     0.286621174,
+     -0.132479222
+    ],
+    "knee_left": [
+     -4.27546426,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.649386473,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     27.780479081,
+     0.0,
+     -30.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     24.533018547,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.99999419,
+    -0.002020442,
+    0.002745552,
+    -0.002672999,
+    0.035076083,
+    0.99938107,
+    -0.002115495,
+    -0.999382603,
+    0.035070479
+   ],
+   "t": [
+    -0.067054594,
+    0.111137968,
+    -0.26861306
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Put it down by the shoulder",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 1.1 → 1.7 cm, slide 22.0 → 22.0 cm) by adjusting hips +2°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "Put it down by the shoulder",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050855174408773,
+      "after_m": 4.817649783755237e-05
+     }
+    }
+   ]
+  },
+  {
+   "name": "Let go",
+   "fingerprint": "b7a52c636b711baf",
+   "pose": {
+    "ankle_left": [
+     61.865626108,
+     0.0,
+     -24.997430397
+    ],
+    "ankle_right": [
+     -10.908344387,
+     0.0,
+     1.8734e-05
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     3.703054065,
+     -39.849810068,
+     19.596308048
+    ],
+    "hip_right": [
+     0.177199612,
+     0.307453627,
+     -0.093083431
+    ],
+    "knee_left": [
+     -4.322166447,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.685859814,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     -30.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    1.1509e-05,
+    -5.63e-07,
+    1.62e-07,
+    0.034887615,
+    0.999391242,
+    1.1522e-05,
+    -0.999391242,
+    0.034887615
+   ],
+   "t": [
+    -0.067120544,
+    0.111100846,
+    -0.268596089
+   ],
+   "support": [
+    "back",
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Let go",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 1.1 → 1.7 cm, slide 22.0 → 22.0 cm) by adjusting hips +2°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "Let go",
+     "code": "contacts.plant",
+     "message": "laid calf_left, heel_left, calf_right, heel_right flat on the floor where they stand (0.7 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.007050855092302571,
+      "after_m": 5.397925128254088e-07
+     }
+    }
+   ]
+  }
+ ]
+}

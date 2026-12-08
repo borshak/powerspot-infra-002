@@ -1,0 +1,15 @@
+id: 01a247fa-392d-74b9-967e-caeea49ce3be
+slug: kickboxing-foundations
+status: active
+title:
+  uk-UA: Кікбоксинг з нуля
+  ru-RU: Кикбоксинг с нуля
+  en-US: Kickboxing from scratch
+  es-ES: Kickboxing desde cero
+summary:
+  uk-UA: Стійка, удари руками, прямий і круговий удари ногою — бій з тінню.
+  ru-RU: Стойка, удары руками, прямой и круговой удары ногой — бой с тенью.
+  en-US: 'Stance, punches, the front and the roundhouse kick: shadow work.'
+  es-ES: 'Guardia, golpes de puño, patada frontal y circular: trabajo de sombra.'
+sessions:
+- kickboxing-basics

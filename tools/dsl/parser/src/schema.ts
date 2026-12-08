@@ -1,3 +1,4 @@
+// Modified for Fizol (PowerSpot), 2026-12-05: prop instances, `carry`, `release`, `lockout`.
 // Modified for Fizol (PowerSpot), 2026-12-05: registry-driven rig/start-pose enums; `balance` on steps.
 // Original: posecode-parser 0.6.0 (posecode-dev/posecode@953ab3e), Apache-2.0. See ../../FORK.md.
 /**
@@ -66,6 +67,25 @@ const pinSchema = z.object({
   line: z.number(),
 });
 
+const carrySchema = z.object({
+  effector: z.string().min(1),
+  prop: z.string().min(1),
+  hold: z.string().min(1),
+  line: z.number(),
+});
+
+const nameSchema = z.object({ name: z.string().min(1), line: z.number() });
+
+const waySchema = z.array(z.string().min(1)).min(1);
+
+const aimSchema = z.object({
+  prop: z.string().min(1),
+  at: z.object({ toward: waySchema, reach: z.number().positive().max(1) }).optional(),
+  tip: waySchema.optional(),
+  edge: waySchema.optional(),
+  line: z.number(),
+});
+
 const stepSchema = z.object({
   name: z.string(),
   durationSec: z.number().positive(),
@@ -80,6 +100,11 @@ const stepSchema = z.object({
   travel: z.object({ x: z.number(), z: z.number() }).optional(),
   cue: z.string().optional(),
   balance: z.enum(BALANCE_MODES).optional(),
+  weight: z.array(z.string().min(1)).min(1).optional(),
+  carries: z.array(carrySchema),
+  releases: z.array(nameSchema),
+  lockouts: z.array(nameSchema),
+  aims: z.array(aimSchema),
   line: z.number(),
 });
 
@@ -91,6 +116,13 @@ const docSchema = z.object({
   startPose: z.enum(START_POSE_NAMES as [string, ...string[]]).optional(),
   startPoseOverrides: z.array(jointTargetSchema),
   props: z.array(z.enum(PROP_TYPES)),
+  propInstances: z.array(
+    z.object({ name: z.string().min(1), type: z.string().min(1), massKg: z.number().nullable(), line: z.number() }),
+  ),
+  startCarries: z.array(carrySchema),
+  startAims: z.array(aimSchema),
+  startGroundLock: z.array(z.string().min(1)).min(1).optional(),
+  version: z.string().regex(/^\d+\.\d+$/).optional(),
   repeat: z.number().int().positive(),
   steps: z.array(stepSchema).min(1, "a document requires at least one step"),
 });

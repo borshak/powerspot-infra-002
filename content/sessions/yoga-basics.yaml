@@ -1,0 +1,41 @@
+id: 01a24857-ecd1-745e-8e62-95debdfc22f2
+slug: yoga-basics
+status: active
+kind: full
+title:
+  uk-UA: 'Йога: основи'
+  ru-RU: 'Йога: основы'
+  en-US: Yoga basics
+  es-ES: 'Yoga: lo básico'
+summary:
+  uk-UA: Розминка, гора, стілець, дерево, воїни I і II, трикутник, собака мордою вниз, кобра, нахил сидячи й поза дитини.
+  ru-RU: Разминка, гора, стул, дерево, воины I и II, треугольник, собака мордой вниз, кобра, наклон сидя и поза ребёнка.
+  en-US: A warm-up, mountain, chair, tree, warriors I and II, triangle, downward dog, cobra, a seated forward bend and child's pose.
+  es-ES: Calentamiento, montaña, silla, árbol, guerreros I y II, triángulo, perro boca abajo, cobra, flexión sentada y postura del niño.
+blocks:
+- phase: warmup
+  exercise: neck-rolls
+- phase: warmup
+  exercise: shoulder-circles
+- phase: warmup
+  exercise: cat-cow
+- phase: main
+  exercise: yoga-mountain-arms-up
+- phase: main
+  exercise: yoga-chair
+- phase: main
+  exercise: yoga-tree
+- phase: main
+  exercise: yoga-warrior-1
+- phase: main
+  exercise: yoga-warrior-2
+- phase: main
+  exercise: yoga-triangle
+- phase: main
+  exercise: yoga-downward-dog
+- phase: main
+  exercise: yoga-cobra
+- phase: main
+  exercise: yoga-seated-forward-bend
+- phase: cooldown
+  exercise: childs-pose

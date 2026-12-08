@@ -1,0 +1,565 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "c2da91672593bb79",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    0.0,
+    0.914446062,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Hinge down, take the bell",
+   "fingerprint": "1ccb62cd928dac0e",
+   "pose": {
+    "ankle_left": [
+     -24.145871908,
+     0.0,
+     -13.251924487
+    ],
+    "ankle_right": [
+     -24.143194491,
+     0.0,
+     13.221742536
+    ],
+    "elbow_right": [
+     0.156245672,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.294634367,
+     -10.604637852,
+     7.977776733
+    ],
+    "hip_right": [
+     0.270623587,
+     10.639668181,
+     -7.910462283
+    ],
+    "knee_left": [
+     77.008819303,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     77.025834405,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     131.220092718,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -49.495562092,
+     0.0,
+     15.0
+    ],
+    "wrist_right": [
+     0.292967422,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999985,
+    -0.000152613,
+    -8.5031e-05,
+    0.000158629,
+    0.589265619,
+    0.807939357,
+    -7.3196e-05,
+    -0.807939358,
+    0.589265635
+   ],
+   "t": [
+    -0.000338744,
+    0.702563643,
+    -0.231899431
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hinge down, take the bell",
+     "code": "hinge.centre",
+     "message": "hinge 120°: pelvis moved 12.3 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.12297942802628736
+     }
+    },
+    {
+     "level": "info",
+     "where": "Hinge down, take the bell",
+     "code": "contacts.plant",
+     "message": "laid sole_left, sole_right flat on the floor where they stand (0.8 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.008393170966932085,
+      "after_m": 8.869435319841687e-10
+     }
+    }
+   ]
+  },
+  {
+   "name": "Clean to the rack",
+   "fingerprint": "2bbf3de2bee62efc",
+   "pose": {
+    "ankle_left": [
+     -0.489947402,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -0.489947402,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.99996454,
+    -0.008421362,
+    0.0,
+    0.008421362,
+    0.99996454
+   ],
+   "t": [
+    -0.0,
+    0.914416383,
+    -0.059021193
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Clean to the rack",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 0.7 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.007128807282084218
+     }
+    }
+   ]
+  },
+  {
+   "name": "Press",
+   "fingerprint": "a5046a25e0f2b761",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -179.998686572,
+     0.0,
+     0.000382982
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    0.0,
+    0.914446062,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Back to the rack",
+   "fingerprint": "396f6f4b01c1717f",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    0.0,
+    0.914446062,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Down, the bell to the floor",
+   "fingerprint": "f510e3d29a67a324",
+   "pose": {
+    "ankle_left": [
+     -24.145871908,
+     0.0,
+     -13.251924487
+    ],
+    "ankle_right": [
+     -24.143194491,
+     0.0,
+     13.221742536
+    ],
+    "elbow_right": [
+     0.156245672,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.294634367,
+     -10.604637852,
+     7.977776733
+    ],
+    "hip_right": [
+     0.270623587,
+     10.639668181,
+     -7.910462283
+    ],
+    "knee_left": [
+     77.008819303,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     77.025834405,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     131.220092718,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -49.495562092,
+     0.0,
+     15.0
+    ],
+    "wrist_right": [
+     0.292967422,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999999985,
+    -0.000152613,
+    -8.5031e-05,
+    0.000158629,
+    0.589265619,
+    0.807939357,
+    -7.3196e-05,
+    -0.807939358,
+    0.589265635
+   ],
+   "t": [
+    -0.000338744,
+    0.702563643,
+    -0.231899431
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Down, the bell to the floor",
+     "code": "hinge.centre",
+     "message": "hinge 120°: pelvis moved 12.3 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.12297942802628736
+     }
+    },
+    {
+     "level": "info",
+     "where": "Down, the bell to the floor",
+     "code": "contacts.plant",
+     "message": "laid sole_left, sole_right flat on the floor where they stand (0.8 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.008393170966932085,
+      "after_m": 8.869435319841687e-10
+     }
+    }
+   ]
+  },
+  {
+   "name": "Let go, stand up",
+   "fingerprint": "e29f9c153a773f41",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    0.0,
+    0.914446062,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

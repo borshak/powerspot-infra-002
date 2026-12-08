@@ -7,6 +7,10 @@ Framing. Without `focus` the whole figure stands on the floor line. With `focus`
 rig: `head`, `upper-body`, `hands`, `feet`) the camera frames that region close up — neck rolls or
 wrist rotations read better near than on a full-height figure. Close-ups of the arms draw the hand
 as a palm with a thumb, so forearm rotation and wrist bends are visible.
+
+Props come as spheres and polylines (frames contract): a sphere is drawn as a circle outline, so a
+kettlebell reads as a ring with its handle, apart from the filled head. They are drawn last, in a
+fixed order, so the SVG renderer can animate them stroke by stroke.
 """
 
 from __future__ import annotations
@@ -22,9 +26,13 @@ PAD = 14
 FOCUS_FILL = 0.84  # share of the frame a close-up region may take
 
 EMERALD = (16, 185, 129)  # primary-500: one accent colour that reads on dark and light themes
+ORANGE = (249, 115, 22)  # orange-500: weapons, told apart from the figure at a glance
+# a prop's colour by its registry `role` (frames `props[].role`); the figure's colour for the rest
+ROLE_COLOURS = {"weapon": ORANGE}
 FAR_ALPHA = 120
 GROUND_COLOUR = (148, 163, 184, 110)  # slate-400, translucent
 PALM_FOCUS = {"hands", "upper-body"}
+SPHERE_POINTS = 20  # a prop's sphere as a polygon
 
 
 @dataclass(frozen=True)
@@ -94,6 +102,13 @@ class Stroke:
     width: float  # px at full-figure scale
     far: bool
     fill: bool = False  # a closed, filled shape (the palm)
+    closed: bool = False  # a closed outline (a prop's sphere)
+    ring: tuple[float, float, float] | None = None  # the sphere as (cx, cy, r), for renderers that draw circles
+    colour: tuple[int, int, int] | None = None  # None: the figure's colour
+
+    @property
+    def rgb(self) -> tuple[int, int, int]:
+        return self.colour or EMERALD
 
 
 def strokes(frame: dict, cam: Camera) -> tuple[list[Stroke], tuple[float, float], float]:
@@ -127,6 +142,17 @@ def strokes(frame: dict, cam: Camera) -> tuple[list[Stroke], tuple[float, float]
     out.append(Stroke([pr(j["neck"]), pr(j["head"])], 6, False))
     out += limb(near_side, ["hip", "knee", "ankle"], "ankle", 7)
     out += limb(near_side, ["scapula", "shoulder", "elbow", "wrist"], "wrist", 6)
+    for prop in frame.get("props", []):
+        held = prop["held"]
+        far = held is not None and "_" in held and is_far(held.rsplit("_", 1)[1])  # in both hands (`hands`): near
+        colour = ROLE_COLOURS.get(prop.get("role", "apparatus"))
+        for sphere in prop["spheres"]:
+            cx, cy = pr(sphere["centre"])
+            r = sphere["radius"]
+            ring = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in (2 * math.pi * k / SPHERE_POINTS for k in range(SPHERE_POINTS))]
+            out.append(Stroke(ring, 3, far, closed=True, ring=(cx, cy, r), colour=colour))
+        for line in prop["lines"]:
+            out.append(Stroke([pr(q) for q in line], 3, far, colour=colour))
     centre = pr(frame["head"]["centre"])
     return out, centre, frame["head"]["radius"]
 

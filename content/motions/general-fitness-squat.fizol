@@ -1,0 +1,27 @@
+fizol exercise "Air squat"
+  version 0.3
+  rig humanoid
+
+  # Feet a little wider than the hips, toes slightly out; arms forward as a counterweight.
+  # `balance: auto` keeps the centre of mass over the middle of the feet at the bottom.
+
+  pose start = standing:
+    hips: abduct 10
+    ankles: invert 10
+
+  step "Down: hips back, knees over the toes" 1.4s settle:
+    hips: flex 95
+    knees: flex 100
+    ankles: dorsiflex 25
+    shoulders: flex 85
+    ground-lock: feet
+    balance: auto
+
+  step "Up: push the floor away" 1.1s drive:
+    hips: flex 0
+    knees: flex 0
+    ankles: dorsiflex 0
+    shoulders: flex 0
+    ground-lock: feet
+
+  repeat 3

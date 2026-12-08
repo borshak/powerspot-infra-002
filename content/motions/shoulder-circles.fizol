@@ -1,4 +1,5 @@
 fizol exercise "Shoulder circles"
+  version 0.2
   rig humanoid
   pose start = standing
 

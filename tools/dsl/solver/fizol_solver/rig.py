@@ -24,6 +24,7 @@ AXES = "xyz"
 class Surface:
     bone: str
     points: np.ndarray  # (n, 3) rest positions, metres
+    spread: float = 0.0  # metres: the contact also lies flat this far ahead along the floor (toes)
 
 
 @dataclass(frozen=True)
@@ -49,6 +50,9 @@ class Rig:
     poses: dict[str, dict]
     tips: dict[str, np.ndarray]
     head_centre: tuple[str, np.ndarray, float]
+    body_mass_kg: float
+    limbs: dict[str, list[str]]  # `arm_right` → its joints, shoulder to wrist
+    capsules: list[tuple[str, str, str, float, float]]  # body volumes props stay out of: (name, from, to, radius at each end m)
     raw: dict = field(repr=False)
 
     def euler_box(self, bone: str) -> dict[str, tuple[float, float]]:
@@ -118,12 +122,19 @@ def load_rig(rig_id: str = DEFAULT_RIG, height: float = DEFAULT_HEIGHT_M) -> Rig
         parent=parent,
         head=head,
         segments=[Segment(s["bone"], s["name"], float(s["mass"]), vec(s["com"])) for s in raw["segments"]],
-        surfaces={name: Surface(s["bone"], vec(s["points"])) for name, s in raw["surfaces"].items()},
+        surfaces={name: Surface(s["bone"], vec(s["points"]), float(s.get("spread", 0.0)) * h) for name, s in raw["surfaces"].items()},
         ground_lock=raw["groundLock"],
         effector_surface={name: e["surface"] for name, e in raw["effectors"]["points"].items()},
         effector_groups=raw["effectors"]["groups"],
         poses=raw["poses"],
         tips={bone: vec(p) for bone, p in figure["tips"].items()},
         head_centre=(hc["bone"], vec(hc["point"]), float(hc["radius"]) * h),
+        body_mass_kg=float(raw["bodyMass"]["defaultKg"]),
+        limbs=dict(raw["limbs"]["sides"]),
+        capsules=[
+            (f"{c['name']}_{side}", f"{c['from']}_{side}", f"{c['to']}_{side}", float(c["radius"][0]) * h, float(c["radius"][1]) * h)
+            for c in raw.get("volumes", {}).get("capsules", [])
+            for side in ("left", "right")
+        ],
         raw=raw,
     )

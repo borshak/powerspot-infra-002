@@ -1,0 +1,28 @@
+fizol exercise "Glute bridge"
+  version 0.3
+  rig humanoid
+
+  # Lying on the back, knees bent, feet flat. The hips lift until the shoulders, hips and knees are
+  # in one line: only the line of the shoulder blades (`upper_back`, Fizol 0.3.2) and the feet stay
+  # on the floor, the shins come upright and the neck bends so the head rests on the floor.
+  pose start = supine:
+    hips: flex 50
+    knees: flex 100
+    ankles: plantarflex 45
+    ground-lock: back, buttocks, feet
+
+  step "Lift the hips" 1.5s drive:
+    hips: flex 0
+    knees: flex 125
+    neck: flex 45
+    ankles: plantarflex 0
+    ground-lock: upper_back, feet
+
+  step "Lower" 1.5s settle:
+    neck: flex 0
+    hips: flex 50
+    knees: flex 100
+    ankles: plantarflex 45
+    ground-lock: back, buttocks, feet
+
+  repeat 2

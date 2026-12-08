@@ -3,65 +3,276 @@
   "$id": "https://powerspot.invalid/tools/dsl/schema/report.schema.json",
   "title": "Fizol build report",
   "description": "What `fizol-build --json` prints: per document, whether it built and why not. It is the machine side of the authoring loop (ADR-0009 D7): an LLM author reads the codes and fixes the document. A new diagnostic code is a change of this contract and of the authoring guide (spec/llm-authoring-fizol.md §5).",
-  "type": "array",
-  "items": {
-    "type": "object",
-    "required": ["slug", "ok", "diagnostics", "files"],
-    "additionalProperties": false,
-    "properties": {
-      "slug": { "description": "File name without the extension.", "type": "string", "minLength": 1 },
-      "ok": { "description": "False when any diagnostic is an error.", "type": "boolean" },
-      "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } },
-      "files": {
-        "description": "What was written: one entry per renderer style.",
-        "type": "array",
-        "items": {
-          "type": "object",
-          "required": ["style", "file", "bytes"],
-          "additionalProperties": false,
-          "properties": {
-            "style": { "type": "string" },
-            "file": { "type": "string" },
-            "bytes": { "type": "integer", "minimum": 0 }
-          }
-        }
+  "type": "object",
+  "required": [
+    "version",
+    "documents"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "description": "Version of this contract (REPORT_VERSION in the solver). 0.3 wraps the documents in an object with a version; before it the report was a bare array.",
+      "type": "string",
+      "pattern": "^0\\.3\\.\\d+$"
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/document"
       }
     }
   },
   "$defs": {
-    "diagnostic": {
+    "document": {
       "type": "object",
-      "required": ["level", "where", "code", "message", "data"],
+      "required": [
+        "slug",
+        "ok",
+        "diagnostics",
+        "files"
+      ],
       "additionalProperties": false,
       "properties": {
-        "level": { "enum": ["error", "warning", "info"] },
-        "where": { "description": "The step (key pose) name, `start`, `loop` or `line N`.", "type": "string" },
-        "code": { "$ref": "#/$defs/code" },
-        "message": { "description": "For people; do not parse it, read `code` and `data`.", "type": "string" },
-        "data": { "description": "Measured values, in SI units with the unit in the key (`slide_m`).", "type": "object" }
+        "slug": {
+          "description": "File name without the extension.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ok": {
+          "description": "False when any diagnostic is an error.",
+          "type": "boolean"
+        },
+        "fizol": {
+          "description": "The Fizol language version the document was parsed as (the IR's `version`); absent when it did not parse.",
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        },
+        "files": {
+          "description": "What was written: one entry per renderer style.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "style",
+              "file",
+              "bytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "style": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": [
+        "level",
+        "where",
+        "code",
+        "message",
+        "data"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "where": {
+          "description": "The step (key pose) name, `start`, `loop` or `line N`.",
+          "type": "string"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "message": {
+          "description": "For people; do not parse it, read `code` and `data`.",
+          "type": "string"
+        },
+        "data": {
+          "description": "Measured values, in SI units with the unit in the key (`slide_m`).",
+          "type": "object"
+        }
       }
     },
     "code": {
       "anyOf": [
-        { "const": "parse", "description": "Syntax or vocabulary error at the line in `where`." },
-        { "const": "ir.schema", "description": "The parser output does not match ir.schema.json: a parser bug, not an authoring one." },
-        { "const": "rom.clamp", "description": "An angle was over the joint's range and was clamped." },
-        { "const": "balance.fall", "description": "The key pose would fall: the centre of mass is outside the support." },
-        { "const": "balance.auto", "description": "`balance: auto` changed these joints to make the pose stand." },
-        { "const": "balance.dynamic", "description": "`balance: dynamic` is checked statically in this solver version." },
-        { "const": "hinge.centre", "description": "`hinge` moved the pelvis to keep the centre of mass over the feet." },
-        { "const": "contacts.settle", "description": "The solver adjusted unwritten joints to keep planted contacts in place." },
-        { "const": "contact.gap", "description": "A declared contact does not reach the floor." },
-        { "const": "contact.slide", "description": "Planted contacts would move between key poses." },
-        { "const": "floor.penetration", "description": "Named body points are below the floor." },
-        { "const": "reach.miss", "description": "A hand cannot reach the floor within its range." },
-        { "const": "loop.return", "description": "The last pose differs from the start: the loop eases back to it." },
-        { "const": "unsupported.start-pose", "description": "The start pose has no default contacts in the rig." },
-        { "const": "unsupported.prop", "description": "A prop the solver does not handle yet." },
-        { "const": "unsupported.pin", "description": "A pin to something other than the floor." },
-        { "const": "unsupported.grip", "description": "A grip the solver does not handle yet." },
-        { "const": "unsupported.reach", "description": "A reach the solver does not handle yet." },
-        { "const": "unsupported.travel", "description": "Travel is parsed but not rendered." }
+        {
+          "const": "parse",
+          "description": "Syntax or vocabulary error at the line in `where`."
+        },
+        {
+          "const": "ir.schema",
+          "description": "The parser output does not match ir.schema.json: a parser bug, not an authoring one."
+        },
+        {
+          "const": "ir.version",
+          "description": "The IR is of a Fizol version this solver does not read (`data.version`): use a matching parser and solver."
+        },
+        {
+          "const": "rom.clamp",
+          "description": "An angle was over the joint's range and was clamped."
+        },
+        {
+          "const": "balance.fall",
+          "description": "The key pose would fall: the centre of mass is outside the support."
+        },
+        {
+          "const": "balance.auto",
+          "description": "`balance: auto` changed these joints to make the pose stand."
+        },
+        {
+          "const": "weight.contact",
+          "description": "`weight:` names contacts the step does not stand on: add them to `ground-lock`."
+        },
+        {
+          "const": "weight.miss",
+          "description": "`weight:` could not bring the centre of mass over the named contacts within the legs' range (`data.miss_m`)."
+        },
+        {
+          "const": "aim.free",
+          "description": "`aim:` names a prop no hand holds at that step: add `carry:`."
+        },
+        {
+          "const": "aim.hands",
+          "description": "`aim:` names a prop held in both hands: the solver aims a weapon in one hand."
+        },
+        {
+          "const": "aim.reach",
+          "description": "`aim: … at`: the grip stays off its place, the arm cannot get there (`data.miss_m`)."
+        },
+        {
+          "const": "aim.path",
+          "description": "Between two keys the weapon leaves its way or leaps (the hand cannot carry it smoothly along that turn): add a key in between (`data.off_deg`)."
+        },
+        {
+          "const": "anchors.fresh",
+          "description": "The motion has anchors (an approved solution) but these keys were written differently since: they are solved afresh, the rest are taken as they were (`data.keys`). `fizol-build --anchor` takes the new solution as the anchor."
+        },
+        {
+          "const": "aim.tip",
+          "description": "`aim: … tip`: the weapon points off its way, the forearm and the wrist cannot turn it further (`data.off_deg`)."
+        },
+        {
+          "const": "balance.zmp",
+          "description": "`balance: dynamic`: the zero moment point over the step (error when it leaves the support, info with the worst margin otherwise)."
+        },
+        {
+          "const": "balance.lean",
+          "description": "`balance: dynamic` leaned the body at the ankles to keep body and props over the middle of the feet."
+        },
+        {
+          "const": "lockout.miss",
+          "description": "A locked-out limb stays off vertical within the shoulder's range of motion."
+        },
+        {
+          "const": "prop.float",
+          "description": "A prop is taken from or put down on the floor while it is above it."
+        },
+        {
+          "const": "prop.free",
+          "description": "`reach: <prop> floor` while no hand holds the prop."
+        },
+        {
+          "const": "prop.hand-busy",
+          "description": "A hand takes a prop while it still holds another."
+        },
+        {
+          "const": "prop.unused",
+          "description": "A declared prop that no hand ever takes."
+        },
+        {
+          "const": "unsupported.carry",
+          "description": "A hold the solver does not place (reserved: every registry hold is placed today)."
+        },
+        {
+          "const": "prop.overlap",
+          "description": "Two props pass through each other in some frame of a step."
+        },
+        {
+          "const": "prop.body",
+          "description": "A prop passes through a body volume (rig `volumes`: thighs, shanks) in some frame of a step."
+        },
+        {
+          "const": "prop.hands-apart",
+          "description": "Both hands hold one prop but the arms cannot bring the grips side by side on the handle."
+        },
+        {
+          "const": "hinge.centre",
+          "description": "`hinge` moved the pelvis to keep the centre of mass over the feet."
+        },
+        {
+          "const": "contacts.settle",
+          "description": "The solver adjusted unwritten joints to keep planted contacts in place."
+        },
+        {
+          "const": "contacts.plant",
+          "description": "Planted limbs were laid flat on the floor where they stood by whole-body inverse kinematics (`data.before_m`, `data.after_m`)."
+        },
+        {
+          "const": "contact.gap",
+          "description": "A declared contact does not reach the floor."
+        },
+        {
+          "const": "contact.slide",
+          "description": "Planted contacts would move between key poses."
+        },
+        {
+          "const": "floor.penetration",
+          "description": "Named body points are below the floor."
+        },
+        {
+          "const": "reach.miss",
+          "description": "A hand, or a held prop, cannot reach the floor within the arm's range."
+        },
+        {
+          "const": "loop.return",
+          "description": "The last pose differs from the start: the loop eases back to it."
+        },
+        {
+          "const": "unsupported.start-pose",
+          "description": "The start pose has no default contacts in the rig."
+        },
+        {
+          "const": "unsupported.prop",
+          "description": "A Posecode scene prop (`prop chair`) the solver does not place yet."
+        },
+        {
+          "const": "unsupported.pin",
+          "description": "A pin to something other than the floor."
+        },
+        {
+          "const": "unsupported.grip",
+          "description": "A grip the solver does not handle yet."
+        },
+        {
+          "const": "unsupported.reach",
+          "description": "A reach the solver does not handle yet."
+        },
+        {
+          "const": "unsupported.travel",
+          "description": "Travel is parsed but not rendered."
+        }
       ]
     }
   }

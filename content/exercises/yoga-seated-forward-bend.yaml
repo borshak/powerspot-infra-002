@@ -1,0 +1,91 @@
+id: 01a24857-ec5b-7292-9850-b10b3b9e9022
+slug: yoga-seated-forward-bend
+status: active
+discipline: yoga
+difficulty: 1
+title:
+  uk-UA: Нахил сидячи (пашчимоттанасана)
+  ru-RU: Наклон сидя (пашчимоттанасана)
+  en-US: Seated forward bend (Paschimottanasana)
+  es-ES: Flexión sentada (Paschimottanasana)
+summary:
+  uk-UA: Сидячи з прямими ногами, нахил уперед від тазу.
+  ru-RU: Сидя с прямыми ногами, наклон вперёд от таза.
+  en-US: Seated with straight legs, fold forward from the hips.
+  es-ES: Sentado con las piernas rectas, inclínate desde la cadera.
+description:
+  uk-UA: |-
+    1. Сядьте, ноги прямі разом.
+
+    2. На вдиху витягніться вгору, руки вгору.
+
+    3. На видиху нахиліться вперед від тазу, тягніться руками до стоп.
+
+    4. Утримуйте позу кілька спокійних вдихів і видихів.
+
+    5. На вдиху повільно підніміться.
+
+    Тугі задні поверхні стегон — зігніть коліна.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Сядьте, ноги прямые вместе.
+
+    2. На вдохе вытянитесь вверх, руки вверх.
+
+    3. На выдохе наклонитесь вперёд от таза, тянитесь руками к стопам.
+
+    4. Удерживайте позу несколько спокойных вдохов и выдохов.
+
+    5. На вдохе медленно поднимитесь.
+
+    Тугие задние поверхности бёдер — согните колени.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Sit with the legs straight and together.
+
+    2. On the inhale, sit tall, arms up.
+
+    3. On the exhale, fold forward from the hips, reaching for the feet.
+
+    4. Hold the pose for a few calm breaths.
+
+    5. On the inhale, slowly come up.
+
+    Tight hamstrings: bend the knees.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Siéntate con las piernas rectas y juntas.
+
+    2. Al inhalar, crece hacia arriba con los brazos arriba.
+
+    3. Al exhalar, inclínate desde la cadera y lleva las manos hacia los pies.
+
+    4. Mantén la postura unas cuantas respiraciones tranquilas.
+
+    5. Al inhalar, sube despacio.
+
+    Si los isquiotibiales están tensos, flexiona las rodillas.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 8
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 12
+media:
+- file: yoga-seated-forward-bend.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура сидить із прямими ногами й нахиляється вперед
+    ru-RU: Фигура сидит с прямыми ногами и наклоняется вперёд
+    en-US: The figure sits with straight legs and folds forward
+    es-ES: La figura sentada con las piernas rectas se inclina hacia delante
+defaultPhase: main

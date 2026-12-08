@@ -1,0 +1,92 @@
+id: 01a24857-eb6b-76aa-be10-6b774552dbbe
+slug: yoga-tree
+status: active
+discipline: yoga
+difficulty: 2
+title:
+  uk-UA: Дерево (врікшасана)
+  ru-RU: Дерево (врикшасана)
+  en-US: Tree pose (Vrksasana)
+  es-ES: Árbol (Vrksasana)
+summary:
+  uk-UA: 'Рівновага на одній нозі: стопа іншої на внутрішній стороні стегна, руки вгору.'
+  ru-RU: 'Равновесие на одной ноге: стопа другой на внутренней стороне бедра, руки вверх.'
+  en-US: Balance on one leg, the other sole on the inner thigh, arms up.
+  es-ES: Equilibrio sobre una pierna, la planta de la otra en el interior del muslo, brazos arriba.
+description:
+  uk-UA: |-
+    1. Перенесіть вагу на ліву ногу.
+
+    2. Поставте праву стопу на внутрішню сторону лівого стегна або гомілки — не на коліно. Коліно дивиться в бік.
+
+    3. Підніміть руки вгору.
+
+    4. Утримуйте позу кілька спокійних вдихів і видихів.
+
+    5. Опустіть руки й стопу.
+
+    Потім на іншій нозі. Погляд в одну нерухому точку допомагає рівновазі; можна триматися за стіну.
+
+    > Йога — не змагання: заходьте в позу до легкого розтягнення, без болю. Дихання рівне й повільне, через ніс.
+  ru-RU: |-
+    1. Перенесите вес на левую ногу.
+
+    2. Поставьте правую стопу на внутреннюю сторону левого бедра или голени — не на колено. Колено смотрит в сторону.
+
+    3. Поднимите руки вверх.
+
+    4. Удерживайте позу несколько спокойных вдохов и выдохов.
+
+    5. Опустите руки и стопу.
+
+    Затем на другой ноге. Взгляд в одну неподвижную точку помогает равновесию; можно держаться за стену.
+
+    > Йога — не соревнование: входите в позу до лёгкого растяжения, без боли. Дыхание ровное и медленное, через нос.
+  en-US: |-
+    1. Shift your weight onto the left leg.
+
+    2. Place the right sole on the inner left thigh or calf, never on the knee. The knee points out to the side.
+
+    3. Raise the arms overhead.
+
+    4. Hold the pose for a few calm breaths.
+
+    5. Lower the arms and the foot.
+
+    Then on the other leg. A fixed point to look at helps the balance; a wall nearby is fine.
+
+    > Yoga is not a contest: go into a pose up to a gentle stretch, never into pain. Breathe slowly and evenly through the nose.
+  es-ES: |-
+    1. Pasa el peso a la pierna izquierda.
+
+    2. Apoya la planta derecha en el interior del muslo o la pantorrilla izquierda, nunca en la rodilla. La rodilla mira hacia fuera.
+
+    3. Sube los brazos.
+
+    4. Mantén la postura unas cuantas respiraciones tranquilas.
+
+    5. Baja los brazos y el pie.
+
+    Después sobre la otra pierna. Mirar un punto fijo ayuda al equilibrio; puedes apoyarte en una pared.
+
+    > El yoga no es una competición: entra en la postura hasta un estiramiento suave, sin dolor. Respira lento y por la nariz.
+dosage:
+  measure: breaths
+  amount: 5
+  sets: 2
+  tempoSeconds: 6
+  restSeconds: 10
+  progression:
+    step: 1
+    min: 3
+    max: 12
+  sides: each
+media:
+- file: yoga-tree.webm
+  kind: animation
+  alt:
+    uk-UA: Фігура стоїть на лівій нозі, права стопа на стегні, руки вгору
+    ru-RU: Фигура стоит на левой ноге, правая стопа на бедре, руки вверх
+    en-US: The figure stands on the left leg, right sole on the thigh, arms up
+    es-ES: La figura sobre la pierna izquierda, planta derecha en el muslo, brazos arriba
+defaultPhase: main
