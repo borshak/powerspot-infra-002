@@ -46,7 +46,9 @@ def render_webm(frames_doc: dict, cam: Camera, path: Path, background: tuple[int
         ffmpeg(), "-v", "error", "-y",
         "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{size[0]}x{size[1]}", "-framerate", str(frames_doc["fps"]), "-i", "-",
         "-c:v", "libvpx-vp9", "-pix_fmt", "yuv420p" if background else "yuva420p",
-        "-crf", str(CRF), "-b:v", "0", "-g", str(KEYFRAMES), "-an", str(path),
+        "-crf", str(CRF), "-b:v", "0", "-g", str(KEYFRAMES), "-an",
+        # the same frames give the same bytes: no random segment id, no encoder stamp (psc locks media by hash)
+        "-fflags", "+bitexact", "-flags:v", "+bitexact", str(path),
     ]
     with subprocess.Popen(args, stdin=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
         for frame in frames:
