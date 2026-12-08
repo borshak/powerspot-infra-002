@@ -1,0 +1,236 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "bd16ee73ead30506",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.924230294,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Up onto the toes",
+   "fingerprint": "a9dae3cec57e05bd",
+   "pose": {
+    "ankle_left": [
+     28.216687371,
+     0.0,
+     -9.24408775
+    ],
+    "ankle_right": [
+     28.997097205,
+     0.0,
+     9.156385027
+    ],
+    "hip_left": [
+     -0.156868591,
+     -3.584858352,
+     5.873818298
+    ],
+    "hip_right": [
+     -0.283234923,
+     3.74310448,
+     -4.89540402
+    ],
+    "knee_left": [
+     -1.494732909,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -1.477372118,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999975655,
+    0.006977727,
+    -5.229e-06,
+    -0.006949166,
+    0.995814305,
+    -0.091134954,
+    -0.000630707,
+    0.091132772,
+    0.995838551
+   ],
+   "t": [
+    -0.001487006,
+    0.978529934,
+    -0.007079273
+   ],
+   "support": [
+    "toes_left",
+    "toes_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Up onto the toes",
+     "code": "contacts.plant",
+     "message": "laid toes_left, toes_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.0002588411700630561,
+      "after_m": 6.179854718058991e-12
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hold at the top",
+   "fingerprint": "fb0360f9d20248eb",
+   "pose": {
+    "ankle_left": [
+     28.998859278,
+     0.0,
+     -9.152519119
+    ],
+    "ankle_right": [
+     28.216443709,
+     0.0,
+     9.246098966
+    ],
+    "hip_left": [
+     -0.298277461,
+     -3.73310307,
+     4.870004297
+    ],
+    "hip_right": [
+     -0.142028463,
+     3.591519521,
+     -5.899818882
+    ],
+    "knee_left": [
+     -1.459167229,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     -1.535735018,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999973285,
+    -0.007309491,
+    -4.85e-07,
+    0.007278961,
+    0.995802737,
+    -0.09123555,
+    0.000667368,
+    0.091233109,
+    0.99582934
+   ],
+   "t": [
+    0.001561864,
+    0.97852238,
+    -0.007091122
+   ],
+   "support": [
+    "toes_left",
+    "toes_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold at the top",
+     "code": "contacts.plant",
+     "message": "laid toes_left, toes_right flat on the floor where they stand (0.0 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.00025884311916980356,
+      "after_m": 6.128046073719593e-12
+     }
+    }
+   ]
+  },
+  {
+   "name": "Heels down slowly",
+   "fingerprint": "93d5be50205a0010",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     5.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -5.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.924230294,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

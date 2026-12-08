@@ -1,0 +1,472 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "b66a251f51eb90ea",
+   "pose": {
+    "ankle_left": [
+     -10.908323773,
+     0.0,
+     -0.0
+    ],
+    "ankle_right": [
+     -10.908323773,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -88.848167233,
+     -0.0,
+     -0.0
+    ],
+    "hip_right": [
+     -88.848167233,
+     -0.0,
+     -0.0
+    ],
+    "knee_left": [
+     7.209528183,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     7.209528183,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -30.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.995397944,
+    0.095827621,
+    0.0,
+    -0.095827621,
+    0.995397944
+   ],
+   "t": [
+    0.0,
+    0.062320293,
+    -0.530145024
+   ],
+   "support": [
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Inhale: sit tall, arms up",
+   "fingerprint": "6ddb93315ed0451b",
+   "pose": {
+    "ankle_left": [
+     -10.908321364,
+     0.0,
+     -0.0
+    ],
+    "ankle_right": [
+     -10.908321359,
+     0.0,
+     -0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -91.325361406,
+     5.6e-08,
+     3e-09
+    ],
+    "hip_right": [
+     -91.325361567,
+     5.7e-08,
+     3e-09
+    ],
+    "knee_left": [
+     7.681360739,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     7.681360798,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -170.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -170.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -7e-09,
+    -0.0,
+    7e-09,
+    0.998141617,
+    0.060936961,
+    -0.0,
+    -0.060936961,
+    0.998141617
+   ],
+   "t": [
+    -1e-09,
+    0.058800818,
+    -0.529403472
+   ],
+   "support": [
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Exhale: fold forward from the hips",
+   "fingerprint": "503c7cdad38cda46",
+   "pose": {
+    "ankle_left": [
+     -10.908323217,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -10.908323215,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -33.57552241,
+     1.0839e-05,
+     2.88e-07
+    ],
+    "hip_right": [
+     -33.57552241,
+     1.0838e-05,
+     2.88e-07
+    ],
+    "knee_left": [
+     4.511032886,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     4.511032886,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     40.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -110.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -110.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     25.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.528836776,
+    0.84872355,
+    -0.0,
+    -0.84872355,
+    0.528836776
+   ],
+   "t": [
+    1.2e-08,
+    0.082483902,
+    -0.534925377
+   ],
+   "support": [
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Exhale: fold forward from the hips",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 4.5 → 0.9 cm, slide 1.5 → 1.3 cm) by adjusting hips +56°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Hold",
+   "fingerprint": "86b5f0c30a5715a2",
+   "pose": {
+    "ankle_left": [
+     -10.908323769,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -10.908323769,
+     0.0,
+     -0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -29.856944947,
+     1e-09,
+     -2.4e-08
+    ],
+    "hip_right": [
+     -29.856944947,
+     -0.0,
+     -2.4e-08
+    ],
+    "knee_left": [
+     3.918524815,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     3.918524815,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     40.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -110.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -110.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     25.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    -0.0,
+    -0.0,
+    0.0,
+    0.481766288,
+    0.876299745,
+    -0.0,
+    -0.876299745,
+    0.481766288
+   ],
+   "t": [
+    0.0,
+    0.086916444,
+    -0.53615946
+   ],
+   "support": [
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 4.5 → 0.8 cm, slide 2.8 → 1.0 cm) by adjusting hips +60°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Rise",
+   "fingerprint": "87b71cb156e151ae",
+   "pose": {
+    "ankle_left": [
+     -10.908323769,
+     0.0,
+     -0.0
+    ],
+    "ankle_right": [
+     -10.908323769,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -88.827702936,
+     -2.8871e-05,
+     -2.217e-06
+    ],
+    "hip_right": [
+     -88.827702936,
+     -2.8869e-05,
+     -2.216e-06
+    ],
+    "knee_left": [
+     7.205665271,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     7.205665271,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -30.0,
+     0.0,
+     0.0
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    -0.0,
+    0.995370136,
+    0.096116032,
+    0.0,
+    -0.096116032,
+    0.995370136
+   ],
+   "t": [
+    -2.3e-08,
+    0.062349116,
+    -0.530151182
+   ],
+   "support": [
+    "buttocks",
+    "calf_left",
+    "heel_left",
+    "calf_right",
+    "heel_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

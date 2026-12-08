@@ -1,0 +1,478 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "69292b4b1d8df172",
+   "pose": {
+    "ankle_left": [
+     -12.231567327,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.231567327,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.768432673,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953720011,
+    0.300696093,
+    0.0,
+    -0.300696093,
+    0.953720011
+   ],
+   "t": [
+    0.0,
+    0.886268621,
+    -0.098240769
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.03135685257538923
+     }
+    }
+   ]
+  },
+  {
+   "name": "Clean: hips drive, the bell rises",
+   "fingerprint": "2fc03022053de2a9",
+   "pose": {
+    "ankle_left": [
+     0.425605364,
+     0.0,
+     -9.146327977
+    ],
+    "ankle_right": [
+     0.425319331,
+     0.0,
+     9.146502865
+    ],
+    "elbow_right": [
+     -90.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.225817508,
+     2.067994121,
+     9.410678372
+    ],
+    "hip_right": [
+     -0.225807559,
+     -2.068786766,
+     -9.411269749
+    ],
+    "knee_left": [
+     5.685921879,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.686338684,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     4.934865119,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -10.0,
+     0.0,
+     10.0
+    ]
+   },
+   "R": [
+    1.0,
+    -2.874e-06,
+    -1.37e-07,
+    2.874e-06,
+    0.995440711,
+    0.095382337,
+    -1.37e-07,
+    -0.095382337,
+    0.995440711
+   ],
+   "t": [
+    2.043e-06,
+    0.914151841,
+    -0.10773174
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Clean: hips drive, the bell rises",
+     "code": "hinge.centre",
+     "message": "hinge 5°: pelvis moved 0.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.0009487833465368356
+     }
+    }
+   ]
+  },
+  {
+   "name": "Clean: catch in the rack",
+   "fingerprint": "234b49dd5c7cc119",
+   "pose": {
+    "ankle_left": [
+     -0.87262378,
+     0.0,
+     -9.046945757
+    ],
+    "ankle_right": [
+     -0.872710576,
+     0.0,
+     9.337530019
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.130048893,
+     2.613361795,
+     8.944259839
+    ],
+    "hip_right": [
+     -0.146996058,
+     -2.586907324,
+     -9.697849898
+    ],
+    "knee_left": [
+     1.488507214,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.51700667,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    0.999991877,
+    -0.004030637,
+    -2.326e-06,
+    0.004030637,
+    0.999991211,
+    0.001154027,
+    -2.326e-06,
+    -0.001154027,
+    0.999999334
+   ],
+   "t": [
+    0.002144624,
+    0.916210233,
+    -0.057907815
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Clean: catch in the rack",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 3.3 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.03265027008738585
+     }
+    }
+   ]
+  },
+  {
+   "name": "Press overhead",
+   "fingerprint": "545504421ff6f2d6",
+   "pose": {
+    "ankle_left": [
+     1.097839277,
+     0.0,
+     -9.079630117
+    ],
+    "ankle_right": [
+     1.103326451,
+     0.0,
+     9.376767613
+    ],
+    "elbow_right": [
+     0.477629134,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.622297494,
+     2.328947017,
+     8.936028727
+    ],
+    "hip_right": [
+     -0.622105154,
+     -2.318517907,
+     -9.704075187
+    ],
+    "knee_left": [
+     1.220540828,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.227172689,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -178.912574251,
+     0.0,
+     0.235295227
+    ]
+   },
+   "R": [
+    0.999991567,
+    -0.004106643,
+    -4.65e-05,
+    0.004106643,
+    0.99973518,
+    0.022643006,
+    -4.65e-05,
+    -0.022643006,
+    0.999743613
+   ],
+   "t": [
+    0.002207414,
+    0.915949661,
+    -0.085379264
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Lower to the rack",
+   "fingerprint": "3175d555760a67d6",
+   "pose": {
+    "ankle_left": [
+     1.167637631,
+     0.0,
+     -9.089702776
+    ],
+    "ankle_right": [
+     1.112297754,
+     0.0,
+     9.362432584
+    ],
+    "elbow_right": [
+     -140.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.079563011,
+     2.334397401,
+     8.963462994
+    ],
+    "hip_right": [
+     -0.148068618,
+     -2.292454801,
+     -9.67738031
+    ],
+    "knee_left": [
+     1.181055336,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.311858077,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -20.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    0.999992659,
+    -0.003831169,
+    -6.2484e-05,
+    0.003831169,
+    0.999460807,
+    0.032610067,
+    -6.2484e-05,
+    -0.032610067,
+    0.999468148
+   ],
+   "t": [
+    0.002008731,
+    0.915930569,
+    -0.086139839
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Drop between the legs",
+   "fingerprint": "9b1c182245c328c0",
+   "pose": {
+    "ankle_left": [
+     -12.231567327,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.231567327,
+     0.0,
+     10.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.768432673,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     15.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953720011,
+    0.300696093,
+    0.0,
+    -0.300696093,
+    0.953720011
+   ],
+   "t": [
+    0.0,
+    0.886268621,
+    -0.098240769
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Drop between the legs",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.1 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.03135685257538923
+     }
+    }
+   ]
+  }
+ ]
+}

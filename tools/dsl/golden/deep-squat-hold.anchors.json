@@ -1,0 +1,263 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Lower",
+   "fingerprint": "75eb0945afcd38a8",
+   "pose": {
+    "ankle_left": [
+     -31.706363663,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -31.706363663,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -115.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -115.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     135.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     135.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.731139194,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -80.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -80.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.979200282,
+    -0.202896053,
+    0.0,
+    0.202896053,
+    0.979200282
+   ],
+   "t": [
+    -0.0,
+    0.335911574,
+    -0.257155169
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Lower",
+     "code": "balance.auto",
+     "message": "balance: auto adjusted trunk lean (pelvis hinge) +1°, ankles (x) -2°",
+     "data": {
+      "margin_before_m": 0.01273244314278392
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hold, heels down",
+   "fingerprint": "7854224f4b84978b",
+   "pose": {
+    "ankle_left": [
+     -31.706363663,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     -31.706363663,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -115.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -115.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     135.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     135.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.731139194,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -80.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -80.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.979200282,
+    -0.202896053,
+    0.0,
+    0.202896053,
+    0.979200282
+   ],
+   "t": [
+    -0.0,
+    0.335911574,
+    -0.257155169
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold, heels down",
+     "code": "balance.auto",
+     "message": "balance: auto adjusted trunk lean (pelvis hinge) +1°, ankles (x) -2°",
+     "data": {
+      "margin_before_m": 0.01273244314278392
+     }
+    }
+   ]
+  },
+  {
+   "name": "Rise",
+   "fingerprint": "5cab3dfedbf88f65",
+   "pose": {
+    "ankle_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from fizol_solver import contract
+from fizol_solver import anchors, contract
 from fizol_solver.cli import main as build
 from fizol_solver.pipeline import solve_ir
 
@@ -60,7 +60,12 @@ def test_the_goldens_are_there():
 def test_golden_ir_gives_golden_frames(name):
     parsed = json.loads((GOLDEN / f"{name}.ir.json").read_text())
     assert contract.problems("ir", parsed) == []
-    result = solve_ir(parsed, fps=GOLDEN_FPS)
+    # the keys from the golden's anchors: the frames are the contract, the same on every machine
+    pinned_at = GOLDEN / f"{name}{anchors.SUFFIX}"
+    if os.environ.get("FIZOL_UPDATE_GOLDEN") == "1" and not pinned_at.exists():
+        anchors.write(pinned_at, solve_ir(parsed, fps=GOLDEN_FPS).anchors)
+    assert pinned_at.exists(), f"{pinned_at} is missing: run with FIZOL_UPDATE_GOLDEN=1"
+    result = solve_ir(parsed, fps=GOLDEN_FPS, anchors=anchors.read(pinned_at))
     assert result.ok, result.diagnostics.render()
     assert contract.problems("frames", result.frames) == []
     target = GOLDEN / f"{name}.frames.json"

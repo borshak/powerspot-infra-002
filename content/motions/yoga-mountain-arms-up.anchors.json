@@ -1,0 +1,143 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Inhale: arms up overhead",
+   "fingerprint": "a1a292fa6e0bd955",
+   "pose": {
+    "shoulder_left": [
+     -170.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -170.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Hold, reach up",
+   "fingerprint": "e066facd5c85c795",
+   "pose": {
+    "shoulder_left": [
+     -170.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -170.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Exhale: arms down",
+   "fingerprint": "2e770fb39433b706",
+   "pose": {
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "1852c9fc8230be2c",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     8.939492223,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     8.939492223,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -4.357742759,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -4.357742759,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -51.029589935,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -51.029589935,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     68.451206782,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     68.451206782,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.622343359,
+    -0.782744367,
+    0.0,
+    0.782744367,
+    0.622343359
+   ],
+   "t": [
+    0.0,
+    0.298408803,
+    -0.053086951
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 2.8 → 0.1 cm, slide 0.0 → 0.0 cm) by adjusting hips -4°, shoulders +9°, elbows +9°, wrists +8°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Lower the chest",
+   "fingerprint": "8eb8c66552ef9b77",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -118.052943248,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -118.361091511,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -1.934250881,
+     -0.0,
+     -0.0
+    ],
+    "hip_right": [
+     -1.913787093,
+     0.0,
+     -0.0
+    ],
+    "knee_left": [
+     64.621898393,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     66.133723145,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     19.835673125,
+     18.007465287,
+     -22.991592595
+    ],
+    "shoulder_right": [
+     19.923856616,
+     19.926595761,
+     -25.179803036
+    ],
+    "wrist_left": [
+     89.99961656,
+     0.0,
+     19.211128205
+    ],
+    "wrist_right": [
+     88.541852439,
+     0.0,
+     20.627986128
+    ]
+   },
+   "R": [
+    0.999922028,
+    -0.009651137,
+    0.007924239,
+    0.009651137,
+    0.194587767,
+    -0.98083763,
+    0.007924239,
+    0.98083763,
+    0.194665739
+   ],
+   "t": [
+    -0.000615887,
+    0.108903322,
+    0.049298234
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Lower the chest",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 5.2 → 1.3 cm, slide 36.2 → 0.8 cm) by adjusting hips -13°, shoulders +55°, wrists +30°",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "name": "Push up",
+   "fingerprint": "27b4b206a03e9030",
+   "pose": {
+    "ankle_left": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     65.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -5.833624643,
+     0.0,
+     0.0
+    ],
+    "hip_right": [
+     -5.833624643,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     100.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -47.805424603,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -47.805424603,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     73.175361733,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     73.175361733,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.615160936,
+    -0.788401562,
+    0.0,
+    0.788401562,
+    0.615160936
+   ],
+   "t": [
+    0.0,
+    0.304806007,
+    -0.057981227
+   ],
+   "support": [
+    "palm_left",
+    "palm_right",
+    "knee_left",
+    "knee_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Push up",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 2.8 → 0.1 cm, slide 12.0 → 0.4 cm) by adjusting hips -6°, shoulders +12°, wrists +13°",
+     "data": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Shoulders up",
+   "fingerprint": "b6847e7ac266fa81",
+   "pose": {
+    "scapula_left": [
+     0.0,
+     0.0,
+     30.0
+    ],
+    "scapula_right": [
+     0.0,
+     0.0,
+     -30.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Shoulders back",
+   "fingerprint": "c341c3a0dffa97bb",
+   "pose": {
+    "scapula_left": [
+     0.0,
+     20.0,
+     10.0
+    ],
+    "scapula_right": [
+     0.0,
+     -20.0,
+     -10.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Shoulders down",
+   "fingerprint": "9905a776e2774ec3",
+   "pose": {
+    "scapula_left": [
+     0.0,
+     0.0,
+     -5.0
+    ],
+    "scapula_right": [
+     0.0,
+     0.0,
+     5.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Shoulders forward",
+   "fingerprint": "5e58c9190ecf0705",
+   "pose": {
+    "scapula_left": [
+     0.0,
+     -25.0,
+     10.0
+    ],
+    "scapula_right": [
+     0.0,
+     25.0,
+     -10.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

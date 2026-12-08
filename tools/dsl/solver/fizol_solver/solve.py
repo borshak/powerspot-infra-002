@@ -405,6 +405,13 @@ def solve_key(rig: Rig, key: Key, diag: Diagnostics, previous: "SolvedKey | None
     return SolvedKey(key, pose, placement, balance, support, props)
 
 
+def anchored_key(rig: Rig, key: Key, pose: Pose, R: np.ndarray, t: np.ndarray, support: list[str], instances: dict[str, Instance] | None = None) -> SolvedKey:
+    """A key solved before (anchors.py), taken as it was: its pose and the body's place, not solved again."""
+    placement = Placement(R, t, flat_on(forward(rig, pose, R, t), key.surfaces))
+    props = held_props(placement.fk, key, instances or {})
+    return SolvedKey(key, pose, placement, balance_of(placement.fk, support, loads(rig, props)), list(support), props)
+
+
 def _on_a_line(fk: Fk, surfaces: list[str]) -> bool:
     pts = np.vstack([fk.surface(s) for s in surfaces])
     return len(pts) >= 2 and _support_normal(pts, UP)[1] is not None

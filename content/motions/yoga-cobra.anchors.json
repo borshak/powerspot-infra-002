@@ -1,0 +1,501 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "822e9f4f50f1971e",
+   "pose": {
+    "ankle_left": [
+     68.389404218,
+     0.0,
+     -0.0
+    ],
+    "ankle_right": [
+     68.389404258,
+     0.0,
+     -0.0
+    ],
+    "elbow_left": [
+     -108.332187293,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -108.303310474,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -3.286469716,
+     0.0,
+     -0.0
+    ],
+    "hip_right": [
+     -3.28646957,
+     -0.0,
+     -0.0
+    ],
+    "knee_left": [
+     1.47559953,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.47559936,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     31.137818324,
+     0.0,
+     -0.0
+    ],
+    "shoulder_right": [
+     31.133968853,
+     -0.0,
+     -0.0
+    ],
+    "wrist_left": [
+     68.762409058,
+     0.0,
+     -0.0
+    ],
+    "wrist_right": [
+     68.737381599,
+     0.0,
+     0.008118841
+    ]
+   },
+   "R": [
+    1.0,
+    -8e-09,
+    5e-09,
+    5e-09,
+    0.050208977,
+    -0.998738734,
+    8e-09,
+    0.998738734,
+    0.050208977
+   ],
+   "t": [
+    -1.057e-06,
+    0.105201562,
+    0.280901957
+   ],
+   "support": [
+    "chest_front",
+    "belly",
+    "thigh_left",
+    "thigh_right",
+    "shin_left",
+    "shin_right",
+    "instep_left",
+    "instep_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 8.3 → 2.8 cm, slide 0.0 → 0.0 cm) by adjusting hips +4°, shoulders +11°, elbows +4°, wrists -6°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "start",
+     "code": "contacts.plant",
+     "message": "laid thigh_left, thigh_right, shin_left, shin_right, instep_left, instep_right, palm_left, palm_right flat on the floor where they stand (1.7 → 1.1 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.017425565152119283,
+      "after_m": 0.010952553088650147
+     }
+    }
+   ]
+  },
+  {
+   "name": "Inhale: chest up, elbows bent",
+   "fingerprint": "617eb29ada381c11",
+   "pose": {
+    "ankle_left": [
+     67.098772265,
+     0.0,
+     -5.639941581
+    ],
+    "ankle_right": [
+     66.510331733,
+     0.0,
+     -7.483288012
+    ],
+    "chest": [
+     -15.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -86.032039548,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -85.241978707,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     18.56880444,
+     -40.0,
+     -3.518141558
+    ],
+    "hip_right": [
+     18.365206827,
+     -41.097776339,
+     -3.568909339
+    ],
+    "knee_left": [
+     1.723735031,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     2.186270925,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     31.268723366,
+     -25.833008328,
+     11.336641752
+    ],
+    "shoulder_right": [
+     30.276098755,
+     28.435279041,
+     -30.002535783
+    ],
+    "spine": [
+     -25.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     90.0,
+     0.0,
+     -30.0
+    ],
+    "wrist_right": [
+     90.0,
+     0.0,
+     30.0
+    ]
+   },
+   "R": [
+    0.99996555,
+    0.008228749,
+    0.001089687,
+    -0.002272837,
+    0.397698474,
+    -0.917513356,
+    -0.007983354,
+    0.917479271,
+    0.397703475
+   ],
+   "t": [
+    0.068600407,
+    0.081326637,
+    0.401902684
+   ],
+   "support": [
+    "belly",
+    "thigh_left",
+    "thigh_right",
+    "shin_left",
+    "shin_right",
+    "instep_left",
+    "instep_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Inhale: chest up, elbows bent",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 9.2 → 3.7 cm, slide 0.0 → 0.0 cm) by adjusting hips +7°, shoulders +18°, elbows -12°, wrists +5°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "Inhale: chest up, elbows bent",
+     "code": "contacts.plant",
+     "message": "laid thigh_left, thigh_right, shin_left, shin_right, instep_left, instep_right, palm_left, palm_right flat on the floor where they stand (2.2 → 1.2 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.021658927377856324,
+      "after_m": 0.011897643679689407
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hold",
+   "fingerprint": "bd67af2f078065dd",
+   "pose": {
+    "ankle_left": [
+     66.199151002,
+     0.0,
+     -10.011007685
+    ],
+    "ankle_right": [
+     65.478715077,
+     0.0,
+     -11.880903919
+    ],
+    "chest": [
+     -15.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -85.436508743,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -84.024618365,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     18.642659029,
+     -39.999999997,
+     -2.316746328
+    ],
+    "hip_right": [
+     18.355709474,
+     -41.41592407,
+     -2.384661913
+    ],
+    "knee_left": [
+     1.687689084,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     2.341795278,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     -10.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     32.546990973,
+     -22.333579191,
+     9.097534887
+    ],
+    "shoulder_right": [
+     35.610793941,
+     -13.940702888,
+     2.56476194
+    ],
+    "spine": [
+     -25.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     90.0,
+     0.0,
+     -30.0
+    ],
+    "wrist_right": [
+     90.0,
+     0.0,
+     -19.999999998
+    ]
+   },
+   "R": [
+    0.999990861,
+    0.003575954,
+    -0.002343374,
+    -0.003573955,
+    0.398364259,
+    -0.917220335,
+    -0.002346422,
+    0.917220328,
+    0.398373399
+   ],
+   "t": [
+    0.051914575,
+    0.081275361,
+    0.401659685
+   ],
+   "support": [
+    "belly",
+    "thigh_left",
+    "thigh_right",
+    "shin_left",
+    "shin_right",
+    "instep_left",
+    "instep_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 9.2 → 2.9 cm, slide 17.1 → 6.2 cm) by adjusting hips +14°, shoulders +22°, elbows +12°, wrists +6°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "Hold",
+     "code": "contacts.plant",
+     "message": "laid thigh_left, thigh_right, shin_left, shin_right, instep_left, instep_right, palm_left, palm_right flat on the floor where they stand (1.4 → 0.9 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.013546036768628065,
+      "after_m": 0.008888165833383402
+     }
+    }
+   ]
+  },
+  {
+   "name": "Exhale: down",
+   "fingerprint": "230c470874669a26",
+   "pose": {
+    "ankle_left": [
+     67.090446613,
+     0.0,
+     -15.733799975
+    ],
+    "ankle_right": [
+     66.986760261,
+     0.0,
+     -15.0
+    ],
+    "chest": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "elbow_left": [
+     -106.041388877,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     -102.81762809,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -3.233641248,
+     -19.065877556,
+     -0.269002642
+    ],
+    "hip_right": [
+     -3.280077514,
+     -19.833668421,
+     -0.237802874
+    ],
+    "knee_left": [
+     2.338862252,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     2.449266904,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     31.033256595,
+     0.200058608,
+     -4.873915637
+    ],
+    "shoulder_right": [
+     30.410820708,
+     3.404104281,
+     -8.182882489
+    ],
+    "spine": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "wrist_left": [
+     67.251326021,
+     0.0,
+     -8.530581238
+    ],
+    "wrist_right": [
+     65.143957481,
+     0.0,
+     -6.811485542
+    ]
+   },
+   "R": [
+    0.999999919,
+    -0.000301601,
+    0.000267872,
+    0.000284444,
+    0.056359291,
+    -0.998410511,
+    0.000286025,
+    0.998410506,
+    0.056359373
+   ],
+   "t": [
+    0.016266202,
+    0.103190704,
+    0.283013568
+   ],
+   "support": [
+    "chest_front",
+    "belly",
+    "thigh_left",
+    "thigh_right",
+    "shin_left",
+    "shin_right",
+    "instep_left",
+    "instep_right",
+    "palm_left",
+    "palm_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Exhale: down",
+     "code": "contacts.settle",
+     "message": "kept the contacts planted (gap 8.3 → 2.8 cm, slide 0.0 → 0.0 cm) by adjusting hips +4°, shoulders +11°, elbows +4°, wrists -6°",
+     "data": {}
+    },
+    {
+     "level": "info",
+     "where": "Exhale: down",
+     "code": "contacts.plant",
+     "message": "laid thigh_left, thigh_right, shin_left, shin_right, instep_left, instep_right, palm_left, palm_right flat on the floor where they stand (1.7 → 1.1 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.017139238823450545,
+      "after_m": 0.011099503528513938
+     }
+    }
+   ]
+  }
+ ]
+}

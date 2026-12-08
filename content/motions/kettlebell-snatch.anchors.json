@@ -1,0 +1,508 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "18e2043267300be9",
+   "pose": {
+    "ankle_left": [
+     -11.469545466,
+     0.0,
+     -15.0
+    ],
+    "ankle_right": [
+     -11.469545466,
+     0.0,
+     15.0
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     15.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -15.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     58.530454534,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     17.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.951526126,
+    0.30756793,
+    0.0,
+    -0.30756793,
+    0.951526126
+   ],
+   "t": [
+    0.0,
+    0.871871566,
+    -0.099431962
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 2.0 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.01994227778637206
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hips drive: the bell flies forward and up",
+   "fingerprint": "524e61c682842fb2",
+   "pose": {
+    "ankle_left": [
+     4.222637679,
+     0.0,
+     -13.657507649
+    ],
+    "ankle_right": [
+     4.435363296,
+     0.0,
+     13.831689986
+    ],
+    "elbow_right": [
+     -40.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.251882978,
+     3.933822019,
+     13.713314265
+    ],
+    "hip_right": [
+     -0.055343067,
+     -3.947696446,
+     -14.253230261
+    ],
+    "knee_left": [
+     2.16981546,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.772333748,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -80.0,
+     0.0,
+     5.0
+    ]
+   },
+   "R": [
+    0.999994487,
+    -0.003317419,
+    -0.000145503,
+    0.003317419,
+    0.996154408,
+    0.087552211,
+    -0.000145503,
+    -0.087552211,
+    0.996159922
+   ],
+   "t": [
+    0.001271791,
+    0.900170865,
+    -0.12655722
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hips drive: the bell flies forward and up",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 3.6 cm back (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": -0.03629632962822285
+     }
+    }
+   ]
+  },
+  {
+   "name": "Punch through: arm locked overhead",
+   "fingerprint": "defc7a85fe4575de",
+   "pose": {
+    "ankle_left": [
+     -2.214312723,
+     0.0,
+     -13.57372637
+    ],
+    "ankle_right": [
+     -1.857446303,
+     0.0,
+     13.814000454
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -1.084133553,
+     4.468259414,
+     13.620796757
+    ],
+    "hip_right": [
+     -0.744530677,
+     -4.526890401,
+     -14.344394308
+    ],
+    "knee_left": [
+     2.480271571,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.81005108,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -180.000000001,
+     0.0,
+     0.254320332
+    ]
+   },
+   "R": [
+    0.999990186,
+    -0.004429771,
+    7.2882e-05,
+    0.004429771,
+    0.999448955,
+    -0.032896262,
+    7.2882e-05,
+    0.032896262,
+    0.999458769
+   ],
+   "t": [
+    0.001764401,
+    0.901904454,
+    -0.035888727
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Punch through: arm locked overhead",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.5 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.055124462565316404
+     }
+    }
+   ]
+  },
+  {
+   "name": "Fixation",
+   "fingerprint": "166c120d843970fc",
+   "pose": {
+    "ankle_left": [
+     -1.921736483,
+     0.0,
+     -13.87912061
+    ],
+    "ankle_right": [
+     -2.1937379,
+     0.0,
+     13.700552777
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.581170753,
+     3.762604253,
+     14.252532239
+    ],
+    "hip_right": [
+     -0.843799131,
+     -3.708835796,
+     -13.703144841
+    ],
+    "knee_left": [
+     1.432237362,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.947927845,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -180.000000001,
+     0.0,
+     -0.193171246
+    ]
+   },
+   "R": [
+    0.999994321,
+    0.003369741,
+    -5.7795e-05,
+    -0.003369741,
+    0.999406164,
+    -0.034292332,
+    -5.7795e-05,
+    0.034292332,
+    0.999411843
+   ],
+   "t": [
+    -0.001311364,
+    0.901781826,
+    -0.035230643
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Fixation",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.0 cm forward (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": 0.05014429091905026
+     }
+    }
+   ]
+  },
+  {
+   "name": "Drop: the bell falls in front",
+   "fingerprint": "d88f7cf3241c3ada",
+   "pose": {
+    "ankle_left": [
+     5.130840832,
+     0.0,
+     -13.610205553
+    ],
+    "ankle_right": [
+     5.243580343,
+     0.0,
+     13.732153895
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.135718748,
+     2.068362974,
+     13.764199596
+    ],
+    "hip_right": [
+     -0.022683967,
+     -2.088242506,
+     -14.159155694
+    ],
+    "knee_left": [
+     1.271902144,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.055310273,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -90.0,
+     0.0,
+     5.0
+    ]
+   },
+   "R": [
+    0.999997092,
+    -0.002410815,
+    -6.0665e-05,
+    0.00240525,
+    0.99523612,
+    0.097464255,
+    -0.000174593,
+    -0.097464117,
+    0.995239024
+   ],
+   "t": [
+    0.000902283,
+    0.898885288,
+    -0.139857025
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Drop: the bell falls in front",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.9 cm back (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": -0.05852935761104226
+     }
+    },
+    {
+     "level": "info",
+     "where": "Drop: the bell falls in front",
+     "code": "contacts.plant",
+     "message": "laid sole_left, sole_right flat on the floor where they stand (0.3 → 0.0 cm off) by moving the limbs and the body",
+     "data": {
+      "before_m": 0.0031121287387924834,
+      "after_m": 4.5604031079838913e-07
+     }
+    }
+   ]
+  },
+  {
+   "name": "Drop between the legs",
+   "fingerprint": "6a7d511ba1ab6ef8",
+   "pose": {
+    "ankle_left": [
+     -11.71559605,
+     0.0,
+     -14.214196145
+    ],
+    "ankle_right": [
+     -11.714669475,
+     0.0,
+     14.214027084
+    ],
+    "elbow_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.014411564,
+     -1.379017581,
+     14.574652613
+    ],
+    "hip_right": [
+     0.013661283,
+     1.378805237,
+     -14.574718431
+    ],
+    "knee_left": [
+     29.668430601,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     29.668323929,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     58.542710607,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -5.0,
+     0.0,
+     17.0
+    ]
+   },
+   "R": [
+    1.0,
+    -5.42e-07,
+    -8.5e-08,
+    5.42e-07,
+    0.95240671,
+    0.304830214,
+    -8.5e-08,
+    -0.304830214,
+    0.95240671
+   ],
+   "t": [
+    -6e-08,
+    0.872030852,
+    -0.099511569
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Drop between the legs",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 2.0 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.0197840720519826
+     }
+    }
+   ]
+  }
+ ]
+}

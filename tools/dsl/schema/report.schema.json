@@ -166,6 +166,10 @@
           "description": "Between two keys the weapon leaves its way or leaps (the hand cannot carry it smoothly along that turn): add a key in between (`data.off_deg`)."
         },
         {
+          "const": "anchors.fresh",
+          "description": "The motion has anchors (an approved solution) but these keys were written differently since: they are solved afresh, the rest are taken as they were (`data.keys`). `fizol-build --anchor` takes the new solution as the anchor."
+        },
+        {
           "const": "aim.tip",
           "description": "`aim: … tip`: the weapon points off its way, the forearm and the wrist cannot turn it further (`data.off_deg`)."
         },

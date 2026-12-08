@@ -1,0 +1,243 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "998720af0608dcf2",
+   "pose": {},
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  },
+  {
+   "name": "Hinge to a flat back",
+   "fingerprint": "b8ab769a172d4b71",
+   "pose": {
+    "ankle_left": [
+     9.338765439,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     9.338765439,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     94.338765439,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -85.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -85.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.968848394,
+    0.247654577,
+    0.0,
+    -0.247654577,
+    0.968848394
+   ],
+   "t": [
+    -0.0,
+    0.908437967,
+    -0.24218977
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hinge to a flat back",
+     "code": "hinge.centre",
+     "message": "hinge 85°: pelvis moved 13.9 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.13867174543799227
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hold",
+   "fingerprint": "a9d8e087571dfefe",
+   "pose": {
+    "ankle_left": [
+     9.338765439,
+     0.0,
+     0.0
+    ],
+    "ankle_right": [
+     9.338765439,
+     0.0,
+     0.0
+    ],
+    "knee_left": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     5.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     -20.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     94.338765439,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -85.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     -85.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.968848394,
+    0.247654577,
+    0.0,
+    -0.247654577,
+    0.968848394
+   ],
+   "t": [
+    -0.0,
+    0.908437967,
+    -0.24218977
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hold",
+     "code": "hinge.centre",
+     "message": "hinge 85°: pelvis moved 13.9 cm back (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": -0.13867174543799227
+     }
+    }
+   ]
+  },
+  {
+   "name": "Rise",
+   "fingerprint": "198a0bc721a48ed1",
+   "pose": {
+    "knee_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "neck": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_right": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "t": [
+    -0.0,
+    0.9275,
+    -0.06615
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": []
+  }
+ ]
+}

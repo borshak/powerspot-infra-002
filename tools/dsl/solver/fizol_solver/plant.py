@@ -33,6 +33,9 @@ CHAINS = {
 PLANT_TOL = 0.003  # m: a planted surface this close to its points is where it stands
 REACH_WEIGHT = 1000.0  # residual per metre of a surface point off its target
 STAY = 1e-4  # pull towards the written angles: tiny, it only picks among exact solutions
+REACH_NFEV = 2000  # optimiser steps for one limb onto its spot: to the end (a frame stopped halfway carries noise to the next)
+REACH_PULL = 0.2  # per degree a limb moves from the pose of its frame (per mm off its spot: 1): strong enough that a limb with several ways to reach takes one, the nearest
+BODY_NFEV = 200  # optimiser steps for the whole body
 
 
 def _limb(rig: Rig, surface: str) -> tuple[str, str] | None:
@@ -50,10 +53,12 @@ def chain(rig: Rig, surface: str) -> list[tuple[str, int]]:
     return [(f"{j}_{side}", axis) for j, axis in CHAINS[joint]]
 
 
-def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str, np.ndarray]) -> Pose:
+def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str, np.ndarray], start: Pose | None = None) -> Pose:
     """Each surface in `targets` onto its world points (n, 3), the pelvis at (R, t). The surfaces of one
     limb (a knee and its shin) are solved together, limbs one by one: with the pelvis given they do not
-    depend on each other."""
+    depend on each other. Of the ways a limb can reach, the one nearest `pose`; `start` (the previous
+    frame's answer) only makes the search shorter — the answer does not depend on it, so frames do
+    not carry each other's noise along."""
     from scipy.optimize import least_squares
 
     limbs: dict[tuple[str, str], list[str]] = {}
@@ -66,6 +71,7 @@ def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str,
         lo = np.array([b[0] for b in boxes]) - 1e-9
         hi = np.array([b[1] for b in boxes]) + 1e-9
         x0 = np.clip([pose.get(bone, np.zeros(3))[axis] for bone, axis in channels], lo + 2e-9, hi - 2e-9)
+        begin = x0 if start is None else np.clip([start.get(bone, pose.get(bone, np.zeros(3)))[axis] for bone, axis in channels], lo + 2e-9, hi - 2e-9)
 
         def apply(x: np.ndarray, base=pose, channels=channels) -> Pose:
             p = dict(base)
@@ -78,13 +84,13 @@ def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str,
         def residual(x: np.ndarray, surfaces=surfaces, apply=apply, x0=x0) -> np.ndarray:
             fk = forward(rig, apply(x), R, t, fingers=False)
             off = np.concatenate([gap(fk.surface(s), targets[s]).ravel() for s in surfaces])
-            return np.concatenate([REACH_WEIGHT * off, np.sqrt(STAY) * (x - x0) / 10.0])
+            return np.concatenate([REACH_WEIGHT * off, REACH_PULL * (x - x0)])
 
-        if float(np.abs(residual(x0)[: -len(x0)]).max()) <= REACH_WEIGHT * PLANT_TOL:
-            continue
+        # every limb is solved, even one already within PLANT_TOL of its spot: a limb left alone just
+        # under the tolerance and moved just over it are two answers a last bit apart
         # one-sided differences with an absolute step of a thousandth of a degree (SciPy scales the
         # step by max(1, |x|)): half the kinematics of central differences
-        res = least_squares(residual, x0, bounds=(lo, hi), diff_step=1e-5, xtol=1e-7, ftol=1e-9, max_nfev=60)
+        res = least_squares(residual, begin, bounds=(lo, hi), diff_step=1e-5, xtol=1e-7, ftol=1e-9, max_nfev=int(REACH_NFEV))
         pose = apply(res.x)
     return pose
 
@@ -150,7 +156,7 @@ def solve_body(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict
         com = fk.com(loads_of(fk) if loads_of else ())[[0, 2]]
         return np.concatenate([reach_, COM_WEIGHT * (com - centre), stay])
 
-    res = least_squares(residual, x0, bounds=(lo, hi), diff_step=1e-4, xtol=1e-8, ftol=1e-10, max_nfev=200)
+    res = least_squares(residual, x0, bounds=(lo, hi), diff_step=1e-4, xtol=1e-8, ftol=1e-10, max_nfev=int(BODY_NFEV))
     return unpack(res.x)
 
 

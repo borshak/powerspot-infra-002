@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from fizol_solver import plant, solve_document
+from fizol_solver import anchors, plant, solve_document
 from fizol_solver.kinematics import forward
 from fizol_solver.rig import load_rig
 from fizol_solver.solve import balance_of
@@ -23,6 +23,8 @@ TRUNK_GAP_TOL = 0.03  # m: the same for the trunk's contacts, rough outlines of 
 LIFT = 0.01  # m: an ankle this far from its standing height belongs to a foot that is not flat on the floor
 TOES = 0.03  # m: the tip of the toes of a flat foot is at the floor (a leg lying on its calf points them up)
 ANKLE = 0.039 * H  # m: the ankle's height over a flat foot (rig: ankle head at 0.039 H)
+NOISE = 1e-12  # a change of the figure's height far below anything drawn: a platform's last bits
+STEADY = 0.001  # m: frames solved with and without that change may differ by no more than this
 
 
 @pytest.fixture(scope="module")
@@ -107,11 +109,19 @@ def _off_the_floor(r) -> tuple[float, str]:
     return worst, where
 
 
-# One test per motion, both checks on one solve: solving is the slow part of the suite (the motions run
-# in parallel under pytest-xdist).
+# One test per motion, the checks on one solve: solving is the slow part of the suite (the motions run
+# in parallel under pytest-xdist). The motion is solved as it ships, from its anchors.
 @pytest.mark.parametrize("path", _motions(), ids=lambda p: p.stem)
-def test_planted_contacts_stay_and_lie_on_the_floor(path):
-    r = solve_document(path)
+def test_planted_contacts_stay_and_lie_on_the_floor_and_the_solution_holds(path):
+    pinned = anchors.read(anchors.path_for(path))
+    assert pinned is not None, f"{path.stem}: no anchors — build it with `fizol-build --anchor` once the motion is approved"
+    r = solve_document(path, anchors=pinned)
+    stale = [d.data["keys"] for d in r.diagnostics.items if d.code == "anchors.fresh"]
+    assert not stale, f"{path.stem}: written differently since the anchors were taken: {stale[0]} — rebuild them with `fizol-build --anchor`"
+    # the same motion on another machine: the last bits differ, the frames may not
+    noisy = solve_document(path, H * (1 + NOISE), anchors=pinned)
+    drift = max(abs(x - y) for fa, fb in zip(r.frames["frames"], noisy.frames["frames"]) for j in fa["joints"] for x, y in zip(fa["joints"][j], fb["joints"][j]))
+    assert drift <= STEADY, f"{path.stem}: a change of {NOISE} in the height moves the frames by {drift * 100:.1f} cm: the solution is not determined"
     slide, at = _slide(r)
     gap, gap_at = _off_the_floor(r)
     problems = []

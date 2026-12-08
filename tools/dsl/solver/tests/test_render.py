@@ -99,6 +99,19 @@ def test_close_up_of_the_hands_draws_palms(doc):
     assert sum(s.fill for s in ss) == 2  # a palm per hand
 
 
+def test_webm_is_the_same_bytes_for_the_same_frames(tmp_path, doc):
+    """psc locks media by hash: a rebuild of an unchanged motion may not look like a new file."""
+    from fizol_solver import solve_document
+    from fizol_solver.render.common import camera_from
+    from fizol_solver.render.webm import render_webm
+
+    r = solve_document(doc('  step "Nod" 1s flow:\n    neck: flex 20\n    ground-lock: feet\n'))
+    a, b = tmp_path / "a.webm", tmp_path / "b.webm"
+    render_webm(r.frames, camera_from({}), a)
+    render_webm(r.frames, camera_from({}), b)
+    assert a.read_bytes() == b.read_bytes()
+
+
 def test_webm_keeps_the_alpha_channel_without_a_background(tmp_path, doc):
     import json as json_
     import subprocess

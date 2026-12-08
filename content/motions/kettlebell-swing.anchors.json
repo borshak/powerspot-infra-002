@@ -1,0 +1,312 @@
+{
+ "version": "1",
+ "height": 1.75,
+ "keys": [
+  {
+   "name": "start",
+   "fingerprint": "ad71103cdfb8ec60",
+   "pose": {
+    "ankle_left": [
+     -12.10792616,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.10792616,
+     0.0,
+     10.0
+    ],
+    "elbow_left": [
+     0.056304321,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.056304321,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.89207384,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -5.043949276,
+     0.0,
+     -16.348196311
+    ],
+    "shoulder_right": [
+     -5.043949276,
+     0.0,
+     16.348196311
+    ],
+    "wrist_left": [
+     0.433297049,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.433297049,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953078256,
+    0.302724029,
+    0.0,
+    -0.302724029,
+    0.953078256
+   ],
+   "t": [
+    -0.0,
+    0.886204513,
+    -0.099979449
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "start",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.0 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.029618172190866515
+     }
+    }
+   ]
+  },
+  {
+   "name": "Hips drive: the bell swings to the chest",
+   "fingerprint": "ffb4b1dd9359a5b7",
+   "pose": {
+    "ankle_left": [
+     5.156783644,
+     0.0,
+     -9.049862838
+    ],
+    "ankle_right": [
+     5.182796499,
+     0.0,
+     9.328400754
+    ],
+    "elbow_left": [
+     0.056304322,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.056304322,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     -0.148674389,
+     2.627673426,
+     8.962391736
+    ],
+    "hip_right": [
+     -0.133044242,
+     -2.62185268,
+     -9.679931096
+    ],
+    "knee_left": [
+     1.539935028,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     1.512184836,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -90.043949276,
+     0.0,
+     -16.348196311
+    ],
+    "shoulder_right": [
+     -90.043949276,
+     0.0,
+     16.348196311
+    ],
+    "wrist_left": [
+     0.433297049,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.433297049,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    0.999992696,
+    -0.003816701,
+    -0.000201578,
+    0.003816701,
+    0.994429443,
+    0.105335254,
+    -0.000201578,
+    -0.105335254,
+    0.994436747
+   ],
+   "t": [
+    0.002103841,
+    0.912585649,
+    -0.146127598
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Hips drive: the bell swings to the chest",
+     "code": "balance.lean",
+     "message": "balance: dynamic leaned the body 5.5 cm back (ankles) to keep body and props over the middle of the feet",
+     "data": {
+      "shift_m": -0.05519498828853717
+     }
+    }
+   ]
+  },
+  {
+   "name": "Back between the legs",
+   "fingerprint": "307454186206f1bc",
+   "pose": {
+    "ankle_left": [
+     -12.10792616,
+     0.0,
+     -10.0
+    ],
+    "ankle_right": [
+     -12.10792616,
+     0.0,
+     10.0
+    ],
+    "elbow_left": [
+     0.056304321,
+     0.0,
+     0.0
+    ],
+    "elbow_right": [
+     0.056304321,
+     0.0,
+     0.0
+    ],
+    "hip_left": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "hip_right": [
+     0.0,
+     0.0,
+     -10.0
+    ],
+    "knee_left": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "knee_right": [
+     30.0,
+     0.0,
+     0.0
+    ],
+    "pelvis": [
+     57.89207384,
+     0.0,
+     0.0
+    ],
+    "shoulder_left": [
+     -5.043949276,
+     0.0,
+     -16.348196311
+    ],
+    "shoulder_right": [
+     -5.043949276,
+     0.0,
+     16.348196311
+    ],
+    "wrist_left": [
+     0.433297049,
+     0.0,
+     0.0
+    ],
+    "wrist_right": [
+     0.433297049,
+     0.0,
+     0.0
+    ]
+   },
+   "R": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.953078256,
+    0.302724029,
+    0.0,
+    -0.302724029,
+    0.953078256
+   ],
+   "t": [
+    -0.0,
+    0.886204513,
+    -0.099979449
+   ],
+   "support": [
+    "sole_left",
+    "sole_right"
+   ],
+   "diagnostics": [
+    {
+     "level": "info",
+     "where": "Back between the legs",
+     "code": "hinge.centre",
+     "message": "hinge 60°: pelvis moved 3.0 cm forward (ankles) to keep the centre of mass over the middle of the feet",
+     "data": {
+      "shift_m": 0.029618172190866515
+     }
+    }
+   ]
+  }
+ ]
+}

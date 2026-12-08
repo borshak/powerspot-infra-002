@@ -216,8 +216,11 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
                     # a foot comes down onto its spot from above: away from it, it clears the floor (an arc
                     # up to LIFT_CLEAR high), over it, it lowers
                     across = float(np.linalg.norm((pts - spot)[:, [0, 2]], axis=1).mean())
-                    pts = pts + np.array([0.0, max(0.0, min(across, LIFT_CLEAR) - pts[:, 1].min()), 0.0])
-                    clear = np.full(len(pts), float(np.clip(pts[:, 1].min() / LIFT_CLEAR, 0.0, 1.0)))
+                    low = float(pts[:, 1].min())
+                    pts = pts + np.array([0.0, max(0.0, min(across, LIFT_CLEAR) - low), 0.0])
+                    # judged on what was measured, not on the raised height: raised to the clearance, it
+                    # sits on the threshold, and the last bit of a sum would decide whether it is held
+                    clear = np.full(len(pts), 1.0 if max(low, across) >= LIFT_CLEAR else float(np.clip(max(low, across) / LIFT_CLEAR, 0.0, 1.0)))
                 else:  # leaving: each point by its own height (the heel rises, the ball stays down)
                     clear = np.clip(pts[:, 1] / LIFT_CLEAR, 0.0, 1.0)
                 if clear.min() < 1.0:
@@ -228,7 +231,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         guess = {bone: euler + state["ik_delta"].get(bone, 0.0) for bone, euler in pose.items()}
         for bone, delta in state["ik_delta"].items():
             guess.setdefault(bone, np.asarray(delta, dtype=float).copy())
-        held_pose = plant.reach(rig, guess, placement.R, placement.t, targets)
+        held_pose = plant.reach(rig, pose, placement.R, placement.t, targets, start=guess)
         state["ik_delta"] = {bone: held_pose[bone] - pose.get(bone, np.zeros(3)) for bone in held_pose if not np.allclose(held_pose[bone], pose.get(bone, np.zeros(3)))}
         return Placement(placement.R, placement.t, flat_on(forward(rig, held_pose, placement.R, placement.t), surfaces))
 

@@ -4,6 +4,9 @@
                 [--styles stick-2d,svg-anim,sheet] [--fps 10] [--json] [--gallery] [--jobs N]
     fizol-build content/motions --out content/media --config content/motions/render.yaml --styles media
 
+Anchors (anchors.py): a motion with <motion>.anchors.json beside it takes its keys from there when they
+are written the same; `--anchor` writes the file from this build, `--fresh` ignores it.
+
 Exit code 1 when any document has errors (a falling pose, a parse error, an unsupported feature).
 """
 
@@ -18,6 +21,7 @@ from pathlib import Path
 
 import yaml
 
+from . import anchors
 from .contract import REPORT_VERSION, check
 from .pipeline import Result, solve_document
 from .render.common import Camera, camera_from
@@ -82,9 +86,12 @@ def collect(inputs: list[str]) -> list[Path]:
 
 def _build(work: tuple) -> tuple[dict, dict | None, bool]:
     """One motion: solve, render, report (a process of its own when building in parallel)."""
-    path, motion_config, styles, out_dir, frames, gallery = work
+    path, motion_config, styles, out_dir, frames, gallery, anchoring = work
     slug = path.stem
-    result = solve_document(path, fps=float(motion_config["fps"]))
+    pinned = anchors.path_for(path)
+    result = solve_document(path, fps=float(motion_config["fps"]), anchors=None if anchoring == "fresh" else anchors.read(pinned))
+    if anchoring == "write" and result.ok and result.anchors is not None:
+        anchors.write(pinned, result.anchors)
     cam = camera_from(motion_config, result.rig.raw)
     written, files = [], {}
     if result.frames is not None:
@@ -112,6 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--frames", action="store_true", help="also write <slug>.frames.json (schema/frames.schema.json)")
     ap.add_argument("--gallery", action="store_true", help="also write <out>/index.html: every motion on one page, with playback controls")
     ap.add_argument("--jobs", type=int, default=0, help="motions built in parallel (default: one per CPU)")
+    pin = ap.add_mutually_exclusive_group()
+    pin.add_argument("--anchor", action="store_true", help="write <motion>.anchors.json next to each motion that builds without errors: its solution, reproduced by later builds")
+    pin.add_argument("--fresh", action="store_true", help="ignore the anchors: solve every key from what is written")
     args = ap.parse_args(argv)
 
     config = yaml.safe_load(args.config.read_text()) if args.config else {}
@@ -125,7 +135,8 @@ def main(argv: list[str] | None = None) -> int:
 
     paths = collect(args.inputs)
     jobs = max(1, min(args.jobs or os.cpu_count() or 1, len(paths)))
-    work = [(path, {"fps": args.fps, **defaults, **per_slug.get(path.stem, {})}, styles, args.out, args.frames, args.gallery) for path in paths]
+    anchoring = "write" if args.anchor else "fresh" if args.fresh else "read"
+    work = [(path, {"fps": args.fps, **defaults, **per_slug.get(path.stem, {})}, styles, args.out, args.frames, args.gallery, anchoring) for path in paths]
     if jobs > 1:  # motions are independent: one process each, results in input order
         with ProcessPoolExecutor(jobs) as pool:
             built = list(pool.map(_build, work))
