@@ -66,7 +66,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{errors} error(s), {len(problems) - errors} warning(s)")
             return 1 if errors else 0
         if args.cmd == "approve":
-            for line in pipeline.approve(content, args.targets, args.locale, args.by):
+            try:
+                done = pipeline.approve(content, args.targets, args.locale, args.by)
+            except ValueError as e:
+                print(f"error: {e}", file=sys.stderr)
+                return 1
+            for line in done:
                 print(line)
             return 0
         if args.cmd == "build":

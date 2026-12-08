@@ -120,6 +120,10 @@ def status(content: Content) -> list[dict]:
 
 def approve(content: Content, targets: list[str], locales: list[str], by: str, now: dt.datetime | None = None) -> list[str]:
     """Records approvals for the current text of the given items (slugs or ids; 'all') and locales."""
+    known = {key for _, item in content.all_items() for key in (item["slug"], item["id"])}
+    unknown = [t for t in targets if t != "all" and t not in known]
+    if unknown:  # a typo or a list passed as one word must not approve nothing and say nothing
+        raise ValueError(f"unknown items: {', '.join(unknown)}")
     approvals = read_approvals(content.root)
     at = (now or dt.datetime.now(dt.UTC)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     done: list[str] = []

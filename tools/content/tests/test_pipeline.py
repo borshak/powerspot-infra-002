@@ -79,6 +79,14 @@ def test_build_publishes_only_approved_locales(content_dir, tmp_path):
     assert "extensions" not in bundle["bundle"]
 
 
+def test_approve_refuses_unknown_items_and_writes_nothing(content_dir):
+    before = (content_dir / "approvals.yaml").read_text(encoding="utf-8") if (content_dir / "approvals.yaml").exists() else None
+    with pytest.raises(ValueError, match="cat-cow half-forward-fold"):
+        pipeline.approve(load(content_dir), ["cat-cow half-forward-fold"], ["en-US"], by="tester")  # one word, as an unsplit shell variable
+    after = (content_dir / "approvals.yaml").read_text(encoding="utf-8") if (content_dir / "approvals.yaml").exists() else None
+    assert after == before
+
+
 def test_build_refuses_references_to_unpublished_items(content_dir, tmp_path):
     c = load(content_dir)
     targets = [item["slug"] for kind, item in c.all_items() if item["slug"] != "half-forward-fold"]
