@@ -36,6 +36,13 @@ STAY = 1e-4  # pull towards the written angles: tiny, it only picks among exact 
 REACH_NFEV = 2000  # optimiser steps for one limb onto its spot: to the end (a frame stopped halfway carries noise to the next)
 REACH_PULL = 0.2  # per degree a limb moves from the pose of its frame (per mm off its spot: 1): strong enough that a limb with several ways to reach takes one, the nearest
 BODY_NFEV = 200  # optimiser steps for the whole body
+FLOOR_WEIGHT = 10000.0  # residual per metre a point of a limb is under the floor: ten times a spot, so a limb that cannot have both gives up the spot
+FLOOR_SLACK = 0.005  # m: a point this little under the floor counts as on it (the tip of a flat foot is at the floor: held exactly there, the last bits of its height would decide)
+
+# The points of a limb that must stay above the floor, by the bone its chain ends in: the joints below
+# its root and its tip (the frame draws the limb through them).
+LIMB_POINTS = {"leg": ("knee", "ankle"), "arm": ("elbow", "wrist")}
+LIMB_END = {"leg": "ankle", "arm": "wrist"}
 
 
 def _limb(rig: Rig, surface: str) -> tuple[str, str] | None:
@@ -53,25 +60,37 @@ def chain(rig: Rig, surface: str) -> list[tuple[str, int]]:
     return [(f"{j}_{side}", axis) for j, axis in CHAINS[joint]]
 
 
-def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str, np.ndarray], start: Pose | None = None) -> Pose:
-    """Each surface in `targets` onto its world points (n, 3), the pelvis at (R, t). The surfaces of one
-    limb (a knee and its shin) are solved together, limbs one by one: with the pelvis given they do not
-    depend on each other. Of the ways a limb can reach, the one nearest `pose`; `start` (the previous
-    frame's answer) only makes the search shorter — the answer does not depend on it, so frames do
-    not carry each other's noise along."""
+def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str, np.ndarray], flat: frozenset = frozenset()) -> Pose:
+    """Each surface in `targets` onto its world points (n, 3), the pelvis at (R, t), and every limb above
+    the floor: a free limb whose path between two keys dips under it (a leg swept under the body, a
+    hand on its way to the floor) is lifted out, the nearest way. The surfaces of one limb (a knee and
+    its shin) are solved together, limbs one by one: with the pelvis given they do not depend on each
+    other. Of the ways a limb can reach, the one nearest `pose`, and the search starts from `pose`
+    itself: a frame depends on nothing but its own pose and place (started from the previous frame's
+    answer, a limb that once had to give way stayed in that valley for the rest of the segment).
+    `flat`: the contacts that lie flat ahead of themselves (the toes) in this frame. A limb above the
+    floor with nothing to reach stays exactly as it is."""
     from scipy.optimize import least_squares
 
-    limbs: dict[tuple[str, str], list[str]] = {}
+    limbs: dict[tuple[str, str], list[str]] = {(kind, side): [] for side in ("left", "right") for kind in LIMB_POINTS}
     for surface in targets:
         joint, side = _limb(rig, surface)
-        limbs.setdefault(("leg" if joint in ("ankle", "knee", "hip") else "arm", side), []).append(surface)
-    for surfaces in limbs.values():
-        channels = list(dict.fromkeys(c for s in surfaces for c in chain(rig, s)))
+        limbs[("leg" if joint in ("ankle", "knee", "hip") else "arm", side)].append(surface)
+    written = forward(rig, pose, R, t, fingers=False)
+    written.flat = flat
+    for (kind, side), surfaces in limbs.items():
+        end = f"{LIMB_END[kind]}_{side}"
+        if not surfaces and min([written.p[f"{j}_{side}"][1] for j in LIMB_POINTS[kind]] + [written.tip(end)[1]]) >= -FLOOR_SLACK:
+            continue  # free and above the floor: as written (the test is continuous: at the threshold the lift is 0)
+        # the whole limb moves: a knee on the floor still lifts its foot out of it
+        channels = list(dict.fromkeys([c for s in surfaces for c in chain(rig, s)] + [(f"{j}_{side}", a) for j, a in CHAINS[LIMB_END[kind]]]))
+        joints = [f"{j}_{side}" for j in LIMB_POINTS[kind]]
+        # an end that bears on the floor flat ahead of itself (a sole, the toes) has its tip laid there
+        tip = not any(rig.surfaces[s].bone == end and s in flat for s in surfaces)
         boxes = [rig.euler_box(bone)["xyz"[axis]] for bone, axis in channels]
         lo = np.array([b[0] for b in boxes]) - 1e-9
         hi = np.array([b[1] for b in boxes]) + 1e-9
         x0 = np.clip([pose.get(bone, np.zeros(3))[axis] for bone, axis in channels], lo + 2e-9, hi - 2e-9)
-        begin = x0 if start is None else np.clip([start.get(bone, pose.get(bone, np.zeros(3)))[axis] for bone, axis in channels], lo + 2e-9, hi - 2e-9)
 
         def apply(x: np.ndarray, base=pose, channels=channels) -> Pose:
             p = dict(base)
@@ -81,16 +100,18 @@ def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str,
                 p[bone] = euler
             return p
 
-        def residual(x: np.ndarray, surfaces=surfaces, apply=apply, x0=x0) -> np.ndarray:
+        def residual(x: np.ndarray, surfaces=surfaces, apply=apply, x0=x0, joints=joints, end=end, tip=tip) -> np.ndarray:
             fk = forward(rig, apply(x), R, t, fingers=False)
-            off = np.concatenate([gap(fk.surface(s), targets[s]).ravel() for s in surfaces])
-            return np.concatenate([REACH_WEIGHT * off, REACH_PULL * (x - x0)])
+            fk.flat = flat
+            off = np.concatenate([gap(fk.surface(s), targets[s]).ravel() for s in surfaces] + [np.zeros(0)])
+            heights = np.array([fk.p[j][1] for j in joints] + ([fk.tip(end)[1]] if tip else []))
+            return np.concatenate([REACH_WEIGHT * off, FLOOR_WEIGHT * np.minimum(0.0, heights + FLOOR_SLACK), REACH_PULL * (x - x0)])
 
         # every limb is solved, even one already within PLANT_TOL of its spot: a limb left alone just
         # under the tolerance and moved just over it are two answers a last bit apart
         # one-sided differences with an absolute step of a thousandth of a degree (SciPy scales the
         # step by max(1, |x|)): half the kinematics of central differences
-        res = least_squares(residual, begin, bounds=(lo, hi), diff_step=1e-5, xtol=1e-7, ftol=1e-9, max_nfev=int(REACH_NFEV))
+        res = least_squares(residual, x0, bounds=(lo, hi), diff_step=1e-5, xtol=1e-7, ftol=1e-9, max_nfev=int(REACH_NFEV))
         pose = apply(res.x)
     return pose
 

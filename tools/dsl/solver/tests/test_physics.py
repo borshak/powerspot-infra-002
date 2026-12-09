@@ -25,6 +25,7 @@ TOES = 0.03  # m: the tip of the toes of a flat foot is at the floor (a leg lyin
 ANKLE = 0.039 * H  # m: the ankle's height over a flat foot (rig: ankle head at 0.039 H)
 NOISE = 1e-12  # a change of the figure's height far below anything drawn: a platform's last bits
 STEADY = 0.001  # m: frames solved with and without that change may differ by no more than this
+UNDER_TOL = 0.02  # m: no joint and no limb tip deeper under the floor in any frame (a contact gives up to GAP_TOL, a limb a few millimetres of FLOOR_SLACK; a knee leaving the floor gives way the last bit)
 
 
 @pytest.fixture(scope="module")
@@ -95,6 +96,19 @@ def _slide(r) -> tuple[float, str]:
     return worst, where
 
 
+def _under_the_floor(r) -> tuple[float, str]:
+    """The deepest any joint, limb tip or the head goes under the floor in any frame, between the keys
+    too: a free limb swept under the body, a hand on its way down."""
+    worst, where = 0.0, ""
+    for i, f in enumerate(r.frames["frames"]):
+        c, radius = f["head"]["centre"], f["head"]["radius"]
+        points = [*f["joints"].items(), *((f"{b} tip", p) for b, p in f["tips"].items()), ("head", [c[0], c[1] - radius, c[2]])]
+        for name, p in points:
+            if -p[1] > worst:
+                worst, where = -p[1], f"frame {i}, {f['label']} ({name})"
+    return worst, where
+
+
 def _off_the_floor(r) -> tuple[float, str]:
     """Every point of every declared contact touches the floor at every key pose (a palm flat, a sole
     flat; the toes and heels are lines and points). In units of GAP_TOL."""
@@ -124,9 +138,12 @@ def test_planted_contacts_stay_and_lie_on_the_floor_and_the_solution_holds(path)
     assert drift <= STEADY, f"{path.stem}: a change of {NOISE} in the height moves the frames by {drift * 100:.1f} cm: the solution is not determined"
     slide, at = _slide(r)
     gap, gap_at = _off_the_floor(r)
+    under, under_at = _under_the_floor(r)
     problems = []
     if slide >= SLIDE_TOL:
         problems.append(f"a planted foot moves {slide * 100:.1f} cm between frames at {at}")
     if gap >= 1.0:
         problems.append(f"a contact is off the floor at {gap_at} ({gap:.1f}× its tolerance)")
+    if under > UNDER_TOL:
+        problems.append(f"the body goes {under * 100:.1f} cm under the floor at {under_at}")
     assert not problems, f"{path.stem}: " + "; ".join(problems)
