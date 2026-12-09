@@ -127,6 +127,7 @@ def _segment_carry(a: Carry | None, b: Carry | None, last: bool) -> tuple[Carry 
 
 
 LIFT_CLEAR = 0.05  # m: a limb this high above the floor has left it; below, it is held on its spot
+LET_GO = 0.5  # of a segment: from here on a limb leaving the floor is let go of its spot, wholly by the next key
 
 
 def _points(fk: Fk, surfaces: list[str]) -> np.ndarray:
@@ -191,7 +192,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
 
     # First pass: the body, and for each frame how each prop is held (or that it is on the floor).
     raw: list[tuple[Fk, list[str], str, dict]] = []
-    state: dict = {"anchor": np.zeros(2), "surfaces": None, "fk": None, "placement": None, "turn": 0.0, "ik_delta": {}}
+    state: dict = {"anchor": np.zeros(2), "surfaces": None, "fk": None, "placement": None, "turn": 0.0}
 
     def loads_for(holds: dict):
         def frame_loads(fk: Fk) -> list:
@@ -203,10 +204,12 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         state["fk"], state["surfaces"], state["placement"] = placement.fk, surfaces, placement
         raw.append((placement.fk, support, label, holds))
 
-    def keep_planted(pose: Pose, placement: Placement, surfaces: list[str], moving: dict | None = None) -> Placement:
+    def keep_planted(pose: Pose, placement: Placement, surfaces: list[str], moving: dict | None = None, s_lin: float = 0.0) -> Placement:
         """In a frame between two keys, each limb planted at both stays on the world points it stood on.
         A limb leaving the floor (or landing) stays on its spot while it is still down and follows its own
-        path as it clears the floor: a foot lifts off, it does not slide away."""
+        path as it clears the floor: a foot lifts off, it does not slide away. A limb whose own path does
+        not rise (a palm that gives way to the forearm) is let go of its spot in the second half of the
+        segment (`LET_GO`): by the next key it is where that key has it. No limb goes under the floor."""
         targets = dict(state.get("planted") or {})
         if moving:
             free = placement.fk
@@ -222,18 +225,14 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
                     # sits on the threshold, and the last bit of a sum would decide whether it is held
                     clear = np.full(len(pts), 1.0 if max(low, across) >= LIFT_CLEAR else float(np.clip(max(low, across) / LIFT_CLEAR, 0.0, 1.0)))
                 else:  # leaving: each point by its own height (the heel rises, the ball stays down)
-                    clear = np.clip(pts[:, 1] / LIFT_CLEAR, 0.0, 1.0)
+                    let_go = float(np.clip((s_lin - LET_GO) / (1.0 - LET_GO), 0.0, 1.0))
+                    clear = np.maximum(np.clip(pts[:, 1] / LIFT_CLEAR, 0.0, 1.0), let_go)
                 if clear.min() < 1.0:
                     targets[s] = spot + (pts - spot) * clear[:, None]
-        if not targets:
-            return placement
-        # the previous frame's correction is the starting guess: neighbouring frames differ little
-        guess = {bone: euler + state["ik_delta"].get(bone, 0.0) for bone, euler in pose.items()}
-        for bone, delta in state["ik_delta"].items():
-            guess.setdefault(bone, np.asarray(delta, dtype=float).copy())
-        held_pose = plant.reach(rig, pose, placement.R, placement.t, targets, start=guess)
-        state["ik_delta"] = {bone: held_pose[bone] - pose.get(bone, np.zeros(3)) for bone in held_pose if not np.allclose(held_pose[bone], pose.get(bone, np.zeros(3)))}
-        return Placement(placement.R, placement.t, flat_on(forward(rig, held_pose, placement.R, placement.t), surfaces))
+        # toes still held on their spot lie flat ahead of the ball, as on the key they leave
+        bearing = list(dict.fromkeys(list(surfaces) + list(targets)))
+        held_pose = plant.reach(rig, pose, placement.R, placement.t, targets, flat=flat_on(forward(rig, pose, placement.R, placement.t), bearing).flat)
+        return Placement(placement.R, placement.t, flat_on(forward(rig, held_pose, placement.R, placement.t), bearing))
 
     def emit(pose: Pose, surfaces: list[str], support: list[str], yaw: float, label: str, holds: dict) -> None:
         # Contacts stay where they were planted: when the contact set changes, the new set is
@@ -276,15 +275,20 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         if a.key.turn == b.key.turn:
             moving.update({s: (wa.fk.surface(s), False) for s in a.key.surfaces if s not in b.key.surfaces and plant.plantable(rig, s)})
             moving.update({s: (wb.fk.surface(s), True) for s in b.key.surfaces if s not in a.key.surfaces and plant.plantable(rig, s)})
+        # the loop's way back moves the whole body to where it started: the limbs lying on the floor go
+        # along with it (held on the spots they left, they would be dragged under the body)
+        left_from = dict(state.get("planted") or {}) if closing else {}
         for i in range(1, n + 1):
             if closing and i == n:
                 break
             s_lin = i / n
             s = ease(easing, s_lin)
             src = a if s_lin < 0.5 else b
+            if left_from:
+                state["planted"] = {x: p + (wb.fk.surface(x) - p) * s for x, p in left_from.items()}
             holds = holds_at(a, b, s, i == n)
             if i == n:  # the key itself, its planted limbs where the frames before had them
-                record(keep_planted(b.pose, wb, b.key.surfaces, moving), b.key.surfaces, b.support, b.key.name, holds)
+                record(keep_planted(b.pose, wb, b.key.surfaces, moving, 1.0), b.key.surfaces, b.support, b.key.name, holds)
                 break
             pose = blend(a.pose, b.pose, s)
             R, t = slerp(s).as_matrix(), wa.t + (wb.t - wa.t) * s
@@ -294,7 +298,7 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
             pts = _at(forward(rig, pose, R, t), ref)
             t = t + np.array([target[0] - pts[:, 0].mean(), -pts[:, 1].min(), target[1] - pts[:, 2].mean()])
             placement = Placement(R, t, flat_on(forward(rig, pose, R, t), src.key.surfaces))
-            record(keep_planted(pose, placement, src.key.surfaces, moving), src.key.surfaces, src.support, src.key.name, holds)
+            record(keep_planted(pose, placement, src.key.surfaces, moving, s_lin), src.key.surfaces, src.support, src.key.name, holds)
 
     first = solved[0]
     emit(first.pose, first.key.surfaces, first.support, first.key.turn, first.key.name, holds_at(None, first, 1.0, True))
@@ -306,7 +310,6 @@ def build_frames(rig: Rig, solved: list[SolvedKey], fps: float, diag: Diagnostic
         # limbs planted at both ends (and no turn on them) stay where they stand at the start: the last frame's world points
         shared = [s for s in a.key.surfaces if s in b.key.surfaces and plant.plantable(rig, s)] if a.key.turn == b.key.turn else []
         state["planted"] = {s: state["fk"].surface(s) for s in shared} if state["fk"] is not None else {}
-        state["ik_delta"] = {}
         if closing and (a.key.surfaces != b.key.surfaces or _drift(state["placement"], start_placement, a, b)):
             blended(a, b, state["placement"], start_placement, n, easing, closing)
             return
