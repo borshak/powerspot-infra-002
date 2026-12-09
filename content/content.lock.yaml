@@ -32,18 +32,18 @@ items:
   01a227b5-dc86-75ea-92fa-9099d494fd8f:
     kind: exercises
     slug: cat-cow
-    revision: 9
-    hash: 498566b34940ad2f53955096a111f3ee5255d267da50ae543646f631d6f91bac
+    revision: 10
+    hash: af8dd058ac537b2ca8520ef71e0f28303b160410816ac1336a1709316f61a46f
   01a227b5-dc86-75ea-92fa-909af3b525f1:
     kind: exercises
     slug: deep-squat-hold
-    revision: 9
-    hash: 0a636756f3d4c85da3ed69249009493f994556693905a23513b8a391525e6d3d
+    revision: 10
+    hash: 3954509ab0c53c85c74943e286bac5ca3f718df28a5ca95821a808292a84b3b5
   01a227b5-dc86-75ea-92fa-909bbcf13801:
     kind: exercises
     slug: childs-pose
-    revision: 9
-    hash: 3caa40926857ffa59b3fdc23ad74dd64e3c25ab0f01a8ad506bd3e33f2ac7525
+    revision: 10
+    hash: 286c60a914d2542415797f6bdd0d76ce29fc6c75eb14b35dff24e1170f46a2fb
   01a227b5-dc86-75ea-92fa-909c26980424:
     kind: sessions
     slug: morning-stretch
@@ -72,8 +72,8 @@ items:
   01a24756-0adf-701d-8f90-33f7c087f580:
     kind: exercises
     slug: kettlebell-turkish-get-up
-    revision: 8
-    hash: ff058147f225b149faf5730476975a36246b93cdc67a6d122c514a3ec88a3330
+    revision: 9
+    hash: 82e31c7125dad0c171f1b1ed1144d1ec5b34a4fb37eca082371eb684f11e6483
   01a24756-0b55-75d8-8e06-4c19fe218b6d:
     kind: exercises
     slug: kettlebell-long-cycle-squat
@@ -137,13 +137,13 @@ items:
   01a247fa-36c6-73c3-9f27-75ca76fb6096:
     kind: exercises
     slug: kickboxing-front-kick
-    revision: 10
-    hash: 8b30c832dde600a88aec05fb303a0f9f5f39366299453d6796f081e8cb616e42
+    revision: 11
+    hash: e644524bba8b489a72b55890dfe69fa22a5e700616141b660c1da06da86b99ff
   01a247fa-3742-7755-a43d-3e44c01ed721:
     kind: exercises
     slug: muay-thai-knee-strike
-    revision: 9
-    hash: 2db25b7f6bcf06b9012764b1eb69528224dc1e6e263fcd0d7003f859e1ee6d06
+    revision: 10
+    hash: 319c51b34e5af92869d5f8805a050870562820f1158a5f2a97c18f9e07481c84
   01a247fa-37c0-7662-b8db-d84ea00508a7:
     kind: exercises
     slug: muay-thai-horizontal-elbow
@@ -172,8 +172,8 @@ items:
   01a24822-4957-7751-b060-144d811a29b8:
     kind: exercises
     slug: kickboxing-roundhouse-kick
-    revision: 8
-    hash: a1011a1e8a0222eaa6ee05b6c28bf99f503140f06b58220a5b662e2adc55a741
+    revision: 9
+    hash: 35ce481139b81105dd87626c11a1997a3e2a74b5ebe3061a03a77cd575dc3a17
   01a24849-213b-764a-8c54-b480312d3dd2:
     kind: disciplines
     slug: general-fitness
@@ -182,8 +182,8 @@ items:
   01a24849-21bd-77c2-99f8-62e4cd0c4f0d:
     kind: exercises
     slug: general-fitness-high-knee-march
-    revision: 7
-    hash: 40c89b643b43422052904507a73bbe32440f62c6736a50a283b5fb1c756d7a68
+    revision: 8
+    hash: d3278a220b6914db6067fcbcbbc0363a3f7afec4497fddef683200ca6618be45
   01a24849-2245-74ff-84c3-bb32aa0a9da2:
     kind: exercises
     slug: general-fitness-squat
@@ -192,18 +192,18 @@ items:
   01a24849-22cb-76db-a88a-40300026d589:
     kind: exercises
     slug: general-fitness-knee-push-up
-    revision: 8
-    hash: ca84b0a3457ac37d4c87725f0813134d58dfed6c0d902ec65961a1a261bb41b3
+    revision: 9
+    hash: 36e8d3cc67122cb831b05056156077bd3e68d466abfc153155379f6de839f75c
   01a24849-234e-7730-92d7-60302c5d9504:
     kind: exercises
     slug: general-fitness-calf-raise
-    revision: 7
-    hash: 8e69050e7cb5bfb54e5c747bcd67494e58ee7150f4d95b65189c6a2b4f03d21e
+    revision: 8
+    hash: eec4f82cba833131f563ae439d9d6f8135bd6280e4f4ac8c880b8792d3b85ddf
   01a24849-23d4-7312-84f0-eb39f20f0a3a:
     kind: exercises
     slug: general-fitness-forearm-plank
-    revision: 8
-    hash: f7f6f88f632d1c66eb60f288a38b0bbef13e358bb252cbe3881fb982c4abca00
+    revision: 9
+    hash: 62869a784f387e32654f8c91fe61ed221a15e8a432efc28ebd6e50b395df3a3f
   01a24849-2451-7572-b795-6cdf705af816:
     kind: sessions
     slug: general-fitness-basics
@@ -232,13 +232,13 @@ items:
   01a24857-eb6b-76aa-be10-6b774552dbbe:
     kind: exercises
     slug: yoga-tree
-    revision: 8
-    hash: 216d58b8cbc793a3b721e1d9685064503ad57af603b20c16c6f03f9963b37a87
+    revision: 9
+    hash: 4b9fd77163f7e379bd1cba0c7b97a8d0d3a6229f322a029e76e8fcf9c6b4550d
   01a24857-ebe4-7205-9cc2-17ab21a99c1c:
     kind: exercises
     slug: yoga-downward-dog
-    revision: 8
-    hash: 68290ebf2822b6bccff395a9c243884f3e09e53e5a008deb5dd13849b29a5760
+    revision: 9
+    hash: 6d7e3a967db3984be83551c2fcb1d2744c3b1f82899285d064fb641deea16c48
   01a24857-ec5b-7292-9850-b10b3b9e9022:
     kind: exercises
     slug: yoga-seated-forward-bend
@@ -257,8 +257,8 @@ items:
   01a24864-a925-7059-9a37-eea2040a9f8a:
     kind: exercises
     slug: yoga-cobra
-    revision: 7
-    hash: 98ef3fa1594bdc43184faf58f2d8c7c27d31757e4982fefd1ccbd0fb51e0ef9c
+    revision: 8
+    hash: 3a7f23867ba5b3abcdc614e7d3faed945157ba0202bd2362a458072bdffbc65d
   01a24864-a9c5-7207-bc61-e7611008a6b3:
     kind: exercises
     slug: general-fitness-push-up
@@ -267,8 +267,8 @@ items:
   01a2486e-cd27-70f0-b5a9-3167a9173dc1:
     kind: exercises
     slug: general-fitness-reverse-lunge
-    revision: 7
-    hash: 4aa8c056630a0c1e007a3c12165e84045047908dae172a1cf1bab3de17524044
+    revision: 8
+    hash: eeb2d24c3ff5a1e39f15f072446b239af3c9685b68451bfcc864ff84ac358591
   01a24878-be82-700f-8e29-317030b07196:
     kind: exercises
     slug: general-fitness-glute-bridge
@@ -277,18 +277,18 @@ items:
   01a2487f-8943-704a-aff3-59fe3b4cd3b9:
     kind: exercises
     slug: yoga-warrior-2
-    revision: 7
-    hash: f9ecc00ab18a5346a6c281d163320a6260785e2c8b80243a29660c7456b2c0d3
+    revision: 8
+    hash: 7511db75ac6263f3282d08a67d008ff446f1d6a9043183eee4b697346882b19b
   01a24b4a-682f-752f-94fc-5ae6b1456d55:
     kind: exercises
     slug: yoga-warrior-1
-    revision: 6
-    hash: 6a55decb4d601923c06172e50410da36c2489d44334e123d3385c64fa4036f21
+    revision: 7
+    hash: fa6b0a4ccd67048ebdc8a574f8b3827e6529895de102e5db69a575eab5266e9b
   01a24b4a-68ab-71b3-8014-d930b7906b30:
     kind: exercises
     slug: yoga-triangle
-    revision: 6
-    hash: 9c4503c2f9f24485ee7d126c506cf9d7d2378f0a9db10bdb28436e4506d57e71
+    revision: 7
+    hash: 1878a12c4fd85d4bfb0a7745e71ff043646dc6a1679d0958f2ea01c5e94bfe6a
   01a24bc5-e69d-71a4-996f-46f2aa948348:
     kind: disciplines
     slug: weapons
