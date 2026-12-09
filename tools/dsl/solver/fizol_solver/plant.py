@@ -38,6 +38,15 @@ REACH_PULL = 0.2  # per degree a limb moves from the pose of its frame (per mm o
 BODY_NFEV = 200  # optimiser steps for the whole body
 FLOOR_WEIGHT = 10000.0  # residual per metre a point of a limb is under the floor: ten times a spot, so a limb that cannot have both gives up the spot
 FLOOR_SLACK = 0.005  # m: a point this little under the floor counts as on it (the tip of a flat foot is at the floor: held exactly there, the last bits of its height would decide)
+FLOOR_SOFT = 0.002  # m: the floor's push sets in smoothly over about this much: a limb lifted onto it rests in a smooth minimum, which every machine finds alike (on a sharp edge the optimiser stops wherever its last bits take it)
+
+
+def under(heights: np.ndarray) -> np.ndarray:
+    """How far points are under the floor (negative), with a smooth start: exactly 0 down to
+    FLOOR_SLACK under it (so a limb above that is left as written), then a parabola over FLOOR_SOFT,
+    then the depth itself. Smooth where the push sets in, so the minimum is smooth too."""
+    x = heights + FLOOR_SLACK
+    return np.where(x >= 0.0, 0.0, np.where(x > -FLOOR_SOFT, -x * x / (2.0 * FLOOR_SOFT), x + FLOOR_SOFT / 2.0))
 
 # The points of a limb that must stay above the floor, by the bone its chain ends in: the joints below
 # its root and its tip (the frame draws the limb through them).
@@ -105,7 +114,7 @@ def reach(rig: Rig, pose: Pose, R: np.ndarray, t: np.ndarray, targets: dict[str,
             fk.flat = flat
             off = np.concatenate([gap(fk.surface(s), targets[s]).ravel() for s in surfaces] + [np.zeros(0)])
             heights = np.array([fk.p[j][1] for j in joints] + ([fk.tip(end)[1]] if tip else []))
-            return np.concatenate([REACH_WEIGHT * off, FLOOR_WEIGHT * np.minimum(0.0, heights + FLOOR_SLACK), REACH_PULL * (x - x0)])
+            return np.concatenate([REACH_WEIGHT * off, FLOOR_WEIGHT * under(heights), REACH_PULL * (x - x0)])
 
         # every limb is solved, even one already within PLANT_TOL of its spot: a limb left alone just
         # under the tolerance and moved just over it are two answers a last bit apart
